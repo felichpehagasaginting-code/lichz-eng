@@ -3371,6 +3371,7 @@
       let currentDossierTab = 'overview';
       let currentModalTab = 'contacts';
       let returnAnims = [];
+      let outAnims = [];
       let browserViewport = 'desktop';
 
       /* ---------- 1. On-Demand Semi-3D Parallax Controller (#4) ---------- */
@@ -3811,55 +3812,76 @@
 
       function heroOut() {
         stopSway();
+        outAnims.forEach((a) => a.cancel());
+        outAnims = [];
         [wm, mWm].forEach((el) => {
-          anim(el, [{ opacity: 1 }, { opacity: 0, transform: 'translate3d(0,-36px,-220px)' }], {
-            duration: 520,
-            easing: EASE_OUT_IN,
-            fill: 'forwards',
-          });
+          outAnims.push(
+            anim(el, [{ opacity: 1 }, { opacity: 0, transform: 'translate3d(0,-36px,-220px)' }], {
+              duration: 520,
+              easing: EASE_OUT_IN,
+              fill: 'forwards',
+            })
+          );
         });
 
         [scriptEl, mScript, mIpcBtn, mLaptopBtn].forEach((el) => {
-          anim(el, [{ opacity: 1 }, { opacity: 0 }], {
-            duration: 420,
-            easing: EASE_OUT_IN,
-            fill: 'forwards',
-          });
+          outAnims.push(
+            anim(el, [{ opacity: 1 }, { opacity: 0 }], {
+              duration: 420,
+              easing: EASE_OUT_IN,
+              fill: 'forwards',
+            })
+          );
         });
 
-        anim(
-          ipcCard,
-          [
-            { opacity: 1, filter: 'blur(0px)' },
-            { opacity: 0, filter: 'blur(8px)', transform: 'translate3d(-40px,0,-200px)' },
-          ],
-          { duration: 540, easing: EASE_OUT_IN, fill: 'forwards' }
+        outAnims.push(
+          anim(
+            ipcCard,
+            [
+              { opacity: 1, filter: 'blur(0px)' },
+              { opacity: 0, filter: 'blur(8px)', transform: 'translate3d(-40px,0,-200px)' },
+            ],
+            { duration: 540, easing: EASE_OUT_IN, fill: 'forwards' }
+          )
         );
 
-        anim(
-          heroSubject,
-          [
-            { opacity: 1, filter: 'blur(0px)' },
-            { opacity: 0, filter: 'blur(10px)', transform: 'translate3d(-30px, 24px, -240px) scale(1.06)' },
-          ],
-          { duration: 620, easing: EASE_OUT_IN, fill: 'forwards' }
+        outAnims.push(
+          anim(
+            heroSubject,
+            [
+              { opacity: 1, filter: 'blur(0px)' },
+              { opacity: 0, filter: 'blur(10px)', transform: 'translate3d(-30px, 24px, -240px) scale(1.06)' },
+            ],
+            { duration: 620, easing: EASE_OUT_IN, fill: 'forwards' }
+          )
         );
 
         [badge, mBadge].filter(Boolean).forEach((el) => {
-          anim(
-            el,
-            [
-              { opacity: 1, transform: 'translateY(0) rotate(0deg)' },
-              { opacity: 0, transform: 'translateY(-110%) rotate(-6deg)' },
-            ],
-            { duration: 420, easing: EASE_OUT_IN, fill: 'forwards' }
+          outAnims.push(
+            anim(
+              el,
+              [
+                { opacity: 1, transform: 'translateY(0) rotate(0deg)' },
+                { opacity: 0, transform: 'translateY(-110%) rotate(-6deg)' },
+              ],
+              { duration: 420, easing: EASE_OUT_IN, fill: 'forwards' }
+            )
           );
         });
       }
 
       function heroIn() {
+        outAnims.forEach((a) => a.cancel());
+        outAnims = [];
         returnAnims.forEach((a) => a.cancel());
         returnAnims = [];
+        [wm, mWm, heroSubject, ipcCard, heroLaptop, scriptEl, mScript, mIpcBtn, mLaptopBtn, badge, mBadge]
+          .filter(Boolean)
+          .forEach((el) => {
+            el.style.opacity = '';
+            el.style.transform = '';
+            el.style.filter = '';
+          });
 
         [wm, mWm].forEach((el) => {
           returnAnims.push(
@@ -3889,8 +3911,8 @@
           anim(
             ipcCard,
             [
-              { opacity: 0, filter: 'blur(8px)' },
-              { opacity: 1, filter: 'blur(0px)' },
+              { opacity: 0, filter: 'blur(8px)', transform: 'translate3d(-40px, 0, -200px)' },
+              { opacity: 1, filter: 'blur(0px)', transform: 'translate3d(calc(var(--px) * -6px), calc(var(--py) * -4px), -55px) rotateY(18deg) rotateZ(-4deg)' },
             ],
             { duration: 750, delay: 120, fill: 'forwards' }
           )
@@ -3900,8 +3922,8 @@
           anim(
             heroLaptop,
             [
-              { opacity: 0, filter: 'blur(8px)' },
-              { opacity: 1, filter: 'blur(0px)' },
+              { opacity: 0, filter: 'blur(8px)', transform: 'translate3d(0, 24px, 0) rotateY(0deg) rotateX(0deg) scale(1.12)' },
+              { opacity: 1, filter: 'blur(0px)', transform: 'translate3d(calc(var(--px) * 18px), calc(var(--py) * 10px), 105px) rotateY(-20deg) rotateX(8deg) scale(1)' },
             ],
             { duration: 780, delay: 180, fill: 'forwards' }
           )
@@ -3930,7 +3952,8 @@
           { opacity: 1, transform: 'translateY(0) rotate(0deg)', offset: 1 },
         ];
         const retA = anim(badge, badgeReturnKf, { duration: 960, fill: 'forwards' });
-        if (mBadge) anim(mBadge, badgeReturnKf, { duration: 960, fill: 'forwards' });
+        returnAnims.push(retA);
+        if (mBadge) returnAnims.push(anim(mBadge, badgeReturnKf, { duration: 960, fill: 'forwards' }));
 
         return retA.finished
           .then(() => {
@@ -4147,13 +4170,15 @@
         // Geometric 3D Dive (#5): calculate delta from heroLaptop center to screen center in 1440x810 units
         if (!RM) {
           if (isMobile()) {
-            anim(
-              mLaptopBtn,
-              [
-                { opacity: 1, transform: 'rotateY(-14deg) rotateX(6deg) scale(1)' },
-                { opacity: 0, transform: 'translateY(-35vh) rotateY(0deg) rotateX(0deg) scale(2.4)' },
-              ],
-              { duration: 680, easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'forwards' }
+            outAnims.push(
+              anim(
+                mLaptopBtn,
+                [
+                  { opacity: 1, transform: 'rotateY(-14deg) rotateX(6deg) scale(1)' },
+                  { opacity: 0, transform: 'translateY(-35vh) rotateY(0deg) rotateX(0deg) scale(2.4)' },
+                ],
+                { duration: 680, easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'forwards' }
+              )
             );
           } else {
             const hlCx = heroLaptop.offsetLeft + heroLaptop.offsetWidth / 2;
@@ -4163,19 +4188,21 @@
             const dx = (scCx - hlCx).toFixed(1);
             const dy = (scCy - hlCy).toFixed(1);
             const targetScale = (894.4 / (heroLaptop.offsetWidth || 274)).toFixed(3);
-            anim(
-              heroLaptop,
-              [
-                {
-                  opacity: 1,
-                  transform: 'translate3d(calc(var(--px) * 18px), calc(var(--py) * 10px), 105px) rotateY(-20deg) rotateX(8deg)',
-                },
-                {
-                  opacity: 0,
-                  transform: `translate3d(${dx}px, ${dy}px, 280px) rotateY(0deg) rotateX(0deg) scale(${targetScale})`,
-                },
-              ],
-              { duration: 860, easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'forwards' }
+            outAnims.push(
+              anim(
+                heroLaptop,
+                [
+                  {
+                    opacity: 1,
+                    transform: 'translate3d(calc(var(--px) * 18px), calc(var(--py) * 10px), 105px) rotateY(-20deg) rotateX(8deg)',
+                  },
+                  {
+                    opacity: 0,
+                    transform: `translate3d(${dx}px, ${dy}px, 280px) rotateY(0deg) rotateX(0deg) scale(${targetScale})`,
+                  },
+                ],
+                { duration: 860, easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'forwards' }
+              )
             );
           }
         } else {
