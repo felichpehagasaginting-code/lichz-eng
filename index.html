@@ -9,11 +9,13 @@
   <meta property="og:title" content="Felich Pehagasa Ginting — Software &amp; Edge AI Engineer" />
   <meta property="og:description" content="Explore 9 live web applications inside an interactive 3D laptop browser, plus 14 shipped projects, 18 achievements, and engineering dossier." />
   <meta property="og:url" content="https://lichz-eng.vercel.app/" />
-  <meta property="og:image" content="https://lichz-eng.vercel.app/assets/hero/felich-ipc-scene.webp" />
+  <meta property="og:image" content="https://lichz-eng.vercel.app/assets/hero/og-cover.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Felich Pehagasa Ginting — Software &amp; Edge AI Engineer" />
   <meta name="twitter:description" content="Interactive semi-3D portfolio &amp; live project browser." />
-  <meta name="twitter:image" content="https://lichz-eng.vercel.app/assets/hero/felich-ipc-scene.webp" />
+  <meta name="twitter:image" content="https://lichz-eng.vercel.app/assets/hero/og-cover.png" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23111214'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23fff' font-family='sans-serif' font-weight='900' font-size='38'%3EF%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -711,7 +713,37 @@
     }
 
     .browser-open:hover,
-    .browser-switch-btn:hover { background: var(--bg-700); }
+    .browser-switch-btn:hover,
+    .browser-viewport-btn:hover { background: var(--bg-700); }
+
+    .browser-viewport-btn {
+      height: 22px;
+      padding: 0 8px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, .08);
+      border: 1px solid rgba(255, 255, 255, .14);
+      color: rgba(255, 255, 255, .86);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .04em;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+    }
+
+    .browser-viewport-btn.mobile-on {
+      background: #fff;
+      color: var(--ink);
+      border-color: #fff;
+    }
+
+    .browser-mode.spec {
+      background: rgba(255, 255, 255, .14);
+      color: #e2e5ea;
+    }
 
     .browser-url {
       flex: 1;
@@ -813,6 +845,267 @@
       transform: scale(0.69875);
       transform-origin: 0 0;
       display: block;
+      transition: width .35s cubic-bezier(.2,.8,.2,1), height .35s cubic-bezier(.2,.8,.2,1), transform .35s cubic-bezier(.2,.8,.2,1), border-radius .35s ease;
+    }
+
+    .browser-body.is-mobile-view .browser-pane.is-live {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 50% 45%, #1d2025 0%, #0b0c0e 100%);
+    }
+
+    .browser-body.is-mobile-view .browser-pane.is-live iframe {
+      width: 390px;
+      height: 844px;
+      transform: scale(0.62);
+      transform-origin: center center;
+      border-radius: 34px;
+      border: 10px solid #262930;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, .65), 0 0 0 1px rgba(255, 255, 255, .14);
+      flex-shrink: 0;
+    }
+
+    .switcher-group-label {
+      padding: 6px 10px 4px;
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, .44);
+    }
+
+    /* Interactive Architecture Spec Deck inside laptop screen */
+    .spec-deck {
+      width: 100%;
+      height: 100%;
+      padding: 26px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: radial-gradient(120% 100% at 15% 0%, #1c1f24 0%, #0d0e10 75%);
+      color: #fff;
+      overflow-y: auto;
+    }
+
+    .spec-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, .1);
+      padding-bottom: 14px;
+    }
+
+    .spec-kicker {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: #9ca3af;
+      margin-bottom: 6px;
+    }
+
+    .spec-head h3 {
+      font-family: 'Anton', sans-serif;
+      font-size: 38px;
+      line-height: .96;
+      letter-spacing: -.01em;
+      font-weight: 400;
+    }
+
+    .spec-metric-box {
+      padding: 10px 14px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, .07);
+      border: 1px solid rgba(255, 255, 255, .16);
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .spec-metric-box small {
+      display: block;
+      font-size: 9.5px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, .6);
+    }
+
+    .spec-metric-box strong {
+      display: block;
+      margin-top: 2px;
+      font-size: 15px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .spec-flow {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin: 16px 0;
+    }
+
+    .spec-node {
+      position: relative;
+      padding: 14px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, .04);
+      border: 1px solid rgba(255, 255, 255, .12);
+    }
+
+    .spec-node-step {
+      display: inline-block;
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: #0d0e10;
+      background: #e2e5ea;
+      padding: 2px 7px;
+      border-radius: 3px;
+      margin-bottom: 8px;
+    }
+
+    .spec-node h4 {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .spec-node p {
+      font-size: 12px;
+      line-height: 1.45;
+      color: rgba(255, 255, 255, .74);
+    }
+
+    .spec-specs {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, .1);
+    }
+
+    .spec-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .spec-bullets li {
+      font-size: 12px;
+      line-height: 1.4;
+      color: rgba(255, 255, 255, .86);
+      padding-left: 14px;
+      position: relative;
+    }
+
+    .spec-bullets li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: #9ca3af;
+    }
+
+    .spec-stack {
+      display: flex;
+      flex-wrap: wrap;
+      align-content: flex-start;
+      gap: 6px;
+    }
+
+    .spec-stack span {
+      padding: 4px 9px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, .08);
+      border: 1px solid rgba(255, 255, 255, .16);
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    /* Case Notes Popover (#6) */
+    .case-notes-btn {
+      padding: calc(5 * var(--n)) calc(10 * var(--n));
+      border-radius: 3px;
+      background: rgba(255, 255, 255, .14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, .26);
+      font-size: calc(11.5 * var(--n));
+      font-weight: 700;
+      pointer-events: auto;
+      cursor: pointer;
+      transition: background-color .15s ease, transform .15s ease;
+    }
+
+    .case-notes-btn:hover { transform: translateY(-1px); background: #fff; color: var(--ink); }
+
+    .case-notes-pop {
+      position: fixed;
+      left: calc(28 * var(--n));
+      bottom: calc(36 * var(--n));
+      width: min(410px, calc(100vw - 40px));
+      z-index: 45;
+      background: #141619;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, .2);
+      border-radius: 8px;
+      padding: 18px 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, .65);
+      pointer-events: auto;
+      display: none;
+    }
+
+    .case-notes-pop.open { display: block; }
+
+    .case-notes-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, .12);
+    }
+
+    .case-notes-head h3 {
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+
+    .case-notes-close {
+      width: 28px;
+      height: 28px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, .1);
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .case-notes-close:hover { background: #fff; color: var(--ink); }
+
+    .case-notes-item + .case-notes-item { margin-top: 10px; }
+
+    .case-notes-item strong {
+      display: block;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: #9ca3af;
+      margin-bottom: 3px;
+    }
+
+    .case-notes-item p {
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: rgba(255, 255, 255, .92);
     }
 
     .browser-loader {
@@ -916,8 +1209,20 @@
     body.is-case .t-back { opacity: 1; pointer-events: auto; }
     .t-back:hover { background: #fff; color: var(--ink); }
 
-    .t3 { right: calc(308 * var(--n)); top: calc(7 * var(--n)); }
-    .t4 { right: calc(104 * var(--n)); top: calc(7 * var(--n)); }
+    .t3 { right: calc(366 * var(--n)); top: calc(7 * var(--n)); }
+    .t4 { right: calc(162 * var(--n)); top: calc(7 * var(--n)); }
+    .t-lang {
+      right: calc(92 * var(--n));
+      top: calc(7 * var(--n));
+      padding: 0 calc(11 * var(--n));
+      font-size: calc(12.5 * var(--n));
+      font-weight: 800;
+      letter-spacing: .04em;
+      background: #1d1f23;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, .22);
+    }
+    .t-lang:hover { background: #fff; color: var(--ink); }
     .t-cmd {
       right: calc(30 * var(--n));
       top: calc(7 * var(--n));
@@ -928,6 +1233,58 @@
       border: 1px solid rgba(255, 255, 255, .22);
     }
     .t-cmd:hover { background: #fff; color: var(--ink); }
+
+    .coachmark {
+      position: fixed;
+      left: 50%;
+      bottom: calc(64 * var(--n));
+      translate: -50% 0;
+      z-index: 25;
+      display: none;
+      align-items: center;
+      gap: calc(10 * var(--n));
+      padding: calc(7 * var(--n)) calc(12 * var(--n));
+      border-radius: 999px;
+      background: rgba(17, 18, 20, .88);
+      border: 1px solid rgba(255, 255, 255, .22);
+      color: #fff;
+      font-size: calc(12 * var(--n));
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, .42);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      pointer-events: auto;
+      white-space: nowrap;
+      max-width: calc(100vw - 24px);
+    }
+    .coachmark.show { display: inline-flex; }
+    body.is-case .coachmark { display: none !important; }
+    .coachmark button {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .14);
+      color: #fff;
+      font-size: 13px;
+      line-height: 1;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+    .coachmark button:hover { background: #fff; color: var(--ink); }
+
+    .overview-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .overview-status {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+    }
 
     .logo {
       position: fixed;
@@ -1709,6 +2066,28 @@
         font-size: 12px;
       }
 
+      .t-lang {
+        left: 112px;
+        right: auto;
+        top: 12px;
+        padding: 0 9px;
+        font-size: 11.5px;
+      }
+
+      body.is-case .t-lang {
+        left: auto;
+        right: 146px;
+        top: 12px;
+      }
+
+      .coachmark {
+        bottom: 58px;
+        font-size: 11px;
+        padding: 6px 10px;
+        white-space: normal;
+        text-align: center;
+      }
+
       body.is-case .t-cmd {
         left: auto;
         right: 92px;
@@ -1864,6 +2243,9 @@
       .case-tags span { font-size: 10px; padding: 2px 6px; }
       .case-links { justify-content: center; margin-top: 8px; }
       .case-links a { font-size: 11px; padding: 4px 9px; }
+      .case-notes-btn { font-size: 11px; padding: 4px 9px; }
+      .browser-viewport-btn { display: none; }
+      .case-notes-pop { left: 12px; right: 12px; bottom: 14px; width: auto; }
 
       .nav-case { bottom: calc(env(safe-area-inset-bottom, 0px) + 2vh); flex-direction: row; gap: 10px; }
       .nav-case.prev { left: 6vw; right: auto; }
@@ -1980,6 +2362,9 @@
             <button class="browser-switch-btn" id="browserSwitchBtn" type="button" aria-expanded="false" aria-controls="switcherPopover">
               <span id="browserSwitchLabel">01 / 09</span> &#9662;
             </button>
+            <button class="browser-viewport-btn" id="browserViewportBtn" type="button" aria-pressed="false" title="Toggle Desktop (1280px) / Mobile (390px) preview">
+              Desktop 1280
+            </button>
             <a class="browser-open" id="browserOpenLink" href="https://secondhomecoffee.vercel.app/" target="_blank" rel="noopener noreferrer">
               Open &#8599;
             </a>
@@ -2004,6 +2389,7 @@
       <button class="tag t-back" id="btnBackHero" type="button">&larr; hero</button>
       <a class="tag t3 pre" id="btnContacts" href="#contacts">contacts</a>
       <a class="tag t4 pre" id="btnDiscuss" href="#discuss">discuss a project</a>
+      <button class="tag t-lang pre" id="btnLang" type="button" aria-label="Switch language EN / ID">EN</button>
       <button class="tag t-cmd pre" id="btnCmd" type="button" aria-label="Open quick command palette (Ctrl+K)">&#8984;K</button>
     </nav>
 
@@ -2031,6 +2417,11 @@
       </div>
     </button>
     <div class="m-only m-badge" id="mBadgeWrap" role="button" tabindex="0" aria-label="Open Studio Dossier"></div>
+
+    <div class="coachmark" id="coachmark" role="status" aria-live="polite">
+      <span id="coachmarkText">Tip: Click IPC 2026 card, Engineer Card, Laptop, or press &#8984;K</span>
+      <button id="coachmarkClose" type="button" aria-label="Dismiss tip">&times;</button>
+    </div>
 
     <div class="hint pre" id="hint" aria-hidden="true">
       <span class="line"></span>
@@ -2067,6 +2458,25 @@
       </span>
       <span class="lbl">next <br />case</span>
     </button>
+
+    <aside class="case-notes-pop" id="caseNotesPopover" role="dialog" aria-label="Case study breakdown">
+      <div class="case-notes-head">
+        <h3 id="caseNotesTitle">Case Notes</h3>
+        <button class="case-notes-close" id="caseNotesClose" type="button" aria-label="Close case notes">&times;</button>
+      </div>
+      <div class="case-notes-item">
+        <strong id="caseNotesProbLbl">Problem</strong>
+        <p id="caseNotesProb"></p>
+      </div>
+      <div class="case-notes-item">
+        <strong id="caseNotesArchLbl">Architecture</strong>
+        <p id="caseNotesArch"></p>
+      </div>
+      <div class="case-notes-item">
+        <strong id="caseNotesOutLbl">Outcome</strong>
+        <p id="caseNotesOut"></p>
+      </div>
+    </aside>
   </div>
 
   <!-- Studio Dossier Overlay (6 Tabs) -->
@@ -2134,6 +2544,8 @@
         <div class="contact-actions">
           <a class="btn-primary" id="btnDirectMail" href="#">Send email</a>
           <button class="btn-secondary" id="btnCopyEmail" type="button">Copy email</button>
+          <a class="btn-secondary" id="btnDownloadCvModal" href="assets/cv-felich.pdf" download="CV-Felich-Pehagasa-Ginting.pdf">Download CV (PDF)</a>
+          <button class="btn-secondary" id="btnCopySummaryModal" type="button">Copy Recruiter Summary</button>
         </div>
         <div class="modal-status" id="contactStatus" aria-live="polite"></div>
       </div>
@@ -2162,7 +2574,8 @@
             <textarea id="fBrief" name="brief" placeholder="Scope, timeline, or link to reference..."></textarea>
           </div>
           <div class="contact-actions">
-            <button class="btn-primary" type="submit">Open in email</button>
+            <button class="btn-primary" id="btnSubmitEmail" type="submit">Open in email</button>
+            <button class="btn-secondary" id="btnSendWa" type="button">Send via WhatsApp</button>
             <button class="btn-secondary" id="btnCopyBrief" type="button">Copy brief</button>
           </div>
           <div class="modal-status" id="discussStatus" aria-live="polite"></div>
@@ -2444,6 +2857,11 @@
           key: '// second home coffee',
           text: '\u2014 a Bekasi coffee shop site built around menu browsing, promos, hangout spots, and direct WhatsApp ordering.',
           stack: ['Next.js', 'Tailwind CSS', 'Responsive UI', 'WhatsApp CTA'],
+          caseStudy: {
+            problem: 'Local customers struggled to browse seasonal promos and place quick pickup orders without downloading an app.',
+            architecture: 'Lightweight Next.js landing page with instant category filtering, promo highlights, and pre-filled WhatsApp order links.',
+            outcome: 'Streamlined discovery-to-WhatsApp ordering flow on both mobile and desktop.',
+          },
         },
         {
           url: 'https://botb26.vercel.app/',
@@ -2453,6 +2871,11 @@
           key: '// botb 2026',
           text: '\u2014 a real-time Battle of the Brain arena with live timers, team turns, answer validation, and automatic scoring.',
           stack: ['Next.js', 'TypeScript', 'Realtime State', 'Game Logic'],
+          caseStudy: {
+            problem: 'Science quiz competitions needed a reliable, zero-lag scoreboard and turn timer instead of manual slides.',
+            architecture: 'Deterministic state machine in TypeScript syncing round timers, team turns, and instant score validation.',
+            outcome: 'Eliminated manual scoring errors during live Widya Science Community matches.',
+          },
         },
         {
           url: 'https://nettas-2026.vercel.app/',
@@ -2462,6 +2885,11 @@
           key: '// nettas 2026',
           text: '\u2014 a collaborative opening-ceremony portal where hundreds of participants tap together live to activate the festival logo.',
           stack: ['Next.js', 'TypeScript', 'Framer Motion', 'Realtime Sync'],
+          caseStudy: {
+            problem: 'Needed an interactive opening ceremony moment that engages hundreds of students simultaneously from their phones.',
+            architecture: 'Real-time tap counter synced across clients driving a progressive Framer Motion logo reveal.',
+            outcome: 'Successfully powered the NETTAS 2026 IT Festival live opening ceremony.',
+          },
         },
         {
           url: 'https://nettaspbai.vercel.app/',
@@ -2471,6 +2899,11 @@
           key: '// nettas ai booth',
           text: '\u2014 an AI photobooth transforming live captures into 8+ artistic styles including Ghibli, Cyberpunk, and Watercolor.',
           stack: ['Gemini AI', 'OpenCV', 'Computer Vision', 'Next.js'],
+          caseStudy: {
+            problem: 'Event booths needed fast, memorable photo transformations without heavy local GPU workstations.',
+            architecture: 'Web camera capture pipeline paired with Gemini AI style-transfer prompts and instant QR/download delivery.',
+            outcome: 'Delivered 8+ distinct artistic styles on demand for festival attendees.',
+          },
         },
         {
           url: 'https://4tunelabs.vercel.app/',
@@ -2480,6 +2913,11 @@
           key: '// 4tune.labs',
           text: '\u2014 a student-run engineering studio combining modern web and AI builds with laptop, PC, and smartphone hardware repair.',
           stack: ['Next.js 15', 'GSAP', 'Lenis', 'MapLibre GL'],
+          caseStudy: {
+            problem: 'Clients looking for both custom software and hardware diagnostics rarely find transparent, direct-to-engineer pricing.',
+            architecture: 'Next.js 15 + GSAP/Lenis motion showcase with an interactive service estimator and MapLibre GL studio locator.',
+            outcome: 'Unified software/AI consulting and hardware repair into a single conversion-ready studio storefront.',
+          },
         },
         {
           url: 'https://felys.vercel.app/',
@@ -2489,6 +2927,11 @@
           key: '// felys',
           text: '\u2014 an integrated student workspace uniting Academic, Finance, and Career modes with Fio AI, Pomodoro, and PDF tools.',
           stack: ['Next.js 15', 'Firebase', 'Gemini API', 'Zustand'],
+          caseStudy: {
+            problem: 'Students juggle fragmented apps for coursework deadlines, daily expenses, and CV/career prep.',
+            architecture: 'Tri-mode workspace powered by Zustand + Firebase sync, Gemini-backed Fio AI assistant, and OCR receipt scanning.',
+            outcome: 'Consolidated Academic, Finance, and Career workflows into one keyboard-first dashboard.',
+          },
         },
         {
           url: 'https://smart-pemira-poltek-cwe.vercel.app/',
@@ -2498,6 +2941,11 @@
           key: '// smartpemira',
           text: '\u2014 a campus e-voting platform built for transparent student elections with private, verifiable digital ballots.',
           stack: ['Next.js 16', 'TypeScript', 'Anti-CSRF Proxy', 'Hash Chain'],
+          caseStudy: {
+            problem: 'Campus elections required verifiable ballot integrity and zero duplicate votes without exposing voter identity.',
+            architecture: 'Atomic 1-vote transactions protected by an anti-CSRF proxy and tamper-evident hash-chained ballot receipts.',
+            outcome: 'Delivered auditable, transparent student elections for DPM Politeknik CWE.',
+          },
         },
         {
           url: 'https://pemrograman-trpl.vercel.app/',
@@ -2507,6 +2955,11 @@
           key: '// pemrograman trpl',
           text: '\u2014 a programming learning platform tailored for D4 Software Engineering Technology (TRPL) students.',
           stack: ['Next.js', 'Python Runner', 'TypeScript', 'Gamification'],
+          caseStudy: {
+            problem: 'Incoming TRPL freshmen faced setup friction before writing their first Python programs.',
+            architecture: 'In-browser Python execution sandbox paired with structured matriculation modules and XP progression.',
+            outcome: 'Enabled instant zero-setup coding practice for new D4 TRPL cohorts.',
+          },
         },
         {
           url: 'https://felich-dev.vercel.app/',
@@ -2516,19 +2969,166 @@
           key: '// felich.dev',
           text: '\u2014 my previous developer portfolio featuring multilingual views, command palette search, and project archive.',
           stack: ['Next.js 16', 'Three.js', 'Firebase', 'i18n'],
+          caseStudy: {
+            problem: 'Needed a structured archive for 14+ projects, certifications, and bilingual content prior to this 3D laptop edition.',
+            architecture: 'Next.js 16 + Three.js backdrop with full EN/ID localization and Cmd+K search.',
+            outcome: 'Served as the canonical data source powering this interactive v3 portfolio.',
+          },
+        },
+      ],
+      specCases: [
+        {
+          kind: 'spec',
+          slug: 'nusantara-skies',
+          url: 'spec://nusantara-skies',
+          github: 'https://github.com/felichpehagasaginting-code',
+          title: 'NUSANTARA SKIES',
+          rows: ['FLIGHT SIMULATION', '6-DOF 120HZ ENGINE', '2026'],
+          key: '// nusantara skies',
+          metricLabel: 'Physics Loop',
+          metricValue: '120Hz 6-DOF',
+          text: '\u2014 mid-fidelity 6-DOF 120Hz double-precision flight simulator with 3 aircraft fleets (C172S, TBM930, A320neo) and MCP runtime.',
+          stack: ['Unity 6', 'C#', 'Three.js', 'MCP', 'Python'],
+          flow: [
+            { step: '01 · Flight Model', title: '6-DOF 120Hz Solver', desc: 'Double-precision aerodynamic forces & atmospheric ISA model.' },
+            { step: '02 · Fleet & Avionics', title: 'C172S · TBM930 · A320', desc: 'Switchable fleet profiles with calibrated control surfaces.' },
+            { step: '03 · Telemetry & MCP', title: 'Live MCP Runtime', desc: 'Exposes flight state & control hooks for AI/scripted testing.' },
+          ],
+          highlights: [
+            'Fixed-timestep 120Hz physics decouples rendering FPS from flight stability.',
+            'Double-precision world coordinates prevent floating-point jitter across long routes.',
+            'Modular aircraft config for Cessna 172S, TBM 930, and Airbus A320neo.',
+          ],
+          caseStudy: {
+            problem: 'Standard single-precision game engines suffer coordinate jitter over long Indonesian archipelago routes.',
+            architecture: 'Unity 6 + C# double-precision 6-DOF solver at 120Hz with an MCP runtime bridge for telemetry.',
+            outcome: 'Smooth multi-aircraft simulation across C172S, TBM930, and A320neo profiles.',
+          },
+        },
+        {
+          kind: 'spec',
+          slug: 'edge-ai-palmoil',
+          url: 'spec://edge-ai-palmoil',
+          github: 'https://github.com/felichpehagasaginting-code/Edge_AI_PalmOil',
+          title: 'EDGE AI PALMOIL',
+          rows: ['BPDPKS RESEARCH', 'MAX78000FTHR + LORA', '2026'],
+          key: '// edge ai palmoil',
+          metricLabel: 'Inference Target',
+          metricValue: 'MAX78000 CNN',
+          text: '\u2014 automated oil palm FFB ripeness classification powered by MAX78000 neural hardware, ESP-12E MQTT/LoRa gateway, and TimescaleDB.',
+          stack: ['Python', 'YOLOv8', 'MAX78000', 'ESP-12E', 'TimescaleDB'],
+          flow: [
+            { step: '01 · Vision Edge', title: 'MAX78000FTHR CNN', desc: 'Ultra-low-power hardware CNN classifies FFB ripeness on-device.' },
+            { step: '02 · Field Link', title: 'ESP-12E + LoRa/MQTT', desc: 'Transmits grade & GPS block telemetry from plantation zones.' },
+            { step: '03 · Time-Series', title: 'TimescaleDB Store', desc: 'Aggregates harvest ripeness trends per plantation block.' },
+          ],
+          highlights: [
+            'Eliminates cloud round-trips in low-connectivity palm oil estates.',
+            'YOLOv8 dataset curation quantized for MAX78000 neural accelerator.',
+            'End-to-end pipeline from field sensor node to TimescaleDB analytics.',
+          ],
+          caseStudy: {
+            problem: 'Manual oil palm fresh fruit bunch (FFB) grading in remote estates lacks connectivity for cloud inference.',
+            architecture: 'On-device CNN inference on MAX78000FTHR paired with ESP-12E LoRa/MQTT relay into TimescaleDB.',
+            outcome: 'Real-time, low-power ripeness classification directly at field collection points.',
+          },
+        },
+        {
+          kind: 'spec',
+          slug: 'gods-eye-view',
+          url: 'spec://gods-eye-view',
+          github: 'https://github.com/felichpehagasaginting-code',
+          title: "GOD'S EYE VIEW",
+          rows: ['SPATIAL INTELLIGENCE', 'CESIUMJS + VOICE AI', '2026'],
+          key: "// god's eye view",
+          metricLabel: '3D Engine',
+          metricValue: 'Cesium + SGP4',
+          text: '\u2014 real-time spatial intelligence console using CesiumJS, Google 3D Tiles, SGP4 satellite tracking, and OpenAI Realtime voice AI.',
+          stack: ['CesiumJS', 'WebGL / GLSL', 'OpenAI Realtime', 'Satellite.js'],
+          flow: [
+            { step: '01 · 3D Globe', title: 'CesiumJS + 3D Tiles', desc: 'Photorealistic global terrain & custom GLSL shader overlays.' },
+            { step: '02 · Orbital Track', title: 'SGP4 Propagation', desc: 'Live TLE orbital math via Satellite.js for active passes.' },
+            { step: '03 · Voice Ops', title: 'OpenAI Realtime', desc: 'Hands-free voice commands fly the camera and query targets.' },
+          ],
+          highlights: [
+            'Combines SGP4 orbital propagation with sub-second 3D camera fly-to.',
+            'Custom WebGL/GLSL post-processing shaders for tactical telemetry views.',
+            'Voice-driven spatial queries powered by OpenAI Realtime API.',
+          ],
+          caseStudy: {
+            problem: 'Operators inspecting satellite passes and 3D geospatial feeds face steep UI friction across multiple tools.',
+            architecture: 'CesiumJS + Google 3D Tiles unified with Satellite.js SGP4 tracking and OpenAI Realtime voice control.',
+            outcome: 'Single-screen 3D spatial console with natural voice navigation.',
+          },
+        },
+        {
+          kind: 'spec',
+          slug: 'estate-harvest-planner',
+          url: 'spec://estate-harvest-planner',
+          github: 'https://github.com/felichpehagasaginting-code/Estate-Harvest-Rotation-Planner',
+          title: 'HARVEST PLANNER',
+          rows: ['AGRITECH MOBILE', 'OFFLINE-FIRST FLUTTER', '2025'],
+          key: '// harvest planner',
+          metricLabel: 'Sync Mode',
+          metricValue: 'Offline-First',
+          text: '\u2014 offline-first Flutter decision support app automating daily oil palm block harvest priority scoring.',
+          stack: ['Dart', 'Flutter', 'AgriTech', 'Algorithm Design'],
+          flow: [
+            { step: '01 · Field Input', title: 'Offline Block Logs', desc: 'Field supervisors log fruit counts & road access without signal.' },
+            { step: '02 · Priority Engine', title: 'Rotation Scoring', desc: 'Ranks blocks by ripeness interval, yield, and haul distance.' },
+            { step: '03 · Dispatch Plan', title: 'Daily Crew Route', desc: 'Generates actionable harvest order to minimize over-ripe loss.' },
+          ],
+          highlights: [
+            '100% functional offline inside zero-signal plantation blocks.',
+            'Weighted rotation scoring balances ripeness urgency and logistics.',
+            'Clean mobile-first UX built in Dart/Flutter for field supervisors.',
+          ],
+          caseStudy: {
+            problem: 'Plantation supervisors planned daily harvest rotations on paper without live signal or priority scoring.',
+            architecture: 'Offline-first Flutter app running a deterministic block priority scoring algorithm locally.',
+            outcome: 'Consistent, data-backed daily harvest schedules regardless of cellular coverage.',
+          },
+        },
+        {
+          kind: 'spec',
+          slug: 'flight-tracker',
+          url: 'spec://flight-tracker',
+          github: 'https://github.com/felichpehagasaginting-code/FlightTracker',
+          title: 'FLIGHTTRACKER',
+          rows: ['AUTOMATION BOT', 'PLAYWRIGHT + TELEGRAM', '2025'],
+          key: '// flighttracker',
+          metricLabel: 'Route Watch',
+          metricValue: 'KNO → CGK',
+          text: '\u2014 automated Google Flights fare scraper with Playwright and instant Telegram price-drop alert dispatch.',
+          stack: ['Node.js', 'Playwright', 'Telegram Bot', 'Cron'],
+          flow: [
+            { step: '01 · Headless Scrape', title: 'Playwright Worker', desc: 'Renders dynamic Google Flights DOM on scheduled cron intervals.' },
+            { step: '02 · Delta Check', title: 'Fare Thresholds', desc: 'Compares lowest observed fare against historical baseline.' },
+            { step: '03 · Alert Push', title: 'Telegram Bot API', desc: 'Dispatches instant price-drop alerts with booking deep links.' },
+          ],
+          highlights: [
+            'Handles client-rendered Google Flights pricing reliably via Playwright.',
+            'Zero manual checking: pushes alerts only when fare drops below target.',
+            'Built for frequent KNO ↔ CGK domestic route monitoring.',
+          ],
+          caseStudy: {
+            problem: 'Domestic flight fares between Medan (KNO) and Jakarta (CGK) fluctuate sharply without reliable free alerts.',
+            architecture: 'Scheduled Node.js + Playwright scraper comparing fare deltas and pushing alerts via Telegram Bot API.',
+            outcome: 'Automated 24/7 fare monitoring with instant mobile price-drop notifications.',
+          },
         },
       ],
       allProjects: [
         { title: 'SmartPemira — Poltek CWE', type: 'Web', featured: true, liveIndex: 6, metric: 'Atomic 1-Vote Tx', desc: 'Secure digital e-voting and student legislative election system for DPM Politeknik CWE.', stack: ['Next.js', 'TypeScript', 'Anti-CSRF Proxy', 'Hash Chain'], github: 'https://github.com/felichpehagasaginting-code/SmartPemira-PoltekCWE' },
-        { title: 'Nusantara Skies', type: 'Simulation', featured: true, desc: 'Mid-fidelity 6-DOF 120Hz double-precision flight simulator with 3 aircraft fleets (C172S, TBM930, A320neo) and MCP runtime.', stack: ['Unity 6', 'C#', 'Three.js', 'MCP', 'Python'], github: 'https://github.com/felichpehagasaginting-code' },
+        { title: 'Nusantara Skies', type: 'Simulation', featured: true, specIndex: 9, metric: '120Hz 6-DOF', desc: 'Mid-fidelity 6-DOF 120Hz double-precision flight simulator with 3 aircraft fleets (C172S, TBM930, A320neo) and MCP runtime.', stack: ['Unity 6', 'C#', 'Three.js', 'MCP', 'Python'], github: 'https://github.com/felichpehagasaginting-code' },
         { title: '4tune.labs', type: 'Web', featured: true, liveIndex: 4, metric: '60fps GPU Motion', desc: 'Engineering studio platform combining web/AI development with zero-middleman hardware repair diagnostics.', stack: ['Next.js 15', 'GSAP', 'Lenis', 'MapLibre GL'], github: 'https://github.com/felichpehagasaginting-code/4tune.labs' },
         { title: 'Felys', type: 'Web', featured: true, liveIndex: 5, metric: 'Tri-Mode + Fio AI', desc: 'AI productivity and personal finance companion for students with urgency scoring and OCR receipt scanning.', stack: ['Next.js 15', 'Firebase', 'Gemini API', 'Zustand'], github: 'https://github.com/felichpehagasaginting-code/Felys' },
-        { title: 'Edge AI PalmOil', type: 'AI / IoT', featured: true, metric: 'MAX78000FTHR', desc: 'Automated oil palm FFB ripeness classification powered by MAX78000 neural hardware, ESP-12E MQTT/LoRa gateway, and TimescaleDB.', stack: ['Python', 'YOLOv8', 'MAX78000', 'ESP-12E', 'TimescaleDB'], github: 'https://github.com/felichpehagasaginting-code/Edge_AI_PalmOil' },
-        { title: "God's Eye View (GEV)", type: 'Web', featured: true, desc: 'Real-time spatial intelligence console using CesiumJS, Google 3D Tiles, SGP4 satellite tracking, and OpenAI Realtime voice AI.', stack: ['CesiumJS', 'WebGL / GLSL', 'OpenAI Realtime', 'Satellite.js'], github: 'https://github.com/felichpehagasaginting-code' },
+        { title: 'Edge AI PalmOil', type: 'AI / IoT', featured: true, specIndex: 10, metric: 'MAX78000FTHR', desc: 'Automated oil palm FFB ripeness classification powered by MAX78000 neural hardware, ESP-12E MQTT/LoRa gateway, and TimescaleDB.', stack: ['Python', 'YOLOv8', 'MAX78000', 'ESP-12E', 'TimescaleDB'], github: 'https://github.com/felichpehagasaginting-code/Edge_AI_PalmOil' },
+        { title: "God's Eye View (GEV)", type: 'Web', featured: true, specIndex: 11, metric: 'Cesium + SGP4', desc: 'Real-time spatial intelligence console using CesiumJS, Google 3D Tiles, SGP4 satellite tracking, and OpenAI Realtime voice AI.', stack: ['CesiumJS', 'WebGL / GLSL', 'OpenAI Realtime', 'Satellite.js'], github: 'https://github.com/felichpehagasaginting-code' },
         { title: 'PemrogramanTRPL', type: 'Web', featured: true, liveIndex: 7, desc: 'Interactive coding matriculation platform with in-browser live Python execution and XP gamification.', stack: ['Next.js', 'Python Runner', 'TypeScript', 'i18n'], github: 'https://github.com/felichpehagasaginting-code/PemrogramanTRPL' },
         { title: 'Photobooth-AI (NETTAS)', type: 'Web', featured: true, liveIndex: 3, desc: 'Interactive AI photobooth transforming live captures into 8+ artistic styles via Gemini AI & computer vision.', stack: ['Gemini AI', 'OpenCV', 'Computer Vision', 'Next.js'], github: 'https://github.com/felichpehagasaginting-code/Photobooth-AI' },
-        { title: 'Estate Harvest Rotation Planner', type: 'Mobile', featured: true, desc: 'Offline-first Flutter decision support app automating daily oil palm block harvest priority scoring.', stack: ['Dart', 'Flutter', 'AgriTech', 'Algorithm Design'], github: 'https://github.com/felichpehagasaginting-code/Estate-Harvest-Rotation-Planner' },
-        { title: 'FlightTracker (KNO → CGK)', type: 'Automation', featured: true, desc: 'Automated Google Flights fare scraper with Playwright and instant Telegram price-drop alert dispatch.', stack: ['Node.js', 'Playwright', 'Telegram Bot', 'Cron'], github: 'https://github.com/felichpehagasaginting-code/FlightTracker' },
+        { title: 'Estate Harvest Rotation Planner', type: 'Mobile', featured: true, specIndex: 12, metric: 'Offline-First', desc: 'Offline-first Flutter decision support app automating daily oil palm block harvest priority scoring.', stack: ['Dart', 'Flutter', 'AgriTech', 'Algorithm Design'], github: 'https://github.com/felichpehagasaginting-code/Estate-Harvest-Rotation-Planner' },
+        { title: 'FlightTracker (KNO → CGK)', type: 'Automation', featured: true, specIndex: 13, metric: 'Playwright Bot', desc: 'Automated Google Flights fare scraper with Playwright and instant Telegram price-drop alert dispatch.', stack: ['Node.js', 'Playwright', 'Telegram Bot', 'Cron'], github: 'https://github.com/felichpehagasaginting-code/FlightTracker' },
         { title: 'Second Home Coffee', type: 'Web', featured: false, liveIndex: 0, desc: 'Bekasi coffee shop showcase with menu exploration, promos, and direct WhatsApp ordering.', stack: ['Next.js', 'Tailwind CSS', 'UI/UX'], github: 'https://github.com/felichpehagasaginting-code' },
         { title: 'BOTB 2026', type: 'Web', featured: false, liveIndex: 1, desc: 'Real-time Battle of the Brain quiz arena with timers, answer validation, and automatic scoring.', stack: ['Next.js', 'TypeScript', 'Realtime State'], github: 'https://github.com/felichpehagasaginting-code' },
         { title: 'NETTAS 2026 Portal', type: 'Web', featured: false, liveIndex: 2, desc: 'Collaborative opening-ceremony portal serving hundreds of participants live.', stack: ['Next.js', 'TypeScript', 'Framer Motion'], github: 'https://github.com/felichpehagasaginting-code/NETTAS-2026' },
@@ -2566,21 +3166,28 @@
 
       const browserBody = $('browserBody');
       const browserUrlText = $('browserUrlText');
+      const browserModeBadge = $('browserModeBadge');
       const browserOpenLink = $('browserOpenLink');
       const browserPrev = $('browserPrev');
       const browserNext = $('browserNext');
       const browserReload = $('browserReload');
       const browserSwitchBtn = $('browserSwitchBtn');
       const browserSwitchLabel = $('browserSwitchLabel');
+      const browserViewportBtn = $('browserViewportBtn');
       const switcherPopover = $('switcherPopover');
+      const caseNotesPopover = $('caseNotesPopover');
+      const caseNotesClose = $('caseNotesClose');
 
       const btnStudio = $('btnStudio');
       const btnPortfolio = $('btnPortfolio');
       const btnBackHero = $('btnBackHero');
       const btnContacts = $('btnContacts');
       const btnDiscuss = $('btnDiscuss');
+      const btnLang = $('btnLang');
       const btnCmd = $('btnCmd');
       const btnLogo = $('btnLogo');
+      const coachmark = $('coachmark');
+      const coachmarkClose = $('coachmarkClose');
 
       const mWm = $('mWm');
       const mWmText = $('mWmText');
@@ -2604,8 +3211,153 @@
       const btnPrev = $('btnPrev');
       const btnNext = $('btnNext');
 
-      const navTags = [btnStudio, btnPortfolio, btnContacts, btnDiscuss, btnCmd];
+      const navTags = [btnStudio, btnPortfolio, btnContacts, btnDiscuss, btnLang, btnCmd];
+      const allCases = [...SITE_CONFIG.cases, ...(SITE_CONFIG.specCases || [])];
       const casePanes = [];
+
+      function safeGetStorage(key) {
+        try {
+          return window.localStorage ? window.localStorage.getItem(key) : null;
+        } catch {
+          return null;
+        }
+      }
+
+      function safeSetStorage(key, val) {
+        try {
+          if (window.localStorage) window.localStorage.setItem(key, val);
+        } catch {
+          // Ignore storage errors in restricted browsing contexts
+        }
+      }
+
+      const I18N = {
+        en: {
+          studio: 'my studio',
+          portfolio: 'portfolio',
+          contacts: 'contacts',
+          discuss: 'discuss a project',
+          backHero: '\u2190 hero',
+          scrollHint: 'scroll into the work',
+          coachmark: 'Tip: Click IPC 2026 card, Engineer Card, Laptop, or press \u2318K',
+          downloadCv: 'Download CV (PDF)',
+          copySummary: 'Copy Recruiter Summary',
+          sendWa: 'Send via WhatsApp',
+          sendEmail: 'Open in email',
+          copyBrief: 'Copy brief',
+          prob: 'Problem',
+          arch: 'Architecture',
+          out: 'Outcome',
+          bio: [
+            'D4 Software Engineering Technology (TRPL) student at Politeknik Kelapa Sawit Citra Widya Edukasi (GPA 3.89 / 4.00) and BPDPKS Full Scholarship awardee.',
+            'Founder of 4tune.labs, building full-stack web apps, Edge AI vision systems (MAX78000 / YOLOv8), and hardware diagnostics — plus Chairman of DPM Komisariat I.',
+          ],
+          tabs: {
+            overview: 'Overview',
+            journey: 'Journey',
+            skills: 'Skills',
+            achievements: 'Achievements',
+            uses: 'Lab & Uses',
+            projects: 'All 14 Projects',
+          },
+        },
+        id: {
+          studio: 'profil & karya',
+          portfolio: 'portofolio',
+          contacts: 'kontak',
+          discuss: 'diskusi proyek',
+          backHero: '\u2190 beranda',
+          scrollHint: 'gulir untuk masuk',
+          coachmark: 'Tips: Klik kartu IPC 2026, Engineer Card, Laptop, atau tekan \u2318K',
+          downloadCv: 'Unduh CV (PDF)',
+          copySummary: 'Salin Ringkasan Rekruter',
+          sendWa: 'Kirim via WhatsApp',
+          sendEmail: 'Buka di email',
+          copyBrief: 'Salin brief',
+          prob: 'Masalah',
+          arch: 'Arsitektur',
+          out: 'Hasil',
+          bio: [
+            'Mahasiswa D4 Teknologi Rekayasa Perangkat Lunak (TRPL) di Politeknik Kelapa Sawit Citra Widya Edukasi (IPK 3.89 / 4.00) dan penerima Beasiswa Penuh BPDPKS.',
+            'Founder 4tune.labs yang membangun aplikasi web full-stack, sistem Edge AI vision (MAX78000 / YOLOv8), dan diagnostik hardware — sekaligus Ketua Komisi I DPM.',
+          ],
+          tabs: {
+            overview: 'Ringkasan',
+            journey: 'Perjalanan',
+            skills: 'Keahlian',
+            achievements: 'Pencapaian',
+            uses: 'Lab & Perangkat',
+            projects: 'Semua 14 Proyek',
+          },
+        },
+      };
+
+      let curLang = safeGetStorage('lichz_lang') === 'id' ? 'id' : 'en';
+
+      function applyLang(lang) {
+        curLang = lang === 'id' ? 'id' : 'en';
+        safeSetStorage('lichz_lang', curLang);
+        const dict = I18N[curLang];
+        document.documentElement.lang = curLang;
+        btnLang.textContent = curLang.toUpperCase();
+        btnStudio.textContent = dict.studio;
+        btnPortfolio.textContent = dict.portfolio;
+        btnContacts.textContent = dict.contacts;
+        btnDiscuss.textContent = dict.discuss;
+        btnBackHero.textContent = dict.backHero;
+        hintText.textContent = dict.scrollHint;
+        $('coachmarkText').textContent = dict.coachmark;
+        $('btnDownloadCvModal').textContent = dict.downloadCv;
+        $('btnCopySummaryModal').textContent = dict.copySummary;
+        $('btnSendWa').textContent = dict.sendWa;
+        $('btnSubmitEmail').textContent = dict.sendEmail;
+        $('btnCopyBrief').textContent = dict.copyBrief;
+        $('caseNotesProbLbl').textContent = dict.prob;
+        $('caseNotesArchLbl').textContent = dict.arch;
+        $('caseNotesOutLbl').textContent = dict.out;
+        document.querySelectorAll('.d-tab').forEach((t) => {
+          const key = t.dataset.dtab;
+          if (key && dict.tabs[key]) t.textContent = dict.tabs[key];
+        });
+        const bioPs = document.querySelectorAll('#dPanelOverview .bio-stack p');
+        bioPs.forEach((pEl, i) => {
+          if (dict.bio[i]) pEl.textContent = dict.bio[i];
+        });
+        const ovCv = $('btnDownloadCvOverview');
+        const ovSum = $('btnCopySummaryOverview');
+        if (ovCv) ovCv.textContent = dict.downloadCv;
+        if (ovSum) ovSum.textContent = dict.copySummary;
+      }
+
+      function showCoachmarkIfFirstVisit() {
+        if (RM || mode !== 'hero') return;
+        if (safeGetStorage('lichz_seen_coachmark') === '1') return;
+        coachmark.classList.add('show');
+      }
+
+      function dismissCoachmark() {
+        coachmark.classList.remove('show');
+        safeSetStorage('lichz_seen_coachmark', '1');
+      }
+
+      function copyRecruiterSummary(statusEl) {
+        const summary = [
+          'Felich Pehagasa Ginting — Software & Edge AI Engineer',
+          'Education: D4 Software Engineering Technology (TRPL), Politeknik CWE (GPA 3.89 / 4.00, BPDPKS Scholar)',
+          'Experience: Founder @ 4tune.labs | Chairman Commission I @ DPM Poltek CWE | Red Hat Student Ambassador',
+          'Core Stack: Next.js, TypeScript, Python, YOLOv8, MAX78000, Firebase, Docker, Playwright',
+          'Highlights: 14 shipped projects (SmartPemira, Felys, Edge AI PalmOil, Nusantara Skies, God\'s Eye View), 18+ certifications & awards',
+          'Portfolio: https://lichz-eng.vercel.app/ | Email: felichpehagasaginting@gmail.com | WhatsApp: +62 823-8652-6982',
+        ].join('\n');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(summary).then(
+            () => { statusEl.textContent = curLang === 'id' ? 'Ringkasan rekruter disalin ke clipboard.' : 'Recruiter summary copied to clipboard.'; },
+            () => { statusEl.textContent = curLang === 'id' ? 'Gagal menyalin otomatis — gunakan Download CV.' : 'Clipboard blocked — use Download CV (PDF).'; }
+          );
+        } else {
+          statusEl.textContent = curLang === 'id' ? 'Clipboard tidak tersedia.' : 'Clipboard unavailable.';
+        }
+      }
 
       let mode = 'hero';
       let cur = 0;
@@ -2619,6 +3371,7 @@
       let currentDossierTab = 'overview';
       let currentModalTab = 'contacts';
       let returnAnims = [];
+      let browserViewport = 'desktop';
 
       /* ---------- 1. On-Demand Semi-3D Parallax Controller (#4) ---------- */
       let targetPx = 0;
@@ -2717,40 +3470,108 @@
         mBadgeWrap.appendChild(clone);
         mBadge = clone;
 
-        // Build mini-browser panes & switcher list for all 9 live sites
+        // Build mini-browser panes & switcher list for 9 live sites + 5 architecture spec decks
         browserBody.textContent = '';
         switcherPopover.textContent = '';
-        SITE_CONFIG.cases.forEach((c, idx) => {
+
+        const addSwitchHeader = (label) => {
+          const h = document.createElement('div');
+          h.className = 'switcher-group-label';
+          h.textContent = label;
+          switcherPopover.appendChild(h);
+        };
+
+        addSwitchHeader('Live Web Apps (09)');
+        allCases.forEach((c, idx) => {
+          if (idx === SITE_CONFIG.cases.length) {
+            addSwitchHeader('Architecture Spec Decks (05)');
+          }
+
           const pane = document.createElement('div');
-          pane.className = 'browser-pane';
+          const isSpec = c.kind === 'spec';
+          pane.className = 'browser-pane ' + (isSpec ? 'is-spec' : 'is-live');
 
-          const loader = document.createElement('div');
-          loader.className = 'browser-loader';
-          const spin = document.createElement('span');
-          spin.className = 'browser-spinner';
-          const msg = document.createElement('span');
-          msg.textContent = 'Loading ' + c.url.replace(/^https?:\/\//, '').replace(/\/$/, '') + '...';
-          loader.append(spin, msg);
+          if (isSpec) {
+            const deck = document.createElement('div');
+            deck.className = 'spec-deck';
 
-          const iframe = document.createElement('iframe');
-          iframe.title = c.title + ' live preview';
-          iframe.loading = 'lazy';
-          iframe.referrerPolicy = 'no-referrer-when-downgrade';
-          iframe.dataset.src = c.url;
-          iframe.addEventListener('load', () => {
-            if (iframe.getAttribute('src')) loader.classList.add('done');
-          });
+            const head = document.createElement('div');
+            head.className = 'spec-head';
+            const headLeft = document.createElement('div');
+            headLeft.append(
+              el('div', 'spec-kicker', c.rows[0] + ' // ' + c.rows[1]),
+              el('h3', '', c.title)
+            );
+            const metricBox = document.createElement('div');
+            metricBox.className = 'spec-metric-box';
+            metricBox.append(
+              el('small', '', c.metricLabel || 'Architecture'),
+              el('strong', '', c.metricValue || c.rows[2])
+            );
+            head.append(headLeft, metricBox);
 
-          pane.append(iframe, loader);
-          browserBody.appendChild(pane);
-          casePanes.push({ pane, iframe, loader, config: c, loaded: false });
+            const flow = document.createElement('div');
+            flow.className = 'spec-flow';
+            (c.flow || []).forEach((node) => {
+              const card = document.createElement('div');
+              card.className = 'spec-node';
+              card.append(
+                el('span', 'spec-node-step', node.step),
+                el('h4', '', node.title),
+                el('p', '', node.desc)
+              );
+              flow.appendChild(card);
+            });
+
+            const specs = document.createElement('div');
+            specs.className = 'spec-specs';
+            const ul = document.createElement('ul');
+            ul.className = 'spec-bullets';
+            (c.highlights || []).forEach((pt) => {
+              const li = document.createElement('li');
+              li.textContent = pt;
+              ul.appendChild(li);
+            });
+            const stackBox = document.createElement('div');
+            stackBox.className = 'spec-stack';
+            (c.stack || []).forEach((st) => stackBox.appendChild(el('span', '', st)));
+            specs.append(ul, stackBox);
+
+            deck.append(head, flow, specs);
+            pane.appendChild(deck);
+            browserBody.appendChild(pane);
+            casePanes.push({ pane, iframe: null, loader: null, config: c, loaded: true });
+          } else {
+            const loader = document.createElement('div');
+            loader.className = 'browser-loader';
+            const spin = document.createElement('span');
+            spin.className = 'browser-spinner';
+            const msg = document.createElement('span');
+            msg.textContent = 'Loading ' + c.url.replace(/^https?:\/\//, '').replace(/\/$/, '') + '...';
+            loader.append(spin, msg);
+
+            const iframe = document.createElement('iframe');
+            iframe.title = c.title + ' live preview';
+            iframe.loading = 'lazy';
+            iframe.referrerPolicy = 'no-referrer-when-downgrade';
+            iframe.dataset.src = c.url;
+            iframe.addEventListener('load', () => {
+              if (iframe.getAttribute('src')) loader.classList.add('done');
+            });
+
+            pane.append(iframe, loader);
+            browserBody.appendChild(pane);
+            casePanes.push({ pane, iframe, loader, config: c, loaded: false });
+          }
 
           const sItem = document.createElement('button');
           sItem.type = 'button';
           sItem.className = 'switcher-item';
           sItem.role = 'menuitem';
           const left = document.createElement('span');
-          left.textContent = String(idx + 1).padStart(2, '0') + ' · ' + c.title;
+          left.textContent = isSpec
+            ? 'S' + String(idx - SITE_CONFIG.cases.length + 1).padStart(2, '0') + ' · ' + c.title
+            : String(idx + 1).padStart(2, '0') + ' · ' + c.title;
           const right = document.createElement('small');
           right.textContent = c.rows[1];
           sItem.append(left, right);
@@ -2764,6 +3585,7 @@
         fillCase(0);
         hydrateModal();
         hydrateDossier();
+        applyLang(curLang);
       }
 
       /* ---------- 3. Responsive Pose Engine ---------- */
@@ -2909,6 +3731,7 @@
         const preEls = document.querySelectorAll('.pre');
         preEls.forEach((el) => el.classList.remove('pre'));
         if (RM) return;
+        setTimeout(showCoachmarkIfFirstVisit, 1200);
 
         navTags.forEach((tag, i) => {
           anim(
@@ -3119,15 +3942,36 @@
               });
               startSway();
               wakeParallax();
+              showCoachmarkIfFirstVisit();
             }
           })
           .catch(() => {});
       }
 
+      function openCaseNotes(i) {
+        const c = allCases[i];
+        if (!c || !c.caseStudy) return;
+        $('caseNotesTitle').textContent = c.title + ' — Case Notes';
+        $('caseNotesProb').textContent = c.caseStudy.problem;
+        $('caseNotesArch').textContent = c.caseStudy.architecture;
+        $('caseNotesOut').textContent = c.caseStudy.outcome;
+        caseNotesPopover.classList.add('open');
+      }
+
+      function closeCaseNotes() {
+        caseNotesPopover.classList.remove('open');
+      }
+
       function fillCase(i) {
-        const c = SITE_CONFIG.cases[i];
-        const total = String(SITE_CONFIG.cases.length).padStart(2, '0');
-        const idx = String(i + 1).padStart(2, '0');
+        const c = allCases[i];
+        const isSpec = c.kind === 'spec';
+        const liveCount = SITE_CONFIG.cases.length;
+        const specCount = (SITE_CONFIG.specCases || []).length;
+        const total = String(isSpec ? specCount : liveCount).padStart(2, '0');
+        const idx = String(isSpec ? i - liveCount + 1 : i + 1).padStart(2, '0');
+        const badgeLabel = isSpec ? 'SPEC ' + idx + ' / ' + total : idx + ' / ' + total;
+
+        closeCaseNotes();
         ticketTitle.textContent = c.title;
         ticketRows.textContent = '';
         c.rows.forEach((line) => {
@@ -3139,8 +3983,8 @@
 
         descKey.textContent = c.key;
         descText.textContent = c.text;
-        descNum.textContent = idx + ' / ' + total;
-        browserSwitchLabel.textContent = idx + ' / ' + total;
+        descNum.textContent = badgeLabel;
+        browserSwitchLabel.textContent = badgeLabel;
 
         caseTags.textContent = '';
         (c.stack || []).slice(0, 4).forEach((tech) => {
@@ -3150,24 +3994,40 @@
         });
 
         caseLinks.textContent = '';
-        const liveA = document.createElement('a');
-        liveA.href = c.url;
-        liveA.target = '_blank';
-        liveA.rel = 'noopener noreferrer';
-        liveA.textContent = 'Live Site \u2197';
-        caseLinks.appendChild(liveA);
+        if (!isSpec) {
+          const liveA = document.createElement('a');
+          liveA.href = c.url;
+          liveA.target = '_blank';
+          liveA.rel = 'noopener noreferrer';
+          liveA.textContent = 'Live Site \u2197';
+          caseLinks.appendChild(liveA);
+        }
         if (c.github) {
           const ghA = document.createElement('a');
-          ghA.className = 'ghost';
+          ghA.className = isSpec ? '' : 'ghost';
           ghA.href = c.github;
           ghA.target = '_blank';
           ghA.rel = 'noopener noreferrer';
           ghA.textContent = 'GitHub \u2197';
           caseLinks.appendChild(ghA);
         }
+        if (c.caseStudy) {
+          const notesBtn = document.createElement('button');
+          notesBtn.type = 'button';
+          notesBtn.className = 'case-notes-btn';
+          notesBtn.id = 'btnCaseNotes';
+          notesBtn.textContent = 'Case Notes';
+          notesBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (caseNotesPopover.classList.contains('open')) closeCaseNotes();
+            else openCaseNotes(i);
+          });
+          caseLinks.appendChild(notesBtn);
+        }
 
         btnPrev.classList.toggle('dim', i === 0);
-        Array.from(switcherPopover.children).forEach((el, k) => el.classList.toggle('active', k === i));
+        const switchBtns = switcherPopover.querySelectorAll('.switcher-item');
+        switchBtns.forEach((el, k) => el.classList.toggle('active', k === i));
 
         if (isMobile()) {
           root.style.setProperty('--th', (ticket.offsetHeight || 150) + 'px');
@@ -3175,9 +4035,18 @@
       }
 
       function syncBrowserBar(i) {
-        const c = SITE_CONFIG.cases[i];
-        browserUrlText.textContent = c.url.replace(/^https?:\/\//, '').replace(/\/$/, '');
-        browserOpenLink.href = c.url;
+        const c = allCases[i];
+        const isSpec = c.kind === 'spec';
+        browserUrlText.textContent = isSpec
+          ? 'spec://' + (c.slug || getCaseSlug(c))
+          : c.url.replace(/^https?:\/\//, '').replace(/\/$/, '');
+        browserOpenLink.href = isSpec ? (c.github || '#') : c.url;
+        browserOpenLink.textContent = isSpec ? 'GitHub \u2197' : 'Open \u2197';
+        browserModeBadge.textContent = isSpec ? 'SPEC DECK' : 'LIVE';
+        browserModeBadge.classList.toggle('spec', isSpec);
+        browserViewportBtn.style.display = isSpec ? 'none' : '';
+        browserReload.style.display = isSpec ? 'none' : '';
+        browserBody.classList.toggle('is-mobile-view', !isSpec && browserViewport === 'mobile');
       }
 
       function ensurePaneLoaded(i) {
@@ -3456,12 +4325,21 @@
 
       function nextCase() {
         if (busy || mode !== 'case') return;
-        swapTo((cur + 1) % SITE_CONFIG.cases.length);
+        const liveLen = SITE_CONFIG.cases.length;
+        if (cur < liveLen) {
+          swapTo((cur + 1) % liveLen);
+        } else {
+          const specStart = liveLen;
+          const specCount = allCases.length - liveLen;
+          swapTo(specStart + ((cur - specStart + 1) % specCount));
+        }
       }
 
       function prevCase() {
         if (busy || mode !== 'case') return;
+        const liveLen = SITE_CONFIG.cases.length;
         if (cur === 0) toHero();
+        else if (cur === liveLen) toHero();
         else swapTo(cur - 1);
       }
 
@@ -3484,8 +4362,8 @@
           nextHash = '#studio/' + currentDossierTab;
         } else if (activeOverlay === modalBackdrop) {
           nextHash = '#' + currentModalTab;
-        } else if (mode === 'case' && SITE_CONFIG.cases[cur]) {
-          nextHash = '#case/' + getCaseSlug(SITE_CONFIG.cases[cur]);
+        } else if (mode === 'case' && allCases[cur]) {
+          nextHash = '#case/' + getCaseSlug(allCases[cur]);
         }
         const targetUrl = nextHash ? nextHash : location.pathname + location.search;
         if (location.hash !== nextHash) {
@@ -3512,7 +4390,7 @@
             openDossier(validTabs.includes(tab) ? tab : 'overview', null);
           } else if (h.startsWith('case/')) {
             const slug = h.slice(5);
-            const idx = SITE_CONFIG.cases.findIndex((c) => getCaseSlug(c) === slug);
+            const idx = allCases.findIndex((c) => getCaseSlug(c) === slug);
             if (idx >= 0) {
               if (instant) arriveCase(idx, true);
               else toCase(idx);
@@ -3625,6 +4503,20 @@
         availRow.style.marginTop = '12px';
         SITE_CONFIG.profile.availability.forEach((a) => availRow.appendChild(el('span', 'pill dark', 'Open: ' + a)));
         bioBox.appendChild(availRow);
+
+        const ovActions = el('div', 'overview-actions');
+        const cvLink = el('a', 'btn-sm primary', I18N[curLang].downloadCv);
+        cvLink.id = 'btnDownloadCvOverview';
+        cvLink.href = 'assets/cv-felich.pdf';
+        cvLink.download = 'CV-Felich-Pehagasa-Ginting.pdf';
+        const copySumBtn = el('button', 'btn-sm secondary', I18N[curLang].copySummary);
+        copySumBtn.type = 'button';
+        copySumBtn.id = 'btnCopySummaryOverview';
+        const ovStatus = el('span', 'overview-status');
+        copySumBtn.addEventListener('click', () => copyRecruiterSummary(ovStatus));
+        ovActions.append(cvLink, copySumBtn, ovStatus);
+        bioBox.appendChild(ovActions);
+
         ov.appendChild(bioBox);
 
         const eduGrid = el('div', 'card-grid');
@@ -3782,6 +4674,14 @@
                     toCase(p.liveIndex);
                   });
                   acts.appendChild(previewBtn);
+                } else if (typeof p.specIndex === 'number') {
+                  const specBtn = el('button', 'btn-sm primary', 'Inspect Spec in Laptop \u2192');
+                  specBtn.type = 'button';
+                  specBtn.addEventListener('click', () => {
+                    closeAllOverlays(false);
+                    toCase(p.specIndex);
+                  });
+                  acts.appendChild(specBtn);
                 }
                 if (p.github) {
                   const gh = el('a', 'btn-sm secondary', 'GitHub \u2197');
@@ -3912,6 +4812,15 @@
         }
       });
 
+      $('btnCopySummaryModal').addEventListener('click', () => copyRecruiterSummary(contactStatus));
+
+      $('btnSendWa').addEventListener('click', () => {
+        const waNum = (SITE_CONFIG.contact.phone || '+62 823-8652-6982').replace(/[^\d]/g, '');
+        const text = encodeURIComponent(buildBriefText());
+        window.open(`https://wa.me/${waNum}?text=${text}`, '_blank', 'noopener,noreferrer');
+        discussStatus.textContent = curLang === 'id' ? 'Membuka WhatsApp...' : 'Opening WhatsApp...';
+      });
+
       scopeChips.addEventListener('click', (e) => {
         const btn = e.target.closest('.chip');
         if (!btn) return;
@@ -3967,9 +4876,10 @@
         const projects = SITE_CONFIG.allProjects.map((p) => ({
           title: p.title,
           sub: p.desc,
-          badge: typeof p.liveIndex === 'number' ? 'LIVE IN LAPTOP' : p.type.toUpperCase(),
+          badge: typeof p.liveIndex === 'number' ? 'LIVE IN LAPTOP' : (typeof p.specIndex === 'number' ? 'SPEC DECK' : p.type.toUpperCase()),
           run: () => {
             if (typeof p.liveIndex === 'number') toCase(p.liveIndex);
+            else if (typeof p.specIndex === 'number') toCase(p.specIndex);
             else openDossier('projects');
           },
         }));
@@ -4045,8 +4955,13 @@
       });
 
       /* ---------- 9. Event Bindings (Wheel, Touch, Keys, Clicks) ---------- */
-      btnStudio.addEventListener('click', () => openDossier('overview', btnStudio));
-      badgeHit.addEventListener('click', () => openDossier('overview', badgeHit));
+      btnLang.addEventListener('click', () => {
+        applyLang(curLang === 'en' ? 'id' : 'en');
+      });
+      coachmarkClose.addEventListener('click', () => dismissCoachmark());
+
+      btnStudio.addEventListener('click', () => { dismissCoachmark(); openDossier('overview', btnStudio); });
+      badgeHit.addEventListener('click', () => { dismissCoachmark(); openDossier('overview', badgeHit); });
       badgeHit.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
@@ -4057,9 +4972,9 @@
       ipcCard.addEventListener('click', () => openDossier('achievements', ipcCard));
       mIpcBtn.addEventListener('click', () => openDossier('achievements', mIpcBtn));
 
-      btnPortfolio.addEventListener('click', () => toCase(0));
-      mLaptopBtn.addEventListener('click', () => toCase(0));
-      heroLaptop.addEventListener('click', () => toCase(0));
+      btnPortfolio.addEventListener('click', () => { dismissCoachmark(); toCase(0); });
+      mLaptopBtn.addEventListener('click', () => { dismissCoachmark(); toCase(0); });
+      heroLaptop.addEventListener('click', () => { dismissCoachmark(); toCase(0); });
       heroLaptop.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
@@ -4074,6 +4989,15 @@
       browserNext.addEventListener('click', () => nextCase());
       browserPrev.addEventListener('click', () => prevCase());
       browserReload.addEventListener('click', () => reloadCurrentPane());
+      browserViewportBtn.addEventListener('click', () => {
+        browserViewport = browserViewport === 'desktop' ? 'mobile' : 'desktop';
+        const isMob = browserViewport === 'mobile';
+        browserViewportBtn.classList.toggle('mobile-on', isMob);
+        browserViewportBtn.setAttribute('aria-pressed', String(isMob));
+        browserViewportBtn.textContent = isMob ? 'Mobile 390' : 'Desktop 1280';
+        syncBrowserBar(cur);
+      });
+      caseNotesClose.addEventListener('click', () => closeCaseNotes());
 
       browserSwitchBtn.addEventListener('click', (e) => {
         e.stopPropagation();
@@ -4173,7 +5097,8 @@
         }
 
         if (e.key === 'Escape') {
-          toHero();
+          if (caseNotesPopover.classList.contains('open')) closeCaseNotes();
+          else toHero();
         } else if (nextKeys.includes(e.key) || e.key === 'ArrowRight') {
           e.preventDefault();
           nextCase();

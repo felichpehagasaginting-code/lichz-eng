@@ -1,0 +1,61 @@
+name: Weekly Link & Frame Health
+
+on:
+  schedule:
+    - cron: '0 2 * * 1'
+  workflow_dispatch:
+
+jobs:
+  link-health:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check live portfolio URLs and X-Frame-Options headers
+        run: |
+          python3 - <<'PY'
+          import time
+          import urllib.request
+          import urllib.error
+
+          URLS = [
+              "https://lichz-eng.vercel.app/",
+              "https://secondhomecoffee.vercel.app/",
+              "https://botb26.vercel.app/",
+              "https://nettas-2026.vercel.app/",
+              "https://nettaspbai.vercel.app/",
+              "https://4tunelabs.vercel.app/",
+              "https://felys.vercel.app/",
+              "https://smart-pemira-poltek-cwe.vercel.app/",
+              "https://pemrograman-trpl.vercel.app/",
+              "https://felich-dev.vercel.app/",
+          ]
+
+          failures = []
+          for url in URLS:
+              ok = False
+              last_err = None
+              for attempt in range(2):
+                  try:
+                      req = urllib.request.Request(url, method="GET", headers={"User-Agent": "lichz-link-health/1.0"})
+                      with urllib.request.urlopen(req, timeout=15) as resp:
+                          status = resp.status
+                          xfo = (resp.headers.get("X-Frame-Options") or "").strip().upper()
+                          if status != 200:
+                              last_err = f"HTTP {status}"
+                          elif url != "https://lichz-eng.vercel.app/" and xfo in ("DENY", "SAMEORIGIN"):
+                              last_err = f"Blocked by X-Frame-Options: {xfo}"
+                          else:
+                              print(f"OK {status} {url} (XFO={xfo or 'none'})")
+                              ok = True
+                              break
+                  except Exception as exc:
+                      last_err = str(exc)
+                  time.sleep(2)
+              if not ok:
+                  failures.append(f"{url}: {last_err}")
+
+          if failures:
+              print("\nFAILURES:")
+              for f in failures:
+                  print(" -", f)
+              raise SystemExit(1)
+          PY

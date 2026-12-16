@@ -3,8 +3,10 @@ Tujuan: One-screen interactive portfolio ("Laptop Dive" Semi-3D Monochrome Studi
 Stack dan versi: Vanilla HTML5, CSS3 (`perspective: 1300px`, `preserve-3d`, `@property`, Web Animations API), Vanilla ES2022 JS, Google Fonts (`Inter Tight`, `Caveat Brush`, `Anton`).
 Command: install=none | dev=python -m http.server 8000 | lint=node --check (extracted inline JS) | test=Playwright 1440px, 375px, reduced-motion | build=none (single-file)
 Struktur folder penting:
-- `index.html` — aplikasi portfolio lengkap (semi-3D monochrome hero, 3D Laptop Dive, full-color live mini-browser, Studio Dossier 6 tabs, `Ctrl+K` Command Palette, Contacts/Discuss Modal, `SITE_CONFIG`)
-- `assets/hero/` — cutout & scene WebP lokal yang diekstrak dari foto asli Felich (`felich-main.webp`, `felich-ipc-scene.webp`, `felich-avatar.webp`)
+- `index.html` — aplikasi portfolio lengkap (semi-3D monochrome hero, 3D Laptop Dive, full-color live mini-browser dengan toggle Desktop/Mobile, 5 Interactive Spec Decks, Case Notes breakdown, bilingual `EN / ID`, first-visit coachmark, Studio Dossier 6 tabs, `Ctrl+K` Command Palette, Contacts/Discuss Modal + WhatsApp & CV pack)
+- `assets/hero/` — cutout & scene WebP lokal + `og-cover.png` (`1200×630` OpenGraph cover)
+- `assets/cv-felich.pdf` — CV resmi siap unduh dari modal Contacts & Studio Dossier
+- `.github/workflows/link-health.yml` — pengecekan mingguan status HTTP 200 & header `X-Frame-Options` ke-9 live URLs
 - `docs/spec.md` — spesifikasi produk, desain monochrome NOCTARA, dan arsitektur v2
 - `scripts/check.py` — secret scan & project check bawaan template
 Keputusan penting (dan alasannya):
