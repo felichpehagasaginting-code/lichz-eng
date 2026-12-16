@@ -1,56 +1,27 @@
-# Spec: Felich — "Laptop Dive" Portfolio Hero
+# Spec: `lichz-eng` v2 — Semi-3D Monochrome Studio & Laptop Dive Portfolio
 
 ## Masalah, user, metrik sukses
-- **Masalah**: Portfolio statis biasa kurang menunjukkan karakter teknis dan kualitas eksekusi visual sejak detik pertama.
-- **User**: Recruiter, kolaborator riset/organisasi, dan klien potensial (studio `4tune.labs`) yang mengunjungi portfolio di desktop maupun mobile.
+- **Masalah**: Portfolio v1 masih memakai foto/video studio placeholder pihak ketiga dan baru memuat ringkasan data awal.
+- **User**: Recruiter, kolaborator riset/organisasi, dan klien `4tune.labs` di desktop dan mobile.
 - **Metrik sukses**:
-  - Halaman langsung tampil dengan hero layering yang rapi (wordmark di belakang subjek, handwriting, badge interaktif) tanpa scroll halaman (`overflow: hidden`).
-  - Transisi "Laptop Dive" berjalan halus (~1.72 detik via Blob-buffered MP4 + kurva sinusoidal `playbackRate`) di desktop (`1440x900`) dan mobile (`375x812`).
-  - Pengunjung bisa berpindah antar project case lewat wheel, touch swipe, keyboard, tombol prev/next, atau klik layar laptop, serta mengakses kontak / form diskusi project lewat modal.
-  - Semua teks & aset mudah diganti lewat satu objek `SITE_CONFIG`.
+  - Identitas visual 100% autentik memakai kedua foto asli Felich dalam komposisi 5-layer Semi-3D Monochrome (`NOCTARA` obsidian–silver).
+  - Transisi 3D Laptop Dive masuk ke full-color Live Mini-Browser (9 live `<iframe>` projects + Quick Switcher + tech pills).
+  - Seluruh data canonical `felich.dev` (GPA 3.89, BPDPKS Scholar, 8 Journey Milestones, 4 kategori Skills, 18 Achievements, 14 Projects, serta spek terbaru Lenovo LOQ 15 i5-13450HX + RTX 5050 + Windows Latest) dapat diakses lewat **Studio Dossier** dan **Command Palette (`Ctrl+K` / `⌘K`)**.
 
 ## Scope (masuk / tidak masuk)
 - **Masuk**:
-  - Single-file `index.html` (inline CSS + JS, Google Fonts via `<link>`).
-  - Hero layering (`plate`, `svg.wm`, `cut`, `.badge` dengan idle sway + additive hover swing, `.script`, scroll hint).
-  - Transisi `toCase`, `arriveCase`, `swapTo`, `toHero` lengkap dengan `@property` edge-fade masks dan reduced-motion fallback.
-  - Data sementara dari CV Felich Pehagasa Ginting (SmartPemira, NETTAS Portal, Edge-Vision AI) di atas media placeholder Haldoren sampai foto/video pribadi menyusul.
-  - Contact & Discuss a Project modal (tactile card style, copy email, direct links, dan mailto brief generator).
+  - Aset hero WebP lokal di `assets/hero/` (`felich-main.webp`, `felich-ipc-scene.webp`, `felich-avatar.webp`).
+  - Palet monochrome charcoal–silver (`--bg-900: #111214`, `--bg-800: #1c1e22`, `--silver: #e2e5ea`), perspective floor grid, film grain.
+  - Lerped pointer 3D parallax (`--px`, `--py`) & 3D Camera Dive ke live mini-browser.
+  - Studio Dossier (6 tabs + filter), Command Palette (`Ctrl+K`/`⌘K`), Quick Switcher popover, Enhanced Contacts & Discuss Modal.
 - **Tidak masuk**:
-  - Backend server, database, CMS, atau form submission API.
-  - Pengunduhan / re-encoding aset media ke dalam repo.
-  - Multi-page routing.
+  - Backend/CMS dinamis atau build framework eksternal.
 
 ## Alur utama dan edge case
-1. **Load & Entrance**: Tunggu `document.fonts.ready` + `plate` load (dibatasi race 2.5s + failsafe 4s, guard `data-in`), lalu mainkan animasi entrance Web Animations dan mulai idle sway badge. Secara paralel, `fetch` video `trans` menjadi Blob agar seek/playback stabil.
-2. **Hero → Case (`toCase`)**: Dipicu wheel down (`|deltaY| >= 18`, lock 900ms), swipe up (`>= 40px`), `ArrowDown`/`PageDown`/`Space`, atau klik `"portfolio"`. Jika `prefers-reduced-motion` aktif, video belum siap, atau `play()` ditolak browser, fallback langsung ke fade `casePlate` tanpa mengunci state `busy`.
-3. **Switch Case (`swapTo`)**: Hanya 1 video case yang pernah diputar sekaligus (`playOnly`). Next di case terakhir wrap ke case pertama; Prev di case pertama memanggil `toHero()`.
-4. **Case → Hero (`toHero`)**: Dipicu `"my studio"`, logo tengah, atau Prev di case 1. Menjalankan blurred zoom-out reveal dan memunculkan kembali hero elements.
-5. **Contact / Discuss Modal**: Dipicu `"contacts"` atau `"discuss a project"`. Saat modal terbuka, input wheel/touch/keyboard untuk dive & switch case dinonaktifkan; `Escape`, klik backdrop, atau tombol tutup mengembalikan fokus dengan aman.
+1. **Hero Semi-3D**: Pointer parallax menggerakkan 5 bidang Z (`studio-glow`, `wm`, `ipc-card`, `hero-subject`, `hero-laptop` + `script` + `badge`). Klik `ipc-card` membuka Dossier tab Achievements; klik `badge` / `my studio` membuka Dossier; klik `hero-laptop` / `portfolio` / scroll down menjalankan 3D Laptop Dive.
+2. **Case Mode (01–09)**: `frame.m-case` menonaktifkan `preserve-3d` agar hit-testing di `.screen` selalu akurat. User dapat berpindah project lewat Quick Switcher (`01 / 09 ▾`), tombol prev/next, wheel di luar browser body, atau `Ctrl+K`.
+3. **Overlay Isolation**: Saat Studio Dossier, Contacts Modal, atau Command Palette terbuka (`activeOverlay !== null`), wheel/touch/keyboard hero & case ditahan dan dikembalikan saat `Escape` ditekan.
 
-## Data, arsitektur, stack
-- **Stack**: Vanilla HTML/CSS/JS, Google Fonts (`Inter Tight`, `Caveat Brush`, `Anton`).
-- **Config shape (`SITE_CONFIG`)**:
-  - `title`, `brand`, `subtitle`, `scrollHint`
-  - `nav`: `{ studio, portfolio, contacts, discuss }`
-  - `badge`: `{ headingLines, year, role, rows: [label, value][] }`
-  - `contact`: `{ email, altEmail, phone, github, web, studio, location }`
-  - `assets`: `{ plate, casePlate, cut, badge, trans }`
-  - `cases`: `Array<{ video, title, rows: [string, string, string], key, text }>`
-
-## Arah desain (desktop dan mobile)
-- **Palet**: `--green-900: #0b2f20`, `--green-800: #11402c`, `--green-700: #1a5a40`, `--mint: #cfeee0`, `--ink: #0d0f0e`.
-- **Tipografi**: `Inter Tight` (UI, wordmark 900, badge, deskripsi), `Caveat Brush` (handwriting subtitle), `Anton` (judul ticket & judul modal).
-- **Desktop (`> 820px`)**: `.frame` 1440×810 top-anchored cover di hero; saat case mode laptop fit antara nav atas dan padding bawah dengan edge fades halus.
-- **Mobile (`<= 820px`)**: Solid `#0b3b2a` + gradient case cross-fade; nav 2 baris; `.m-only` wordmark/script/cloned badge; ticket & deskripsi di atas, laptop di bawah, tombol prev/next 1 baris di bawah dengan safe-area inset.
-
-## Security dan biaya
-- Tidak ada API key, token, atau backend.
-- Semua input user pada modal "Discuss a project" hanya dipakai lokal untuk membentuk `mailto:` / clipboard text (tanpa `innerHTML` dari input user).
-- Biaya: Rp0 (static file, aset media eksternal sesuai brief).
-
-## Langkah kerja (slice kecil + cara verifikasi)
-1. Isi `PROJECT.md` & `docs/spec.md`.
-2. Bangun `index.html` lengkap (CSS tokens & `@property` masks, DOM `.stage`/`.ui`/modal, `SITE_CONFIG`, pose engine, choreography, input capture).
-3. Verifikasi syntax inline JS (`node --check`), uji runtime via local HTTP server di viewport `1440x900` dan `375x812` + cek reduced motion & modal interaction.
-4. Dokumentasikan hasil verifikasi di walkthrough artifact dan laporan akhir.
+## Data & Revisi Hardware
+- Data disinkronkan dari `F:\Projects\felich.dev` (`profile.json`, `contacts.json`, `CareerTimeline.tsx`, `achievements/page.tsx`, `uses/page.tsx`, `content/projects/*.mdx`).
+- **Revisi Workstation**: Lenovo LOQ 15 — Intel Core i5-13450HX, NVIDIA GeForce RTX 5050 Laptop GPU, OS Windows (Latest Release) + WSL2.
