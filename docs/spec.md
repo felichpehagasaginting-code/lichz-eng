@@ -18,9 +18,9 @@
   - Backend/CMS dinamis atau build framework eksternal.
 
 ## Alur utama dan edge case
-1. **Hero Semi-3D**: Pointer parallax menggerakkan 5 bidang Z (`studio-glow`, `wm`, `ipc-card`, `hero-subject`, `hero-laptop` + `script` + `badge`). Klik `ipc-card` membuka Dossier tab Achievements; klik `badge` / `my studio` membuka Dossier; klik `hero-laptop` / `portfolio` / scroll down menjalankan 3D Laptop Dive.
-2. **Case Mode (01–09)**: `frame.m-case` menonaktifkan `preserve-3d` agar hit-testing di `.screen` selalu akurat. User dapat berpindah project lewat Quick Switcher (`01 / 09 ▾`), tombol prev/next, wheel di luar browser body, atau `Ctrl+K`.
-3. **Overlay Isolation**: Saat Studio Dossier, Contacts Modal, atau Command Palette terbuka (`activeOverlay !== null`), wheel/touch/keyboard hero & case ditahan dan dikembalikan saat `Escape` ditekan.
+1. **Hero Semi-3D**: Pointer parallax menggerakkan 5 bidang Z (`studio-glow`, `wm`, `ipc-card`, `hero-subject`, `hero-laptop` + `script` + `badge`) dengan on-demand `rAF` idle sleep. Klik `ipc-card` membuka Dossier tab Achievements; klik `badge` / `my studio` membuka Dossier; klik `hero-laptop` / `.m-laptop` / `portfolio` / scroll down menjalankan 3D Laptop Dive dinamis ke pusat `.screen`.
+2. **Case Mode (01–09)**: `frame.m-case` menonaktifkan `preserve-3d` agar hit-testing di `.screen` selalu akurat. User dapat berpindah project lewat Quick Switcher (`01 / 09 ▾`), tombol prev/next, wheel di luar browser body, URL hash (`#case/<slug>`), atau `Ctrl+K`.
+3. **Overlay Isolation & Accessibility**: Saat Studio Dossier, Contacts Modal, atau Command Palette terbuka (`activeOverlay !== null`), fokus keyboard dikunci via focus trap (`Tab`/`Shift+Tab`), `aria-selected` tersinkronisasi, `Escape` mengembalikan fokus & hash, serta tombol `⌘K` tersedia di desktop maupun mobile.
 
 ## Data & Revisi Hardware
 - Data disinkronkan dari `F:\Projects\felich.dev` (`profile.json`, `contacts.json`, `CareerTimeline.tsx`, `achievements/page.tsx`, `uses/page.tsx`, `content/projects/*.mdx`).

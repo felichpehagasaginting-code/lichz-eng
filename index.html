@@ -4,6 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Felich Pehagasa Ginting — Software &amp; Edge AI Engineer</title>
+  <meta name="description" content="Interactive semi-3D monochrome portfolio of Felich Pehagasa Ginting — D4 Software Engineering (GPA 3.89), BPDPKS Scholar, Founder of 4tune.labs, Edge AI &amp; Full-Stack Builder." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Felich Pehagasa Ginting — Software &amp; Edge AI Engineer" />
+  <meta property="og:description" content="Explore 9 live web applications inside an interactive 3D laptop browser, plus 14 shipped projects, 18 achievements, and engineering dossier." />
+  <meta property="og:url" content="https://lichz-eng.vercel.app/" />
+  <meta property="og:image" content="https://lichz-eng.vercel.app/assets/hero/felich-ipc-scene.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Felich Pehagasa Ginting — Software &amp; Edge AI Engineer" />
+  <meta name="twitter:description" content="Interactive semi-3D portfolio &amp; live project browser." />
+  <meta name="twitter:image" content="https://lichz-eng.vercel.app/assets/hero/felich-ipc-scene.webp" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23111214'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23fff' font-family='sans-serif' font-weight='900' font-size='38'%3EF%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@100..900&family=Caveat+Brush&family=Anton&display=swap" rel="stylesheet" />
@@ -550,6 +561,30 @@
       cursor: pointer;
     }
 
+    .badge-cue {
+      position: absolute;
+      left: 50%;
+      bottom: 14px;
+      translate: -50% 4px;
+      padding: 4px 10px;
+      border-radius: 3px;
+      background: var(--bg-800);
+      color: #fff;
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: .08em;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .2s ease, translate .2s ease;
+    }
+
+    .badge:hover .badge-cue,
+    .badge:focus-within .badge-cue {
+      opacity: 1;
+      translate: -50% 0;
+    }
+
     .script {
       position: absolute;
       top: 148px;
@@ -1011,17 +1046,18 @@
       position: fixed;
       left: calc(28 * var(--n));
       top: calc(296 * var(--n));
-      width: calc(198 * var(--n));
+      width: calc(204 * var(--n));
       color: #fff;
       pointer-events: none;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, .62);
     }
 
     .desc > * { opacity: 0; }
     body.is-case .desc { pointer-events: auto; }
 
     .desc .k { font-weight: 700; font-size: calc(17 * var(--n)); letter-spacing: -.02em; }
-    .desc p { margin-top: calc(12 * var(--n)); font-size: calc(14.5 * var(--n)); line-height: 1.38; font-weight: 500; color: rgba(255, 255, 255, .92); }
-    .desc .num { margin-top: calc(16 * var(--n)); font-size: calc(12 * var(--n)); letter-spacing: .16em; font-weight: 700; color: rgba(255, 255, 255, .72); }
+    .desc p { margin-top: calc(12 * var(--n)); font-size: calc(14.5 * var(--n)); line-height: 1.38; font-weight: 500; color: rgba(255, 255, 255, .96); }
+    .desc .num { margin-top: calc(16 * var(--n)); font-size: calc(12 * var(--n)); letter-spacing: .16em; font-weight: 700; color: rgba(255, 255, 255, .9); }
 
     .case-tags {
       margin-top: calc(12 * var(--n));
@@ -1031,13 +1067,16 @@
     }
 
     .case-tags span {
-      padding: calc(3 * var(--n)) calc(7 * var(--n));
+      padding: calc(3.5 * var(--n)) calc(8 * var(--n));
       border-radius: 3px;
-      background: rgba(255, 255, 255, .12);
-      border: 1px solid rgba(255, 255, 255, .18);
+      background: rgba(17, 18, 20, .74);
+      border: 1px solid rgba(255, 255, 255, .28);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
       font-size: calc(10.5 * var(--n));
       font-weight: 600;
-      color: rgba(255, 255, 255, .92);
+      color: #fff;
+      text-shadow: none;
     }
 
     .case-links {
@@ -1081,7 +1120,7 @@
     }
 
     body.is-case .nav-case { opacity: 1; pointer-events: auto; }
-    body.is-case .nav-case.dim { opacity: .48; }
+    body.is-case .nav-case.dim { opacity: .72; }
 
     .nav-case.prev { left: calc(95 * var(--n)); }
     .nav-case.next { right: calc(95 * var(--n)); }
@@ -1090,7 +1129,8 @@
       width: calc(50 * var(--n));
       height: calc(50 * var(--n));
       border-radius: 50%;
-      border: 1.6px solid rgba(255, 255, 255, .9);
+      border: 1.6px solid rgba(255, 255, 255, .92);
+      background: rgba(17, 18, 20, .42);
       display: grid;
       place-items: center;
       transition: transform .25s cubic-bezier(.2, .8, .2, 1), background-color .2s ease;
@@ -1110,7 +1150,7 @@
     .nav-case.next .c svg { stroke: var(--bg-800); }
     .nav-case:hover .c { transform: scale(1.08); }
     .nav-case.next:hover .c { background: var(--silver); border-color: var(--silver); }
-    .nav-case .lbl { font-weight: 600; font-size: calc(15 * var(--n)); line-height: 1.05; text-align: center; }
+    .nav-case .lbl { font-weight: 600; font-size: calc(15 * var(--n)); line-height: 1.05; text-align: center; text-shadow: 0 1px 10px rgba(0, 0, 0, .65); }
 
     .m-only { display: none; }
 
@@ -1656,13 +1696,64 @@
 
       .t1 { left: 12px; top: 12px; }
       .t2 { left: auto; right: 12px; top: 12px; }
-      .t-back { left: 104px; top: 12px; font-size: 12px; padding: 0 9px; }
+      .t-back { left: 98px; translate: none; top: 12px; font-size: 12px; padding: 0 10px; }
       .t3 { right: auto; left: 12px; top: calc(12px + 42 * var(--n)); }
       .t4 { right: 12px; top: calc(12px + 42 * var(--n)); }
-      .t-cmd { display: none; }
+      .t-cmd {
+        display: inline-flex;
+        left: 50%;
+        right: auto;
+        translate: -50% 0;
+        top: calc(12px + 42 * var(--n));
+        padding: 0 10px;
+        font-size: 12px;
+      }
+
+      body.is-case .t-cmd {
+        left: auto;
+        right: 92px;
+        translate: none;
+        top: 12px;
+      }
 
       body.is-case .t3,
       body.is-case .t4 { visibility: hidden; }
+
+      .browser-bar { height: 54px; padding: 0 14px; gap: 10px; }
+      .browser-btn { width: 42px; height: 38px; }
+      .browser-switch-btn,
+      .browser-open { height: 38px; padding: 0 12px; font-size: 13px; }
+      .browser-url { height: 36px; font-size: 13px; max-width: none; }
+      .switcher-popover { top: 58px; left: 14px; width: 380px; }
+
+      .m-laptop {
+        position: fixed;
+        right: 4vw;
+        bottom: 64px;
+        width: 118px;
+        padding: 6px;
+        border-radius: 6px;
+        background: linear-gradient(145deg, #d7dbe0 0%, #7d828a 100%);
+        box-shadow: 0 12px 24px rgba(0, 0, 0, .55);
+        transform: rotateY(-14deg) rotateX(6deg);
+        z-index: 4;
+        pointer-events: auto;
+        cursor: pointer;
+        transition: opacity .3s ease, transform .3s ease;
+      }
+
+      .m-laptop-inner {
+        background: #0d0e10;
+        color: #fff;
+        border-radius: 3px;
+        padding: 8px;
+        font-size: 9px;
+        line-height: 1.3;
+        text-align: left;
+      }
+
+      .m-laptop-inner strong { display: block; font-size: 10px; margin-bottom: 2px; }
+      body.is-case .m-laptop { opacity: 0; pointer-events: none; }
 
       .m-wm {
         position: fixed;
@@ -1714,7 +1805,8 @@
       body.is-case .m-ipc,
       body.is-case .m-wm,
       body.is-case .m-script,
-      body.is-case .m-badge { opacity: 0; pointer-events: none; }
+      body.is-case .m-badge,
+      body.is-case .m-laptop { opacity: 0; visibility: hidden; pointer-events: none; }
 
       .m-badge {
         position: fixed;
@@ -1862,6 +1954,7 @@
           <div class="role" id="badgeRole">SOFTWARE &amp; EDGE AI</div>
           <div class="ph" id="badgePhoto"></div>
           <div id="badgeRows"></div>
+          <span class="badge-cue" aria-hidden="true">OPEN DOSSIER &rarr;</span>
         </div>
         <div class="hit" id="badgeHit" role="button" tabindex="0" aria-label="Open Studio Dossier"></div>
       </div>
@@ -1931,6 +2024,12 @@
     <button class="m-only m-ipc pre" id="mIpcBtn" type="button" aria-label="Open Studio Dossier">
       <img id="mIpcImg" alt="Felich at IPC 2026" decoding="async" />
     </button>
+    <button class="m-only m-laptop pre" id="mLaptopBtn" type="button" aria-label="Enter laptop portfolio">
+      <div class="m-laptop-inner">
+        <strong>9 LIVE SITES</strong>
+        <span>Tap to dive &rarr;</span>
+      </div>
+    </button>
     <div class="m-only m-badge" id="mBadgeWrap" role="button" tabindex="0" aria-label="Open Studio Dossier"></div>
 
     <div class="hint pre" id="hint" aria-hidden="true">
@@ -1988,12 +2087,12 @@
           </button>
         </div>
         <div class="dossier-tabs" id="dossierTabs" role="tablist">
-          <button class="d-tab active" type="button" role="tab" data-dtab="overview">Overview</button>
-          <button class="d-tab" type="button" role="tab" data-dtab="journey">Journey (8)</button>
-          <button class="d-tab" type="button" role="tab" data-dtab="skills">Skills (4)</button>
-          <button class="d-tab" type="button" role="tab" data-dtab="achievements">Achievements (18)</button>
-          <button class="d-tab" type="button" role="tab" data-dtab="uses">Lab &amp; Uses</button>
-          <button class="d-tab" type="button" role="tab" data-dtab="projects">All Projects (14)</button>
+          <button class="d-tab active" type="button" role="tab" aria-selected="true" data-dtab="overview">Overview</button>
+          <button class="d-tab" type="button" role="tab" aria-selected="false" data-dtab="journey">Journey (8)</button>
+          <button class="d-tab" type="button" role="tab" aria-selected="false" data-dtab="skills">Skills (4)</button>
+          <button class="d-tab" type="button" role="tab" aria-selected="false" data-dtab="achievements">Achievements (18)</button>
+          <button class="d-tab" type="button" role="tab" aria-selected="false" data-dtab="uses">Lab &amp; Uses</button>
+          <button class="d-tab" type="button" role="tab" aria-selected="false" data-dtab="projects">All Projects (14)</button>
         </div>
       </div>
       <div class="dossier-body" id="dossierBody">
@@ -2488,6 +2587,7 @@
       const mScript = $('mScript');
       const mIpcBtn = $('mIpcBtn');
       const mIpcImg = $('mIpcImg');
+      const mLaptopBtn = $('mLaptopBtn');
       const mBadgeWrap = $('mBadgeWrap');
       const hint = $('hint');
       const hintText = $('hintText');
@@ -2516,29 +2616,47 @@
       let touchStart = null;
       let activeOverlay = null;
       let lastTrigger = null;
+      let currentDossierTab = 'overview';
+      let currentModalTab = 'contacts';
+      let returnAnims = [];
 
-      /* ---------- 1. Lerped Semi-3D Parallax Controller ---------- */
+      /* ---------- 1. On-Demand Semi-3D Parallax Controller (#4) ---------- */
       let targetPx = 0;
       let targetPy = 0;
       let curPx = 0;
       let curPy = 0;
+      let parallaxRaf = null;
 
-      function startParallaxLoop() {
-        if (RM) return;
+      function wakeParallax() {
+        if (RM || parallaxRaf || document.hidden || mode !== 'hero' || activeOverlay) return;
         const step = () => {
-          curPx += (targetPx - curPx) * 0.085;
-          curPy += (targetPy - curPy) * 0.085;
-          if (mode === 'hero' && !activeOverlay) {
-            root.style.setProperty('--px', curPx.toFixed(4));
-            root.style.setProperty('--py', curPy.toFixed(4));
-          } else {
+          parallaxRaf = null;
+          if (document.hidden || mode !== 'hero' || activeOverlay) {
             root.style.setProperty('--px', '0');
             root.style.setProperty('--py', '0');
+            return;
           }
-          requestAnimationFrame(step);
+          const dx = targetPx - curPx;
+          const dy = targetPy - curPy;
+          if (Math.abs(dx) < 0.0005 && Math.abs(dy) < 0.0005) {
+            curPx = targetPx;
+            curPy = targetPy;
+            root.style.setProperty('--px', curPx.toFixed(4));
+            root.style.setProperty('--py', curPy.toFixed(4));
+            return;
+          }
+          curPx += dx * 0.095;
+          curPy += dy * 0.095;
+          root.style.setProperty('--px', curPx.toFixed(4));
+          root.style.setProperty('--py', curPy.toFixed(4));
+          parallaxRaf = requestAnimationFrame(step);
         };
-        requestAnimationFrame(step);
+        parallaxRaf = requestAnimationFrame(step);
       }
+
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) wakeParallax();
+      });
 
       window.addEventListener('pointermove', (e) => {
         if (RM || mode !== 'hero' || activeOverlay) return;
@@ -2546,6 +2664,7 @@
         const H = window.innerHeight || 1;
         targetPx = Math.max(-1, Math.min(1, (e.clientX / W - 0.5) * 2));
         targetPy = Math.max(-1, Math.min(1, (e.clientY / H - 0.5) * 2));
+        wakeParallax();
       }, { passive: true });
 
       /* ---------- 2. Hydrate DOM from SITE_CONFIG ---------- */
@@ -2877,7 +2996,7 @@
           });
         });
 
-        [scriptEl, mScript, mIpcBtn].forEach((el) => {
+        [scriptEl, mScript, mIpcBtn, mLaptopBtn].forEach((el) => {
           anim(el, [{ opacity: 1 }, { opacity: 0 }], {
             duration: 420,
             easing: EASE_OUT_IN,
@@ -2916,54 +3035,69 @@
       }
 
       function heroIn() {
+        returnAnims.forEach((a) => a.cancel());
+        returnAnims = [];
+
         [wm, mWm].forEach((el) => {
-          anim(
-            el,
-            [
-              { opacity: 0, transform: 'translate3d(0,30px,-180px)' },
-              { opacity: 1, transform: 'translate3d(calc(var(--px) * -14px), calc(var(--py) * -9px), -95px)' },
-            ],
-            { duration: 760, fill: 'forwards' }
+          returnAnims.push(
+            anim(
+              el,
+              [
+                { opacity: 0, transform: 'translate3d(0,30px,-180px)' },
+                { opacity: 1, transform: 'translate3d(calc(var(--px) * -14px), calc(var(--py) * -9px), -95px)' },
+              ],
+              { duration: 760, fill: 'forwards' }
+            )
           );
         });
 
-        anim(
-          heroSubject,
-          [
-            { opacity: 0, filter: 'blur(10px)', transform: 'translate3d(0, 36px, -220px) scale(1.05)' },
-            { opacity: 1, filter: 'blur(0px)', transform: 'translate3d(calc(var(--px) * 10px), calc(var(--py) * 6px), 0px) scale(1)' },
-          ],
-          { duration: 820, fill: 'forwards' }
+        returnAnims.push(
+          anim(
+            heroSubject,
+            [
+              { opacity: 0, filter: 'blur(10px)', transform: 'translate3d(0, 36px, -220px) scale(1.05)' },
+              { opacity: 1, filter: 'blur(0px)', transform: 'translate3d(calc(var(--px) * 10px), calc(var(--py) * 6px), 0px) scale(1)' },
+            ],
+            { duration: 820, fill: 'forwards' }
+          )
         );
 
-        anim(
-          ipcCard,
-          [
-            { opacity: 0, filter: 'blur(8px)' },
-            { opacity: 1, filter: 'blur(0px)' },
-          ],
-          { duration: 750, delay: 120, fill: 'forwards' }
+        returnAnims.push(
+          anim(
+            ipcCard,
+            [
+              { opacity: 0, filter: 'blur(8px)' },
+              { opacity: 1, filter: 'blur(0px)' },
+            ],
+            { duration: 750, delay: 120, fill: 'forwards' }
+          )
         );
 
-        anim(
-          heroLaptop,
-          [
-            { opacity: 0, filter: 'blur(8px)' },
-            { opacity: 1, filter: 'blur(0px)' },
-          ],
-          { duration: 780, delay: 180, fill: 'forwards' }
+        returnAnims.push(
+          anim(
+            heroLaptop,
+            [
+              { opacity: 0, filter: 'blur(8px)' },
+              { opacity: 1, filter: 'blur(0px)' },
+            ],
+            { duration: 780, delay: 180, fill: 'forwards' }
+          )
         );
 
-        anim(mIpcBtn, [{ opacity: 0 }, { opacity: 1 }], { duration: 600, fill: 'forwards' });
+        [mIpcBtn, mLaptopBtn].forEach((el) => {
+          returnAnims.push(anim(el, [{ opacity: 0 }, { opacity: 1 }], { duration: 600, fill: 'forwards' }));
+        });
 
         [scriptEl, mScript].forEach((el) => {
-          anim(
-            el,
-            [
-              { opacity: 0, clipPath: 'inset(0 100% 0 0)' },
-              { opacity: 1, clipPath: 'inset(0 0 0 0)' },
-            ],
-            { duration: 700, delay: 220, easing: 'cubic-bezier(.5,0,.3,1)', fill: 'forwards' }
+          returnAnims.push(
+            anim(
+              el,
+              [
+                { opacity: 0, clipPath: 'inset(0 100% 0 0)' },
+                { opacity: 1, clipPath: 'inset(0 0 0 0)' },
+              ],
+              { duration: 700, delay: 220, easing: 'cubic-bezier(.5,0,.3,1)', fill: 'forwards' }
+            )
           );
         });
 
@@ -2972,18 +3106,22 @@
           { opacity: 1, transform: 'translateY(0) rotate(-2deg)', offset: 0.7 },
           { opacity: 1, transform: 'translateY(0) rotate(0deg)', offset: 1 },
         ];
-        const retA = anim(badge, badgeReturnKf, { duration: 1000, fill: 'forwards' });
-        if (mBadge) anim(mBadge, badgeReturnKf, { duration: 1000, fill: 'forwards' });
-        retA.finished.then(() => {
-          if (mode === 'hero' && !busy) {
-            // Release fill-forwards overrides back to dynamic CSS parallax variables
-            [wm, heroSubject, ipcCard, heroLaptop].forEach((el) => {
-              el.getAnimations().forEach((a) => a.cancel());
-              el.style.opacity = '1';
-            });
-            startSway();
-          }
-        }).catch(() => {});
+        const retA = anim(badge, badgeReturnKf, { duration: 960, fill: 'forwards' });
+        if (mBadge) anim(mBadge, badgeReturnKf, { duration: 960, fill: 'forwards' });
+
+        return retA.finished
+          .then(() => {
+            if (mode === 'hero') {
+              returnAnims.forEach((a) => a.cancel());
+              returnAnims = [];
+              [wm, heroSubject, ipcCard, heroLaptop].forEach((el) => {
+                el.style.opacity = '1';
+              });
+              startSway();
+              wakeParallax();
+            }
+          })
+          .catch(() => {});
       }
 
       function fillCase(i) {
@@ -3133,26 +3271,47 @@
           return;
         }
         setBusy(true);
+        returnAnims.forEach((a) => a.cancel());
+        returnAnims = [];
         heroOut();
 
-        // 3D Laptop Dive choreography: rotate floating laptop square & zoom into casePlate
+        // Geometric 3D Dive (#5): calculate delta from heroLaptop center to screen center in 1440x810 units
         if (!RM) {
-          anim(
-            heroLaptop,
-            [
-              {
-                opacity: 1,
-                transform: 'translate3d(calc(var(--px) * 20px), calc(var(--py) * 12px), 55px) rotateY(-24deg) rotateX(9deg)',
-              },
-              {
-                opacity: 0,
-                transform: 'translate3d(-240px, -110px, 320px) rotateY(0deg) rotateX(0deg) scale(2.85)',
-              },
-            ],
-            { duration: 860, easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'forwards' }
-          );
+          if (isMobile()) {
+            anim(
+              mLaptopBtn,
+              [
+                { opacity: 1, transform: 'rotateY(-14deg) rotateX(6deg) scale(1)' },
+                { opacity: 0, transform: 'translateY(-35vh) rotateY(0deg) rotateX(0deg) scale(2.4)' },
+              ],
+              { duration: 680, easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'forwards' }
+            );
+          } else {
+            const hlCx = heroLaptop.offsetLeft + heroLaptop.offsetWidth / 2;
+            const hlCy = heroLaptop.offsetTop + heroLaptop.offsetHeight / 2;
+            const scCx = 272.8 + 894.4 / 2;
+            const scCy = 102.7 + 604.7 / 2;
+            const dx = (scCx - hlCx).toFixed(1);
+            const dy = (scCy - hlCy).toFixed(1);
+            const targetScale = (894.4 / (heroLaptop.offsetWidth || 274)).toFixed(3);
+            anim(
+              heroLaptop,
+              [
+                {
+                  opacity: 1,
+                  transform: 'translate3d(calc(var(--px) * 18px), calc(var(--py) * 10px), 105px) rotateY(-20deg) rotateX(8deg)',
+                },
+                {
+                  opacity: 0,
+                  transform: `translate3d(${dx}px, ${dy}px, 280px) rotateY(0deg) rotateX(0deg) scale(${targetScale})`,
+                },
+              ],
+              { duration: 860, easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'forwards' }
+            );
+          }
         } else {
           heroLaptop.style.opacity = '0';
+          mLaptopBtn.style.opacity = '0';
         }
 
         await sleep(260);
@@ -3174,17 +3333,28 @@
         await arriveCase(targetIndex);
       }
 
-      async function arriveCase(startIndex = 0) {
+      async function arriveCase(startIndex = 0, instant = false) {
         mode = 'case';
         cur = startIndex;
         body.classList.add('is-case');
 
+        if (instant) {
+          heroLaptop.style.opacity = '0';
+          mLaptopBtn.style.opacity = '0';
+          caseplate.style.opacity = '1';
+          caseplate.style.transform = 'scale(1)';
+          caseplate.style.filter = 'grayscale(1) contrast(1.06) brightness(.95)';
+          place('case');
+        }
+
         screen.getAnimations().forEach((a) => a.cancel());
         screen.style.opacity = '1';
-        anim(flash, [{ opacity: 0 }, { opacity: 0.5 }, { opacity: 0 }], {
-          duration: 550,
-          easing: 'ease-out',
-        });
+        if (!instant) {
+          anim(flash, [{ opacity: 0 }, { opacity: 0.5 }, { opacity: 0 }], {
+            duration: 550,
+            easing: 'ease-out',
+          });
+        }
 
         casePanes.forEach((entry, idx) => {
           entry.pane.getAnimations().forEach((a) => a.cancel());
@@ -3192,21 +3362,24 @@
           entry.pane.style.transform = 'none';
         });
 
-        anim(
-          casePanes[startIndex].pane,
-          [
-            { opacity: 0, transform: 'scale(1.04)' },
-            { opacity: 1, transform: 'scale(1)' },
-          ],
-          { duration: 640, fill: 'forwards' }
-        );
+        if (!instant) {
+          anim(
+            casePanes[startIndex].pane,
+            [
+              { opacity: 0, transform: 'scale(1.04)' },
+              { opacity: 1, transform: 'scale(1)' },
+            ],
+            { duration: 640, fill: 'forwards' }
+          );
+        }
 
         activatePane(startIndex);
-        caseIn(startIndex, true);
+        caseIn(startIndex, !instant);
         if (casePanes.length > 1) ensurePaneLoaded((startIndex + 1) % casePanes.length);
 
-        await sleep(650);
+        if (!instant) await sleep(650);
         frame.classList.remove('glide');
+        syncHash();
         setBusy(false);
       }
 
@@ -3242,6 +3415,7 @@
         ensurePaneLoaded((nextIdx + 1) % casePanes.length);
 
         await sleep(480);
+        syncHash();
         setBusy(false);
       }
 
@@ -3272,11 +3446,11 @@
           { duration: 750, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'forwards' }
         );
 
-        await sleep(200);
-        heroIn();
+        await sleep(180);
+        await heroIn();
 
-        await sleep(750);
         frame.classList.remove('glide');
+        syncHash();
         setBusy(false);
       }
 
@@ -3291,10 +3465,79 @@
         else swapTo(cur - 1);
       }
 
-      /* ---------- 5. Overlay Manager (Dossier, Contacts, Cmd+K) ---------- */
+      /* ---------- 5. Overlay Manager, Focus Trap & Hash Deep-Linking ---------- */
       const dossierBackdrop = $('dossierBackdrop');
       const modalBackdrop = $('modalBackdrop');
       const cmdBackdrop = $('cmdBackdrop');
+
+      const getCaseSlug = (c) =>
+        (c.title || '')
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/(^-|-$)/g, '');
+
+      let suppressHashSync = false;
+      function syncHash() {
+        if (suppressHashSync) return;
+        let nextHash = '';
+        if (activeOverlay === dossierBackdrop) {
+          nextHash = '#studio/' + currentDossierTab;
+        } else if (activeOverlay === modalBackdrop) {
+          nextHash = '#' + currentModalTab;
+        } else if (mode === 'case' && SITE_CONFIG.cases[cur]) {
+          nextHash = '#case/' + getCaseSlug(SITE_CONFIG.cases[cur]);
+        }
+        const targetUrl = nextHash ? nextHash : location.pathname + location.search;
+        if (location.hash !== nextHash) {
+          history.replaceState(null, '', targetUrl);
+        }
+      }
+
+      function applyHash(rawHash, instant = false) {
+        const h = (rawHash || '').replace(/^#/, '').trim().toLowerCase();
+        if (!h) {
+          if (!instant) {
+            closeAllOverlays(false);
+            if (mode === 'case') toHero();
+          }
+          return;
+        }
+        suppressHashSync = true;
+        try {
+          if (h === 'contacts' || h === 'discuss') {
+            openModal(h, null);
+          } else if (h.startsWith('studio')) {
+            const tab = h.split('/')[1] || 'overview';
+            const validTabs = ['overview', 'journey', 'skills', 'achievements', 'uses', 'projects'];
+            openDossier(validTabs.includes(tab) ? tab : 'overview', null);
+          } else if (h.startsWith('case/')) {
+            const slug = h.slice(5);
+            const idx = SITE_CONFIG.cases.findIndex((c) => getCaseSlug(c) === slug);
+            if (idx >= 0) {
+              if (instant) arriveCase(idx, true);
+              else toCase(idx);
+            }
+          }
+        } finally {
+          suppressHashSync = false;
+        }
+      }
+
+      function trapOverlayFocus(e, container) {
+        const focusables = Array.from(
+          container.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')
+        ).filter((node) => node.offsetParent !== null);
+        if (!focusables.length) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
 
       function openOverlay(el, trigger) {
         closeAllOverlays(false);
@@ -3302,6 +3545,7 @@
         activeOverlay = el;
         el.classList.add('open');
         el.setAttribute('aria-hidden', 'false');
+        syncHash();
       }
 
       function closeAllOverlays(restoreFocus = true) {
@@ -3309,6 +3553,8 @@
         activeOverlay.classList.remove('open');
         activeOverlay.setAttribute('aria-hidden', 'true');
         activeOverlay = null;
+        syncHash();
+        wakeParallax();
         if (restoreFocus && lastTrigger && typeof lastTrigger.focus === 'function') {
           lastTrigger.focus();
         }
@@ -3323,8 +3569,11 @@
       }
 
       function switchDossierTab(tabName) {
+        currentDossierTab = tabName;
         $('dossierTabs').querySelectorAll('.d-tab').forEach((btn) => {
-          btn.classList.toggle('active', btn.dataset.dtab === tabName);
+          const isActive = btn.dataset.dtab === tabName;
+          btn.classList.toggle('active', isActive);
+          btn.setAttribute('aria-selected', String(isActive));
         });
         const map = {
           overview: 'dPanelOverview',
@@ -3338,7 +3587,19 @@
           $(id).classList.toggle('active', k === tabName);
         });
         $('dossierBody').scrollTop = 0;
+        if (activeOverlay === dossierBackdrop) syncHash();
       }
+
+      $('dossierTabs').addEventListener('keydown', (e) => {
+        if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+        const tabs = Array.from($('dossierTabs').querySelectorAll('.d-tab'));
+        const i = tabs.indexOf(document.activeElement);
+        if (i < 0) return;
+        e.preventDefault();
+        const next = tabs[(i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length];
+        next.focus();
+        if (next.dataset.dtab) switchDossierTab(next.dataset.dtab);
+      });
 
       function openDossier(tabName = 'overview', trigger) {
         switchDossierTab(tabName);
@@ -3612,6 +3873,7 @@
       }
 
       function switchModalTab(tab) {
+        currentModalTab = tab;
         const isDiscuss = tab === 'discuss';
         modalTitle.textContent = isDiscuss ? 'DISCUSS A PROJECT' : 'CONTACTS';
         $('tabContacts').classList.toggle('active', !isDiscuss);
@@ -3620,6 +3882,7 @@
         $('tabDiscuss').setAttribute('aria-selected', String(isDiscuss));
         $('panelContacts').classList.toggle('active', !isDiscuss);
         $('panelDiscuss').classList.toggle('active', isDiscuss);
+        if (activeOverlay === modalBackdrop) syncHash();
       }
 
       function openModal(tab, trigger) {
@@ -3723,6 +3986,7 @@
         if (cmdSelected >= cmdMatches.length) cmdSelected = 0;
 
         cmdList.textContent = '';
+        let selectedNode = null;
         cmdMatches.forEach((item, idx) => {
           const row = el('button', 'cmd-item' + (idx === cmdSelected ? ' selected' : ''));
           row.type = 'button';
@@ -3734,7 +3998,11 @@
             item.run();
           });
           cmdList.appendChild(row);
+          if (idx === cmdSelected) selectedNode = row;
         });
+        if (selectedNode) {
+          selectedNode.scrollIntoView({ block: 'nearest' });
+        }
       }
 
       function openCmd(trigger) {
@@ -3790,6 +4058,7 @@
       mIpcBtn.addEventListener('click', () => openDossier('achievements', mIpcBtn));
 
       btnPortfolio.addEventListener('click', () => toCase(0));
+      mLaptopBtn.addEventListener('click', () => toCase(0));
       heroLaptop.addEventListener('click', () => toCase(0));
       heroLaptop.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
@@ -3886,6 +4155,7 @@
 
         if (activeOverlay) {
           if (e.key === 'Escape') closeAllOverlays();
+          else if (e.key === 'Tab') trapOverlayFocus(e, activeOverlay);
           return;
         }
 
@@ -3921,7 +4191,11 @@
       /* ---------- 10. Boot ---------- */
       hydrate();
       place('hero');
-      startParallaxLoop();
+      if (location.hash) {
+        applyHash(location.hash, true);
+      }
+
+      window.addEventListener('hashchange', () => applyHash(location.hash, false));
 
       const imgReady = (img) =>
         img.complete
