@@ -1,77 +1,18 @@
-# Felich Pehagasa Ginting — Interactive 3D Portfolio (`lichz-eng`)
+# Felich Ginting — NOCTARA
 
-Interactive one-screen portfolio (**"Laptop Dive" Semi-3D Monochrome Studio**) for **Felich Pehagasa Ginting** — D4 Software Engineering Technology (TRPL) student at Politeknik Kelapa Sawit Citra Widya Edukasi (GPA `3.89 / 4.00`), BPDPKS Full Scholarship awardee, and Founder of **4tune.labs**.
+React + TypeScript + Vite adaptation of `felichpehagasaginting-code/lichz-eng` at `c372feb`. Profile, contact links, case studies, CV, and original photography are in `src/content.json` and `public/assets`. The original zero-build document is not required. Wallpaper: [Unsplash](https://images.unsplash.com/photo-1464822759023-fed622ff2c3b). Typography is served locally.
 
-- **Production:** https://lichz-eng.vercel.app/
-- **Repository:** https://github.com/felichpehagasaginting-code/lichz-eng
-- **Architecture:** Single-file [`index.html`](index.html) (Vanilla HTML5, CSS3, ES2022 JS — zero frameworks, zero bundlers, zero build step)
+## Local use (Node 22, Windows, Linux or macOS)
 
----
+1. `npm ci`
+2. `npm run dev`
+3. `node scripts/static.mjs --check`, `npx tsc --noEmit`, and `npm run build`
+4. `npm run preview` serves `dist`. Deploy the entire directory at the domain root, including `assets`, `previews`, `work.html` and the WebP textures. The HTML alone is insufficient.
 
-## Key Features
+## Verification
 
-- **5-Layer Semi-3D Monochrome Hero:** Editorial obsidian–silver (`NOCTARA`) aesthetic with on-demand `requestAnimationFrame` mouse parallax across giant `FELICH` wordmark, subject cutout, tilted `IPC 2026` card, swaying `ENGINEER CARD` lanyard badge, and floating 3D laptop.
-- **3D Geometric "Laptop Dive":** Scrolling or clicking the laptop transitions the camera directly into a full-color interactive mini-browser inside the laptop screen.
-- **9 Live Websites + Viewport Toggle:** Inspect 9 deployed Vercel projects live in-frame (`Second Home Coffee`, `BOTB 2026`, `NETTAS 2026`, `AI Photobooth`, `4tune.labs`, `Felys`, `SmartPemira`, `TRPL Code Lab`, `Felich.dev V2`) with a **Desktop 1280 ↔ Mobile 390** viewport switcher.
-- **5 Interactive Architecture Spec Decks:** Dedicated in-laptop architecture decks for non-web flagship projects (*Nusantara Skies*, *Edge AI PalmOil*, *God's Eye View*, *Harvest Planner*, *FlightTracker*).
-- **Case Notes Breakdown:** One-click **Problem · Architecture · Outcome** breakdown popover for every case.
-- **Studio Dossier (6 Tabs):** Full engineering profile covering `Overview` (with **Download CV (PDF)** & **Copy Recruiter Summary**), `Journey`, `Skills`, `Achievements`, `Lab & Uses`, and `All 14 Projects`.
-- **Dual-Channel Conversion Modal:** `Contacts` & `Discuss a project` modal with direct **Email**, **Send via WhatsApp**, and **Copy brief** actions.
-- **Command Palette (`Ctrl+K` / `⌘K`) & Hash Deep-Linking:** Instant keyboard navigation across all 14 projects, dossier tabs, and modals (`#case/<slug>`, `#studio/<tab>`, `#contacts`, `#discuss`).
-- **Bilingual `EN / ID` & First-Visit Coachmark:** Instant `EN / ID` language switcher and subtle dismissible first-visit tip persisted safely in `localStorage` (respects `prefers-reduced-motion: reduce`).
+Run `npx playwright install --with-deps chromium` (Windows: `npx playwright install chromium`) followed by `npx playwright test`. CI checks HTML freshness, TypeScript, production build, browser interactions and visual comparisons. For intentional visual changes, inspect the artifacts first; then use `npx playwright test -g 'visual comparison' --update-snapshots` on Linux. `CHROME_PATH` optionally selects a local Chromium executable. The embedded site test uses a controlled fixture and does not establish external uptime. Check real devices, Safari, browser zoom, screen readers, frame permissions, and delivery via installed mail clients manually. No message is sent by this app. Check LCP ≤2.5s, CLS ≤0.1, INP ≤200ms in published field data; these are targets, not measured results.
 
----
+## Navigation
 
-## Project Structure
-
-```text
-F:\Projects\Lichz.Eng\
-├── index.html                        # Complete single-file application (CSS + HTML + JS + SITE_CONFIG)
-├── assets/
-│   ├── cv-felich.pdf                 # Downloadable official CV (PDF)
-│   └── hero/
-│       ├── felich-main.webp          # Hero portrait layer
-│       ├── felich-ipc-scene.webp     # IPC 2026 tilted scene card
-│       ├── felich-avatar.webp        # Lanyard badge & dossier avatar
-│       └── og-cover.png              # 1200x630 OpenGraph social preview cover
-├── .github/workflows/
-│   ├── ci.yml                        # Push/PR verification (scripts/check.py --all)
-│   └── link-health.yml               # Weekly HTTP 200 & X-Frame-Options health check
-├── scripts/
-│   └── check.py                      # Repo secret scan & project checks
-├── README.md                         # Project overview (this file)
-├── PRD.md                            # Product Requirements Document
-├── UI.md                             # Design system, layout & motion specification
-├── ARCHITECTURE.md                   # Technical architecture, SITE_CONFIG & state engine
-├── DEPLOYMENT.md                     # Local dev, Playwright verification & CI/CD
-├── PROJECT.md                        # Concise AI & contributor context
-├── AGENTS.md                         # Engineering workflow & quality rules
-└── HANDOFF.md                        # Session handoff notes
-```
-
----
-
-## Quick Start & Verification
-
-```powershell
-# 1. Start local static server
-python -m http.server 8000
-
-# 2. Run repo checks (secret scan & structure check)
-python scripts/check.py --all
-```
-
-See [DEPLOYMENT.md](DEPLOYMENT.md) for inline JS syntax checks (`node --check`) and Playwright E2E verification (`1440×900`, `375×812`, `prefers-reduced-motion: reduce`).
-
----
-
-## Documentation Index
-
-| Document | Scope |
-|---|---|
-| [PRD.md](PRD.md) | Target users, product goals, functional & non-functional requirements |
-| [UI.md](UI.md) | Monochrome tokens, typography, responsive scaling, 3D motion & accessibility |
-| [ARCHITECTURE.md](ARCHITECTURE.md) | `SITE_CONFIG` schema, pose engine, animation state machine, i18n & deep links |
-| [DEPLOYMENT.md](DEPLOYMENT.md) | Verification commands, Playwright matrix, GitHub Actions CI & Vercel deploy |
-| [PROJECT.md](PROJECT.md) | Quick project context & protected paths |
-| [AGENTS.md](AGENTS.md) | Engineering rules & task sizing |
+`#work`, `#case/<slug>`, `#studio/overview`, `#studio/achievements`, `#contacts`, `#discuss`, `#simple`. Ctrl/⌘ K opens search and motion settings. Escape closes the current dialog. The standalone `work.html` does not need JavaScript. See [maintenance](docs/maintenance.md).

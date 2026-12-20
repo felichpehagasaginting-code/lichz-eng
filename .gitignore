@@ -1,10 +1,5 @@
-__pycache__/
-*.pyc
-.vercel/
-.env
-.env.*
-!.env.example
-.DS_Store
-Thumbs.db
-
-.vercel
+node_modules/
+dist/
+test-results/
+playwright-report/
+.env*

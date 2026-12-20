@@ -1,16 +1,49 @@
 # Project context (isi per project; AI wajib baca)
-Tujuan: One-screen interactive portfolio ("Laptop Dive" Semi-3D Monochrome Studio) untuk Felich Pehagasa Ginting (`4tune.labs`) di `https://lichz-eng.vercel.app/` berbasis single-file `index.html` tanpa framework atau build step.
-Stack dan versi: Vanilla HTML5, CSS3 (`perspective: 1300px`, `preserve-3d`, `@property`, Web Animations API), Vanilla ES2022 JS, Google Fonts (`Inter Tight`, `Caveat Brush`, `Anton`).
-Command: install=none | dev=python -m http.server 8000 | lint=node --check (extracted inline JS) | test=Playwright 1440px, 375px, reduced-motion | build=none (single-file)
+Tujuan: Portfolio interaktif **Felich Ginting — NOCTARA** (adaptasi React + TypeScript + Vite dari `felichpehagasaginting-code/lichz-eng` commit `c372feb`). Mendukung mode dwibahasa (EN/ID), studi kasus proyek web & sistem (9 `cases` + 5 `specCases`, total 14), command palette (`Ctrl/⌘ K`), tampilan profil/studio bertab, dan fallback HTML statis tanpa JavaScript (`public/work.html`).
+
+Stack dan versi:
+- Runtime & UI: React `19.2.6`, React DOM `19.2.6`, `lucide-react` `1.94.0`, `clsx` `2.1.1`, `tailwind-merge` `3.4.0`
+- Font lokal: `@fontsource-variable/inter-tight` `5.3.1`, `@fontsource/anton` `5.3.1`, `@fontsource/caveat` `5.3.1`
+- Build & styling: Vite `7.3.7`, `@vitejs/plugin-react` `5.1.1`, `vite-plugin-singlefile` `2.3.0`, Tailwind CSS `4.1.17` (`@tailwindcss/vite` `4.1.17`)
+- Bahasa & tipe: TypeScript `5.9.3` (strict mode, `noUnusedLocals`, `noUnusedParameters`, `noEmit: true`)
+- Test & format: Playwright `@playwright/test` `1.66.1`, Prettier `3.10.3`
+- Node target: Node 22 (`@types/node` `22.19.17`)
+
+Command:
+- install: `npm ci`
+- dev: `npm run dev` (Vite dev server)
+- lint: _(belum ada script `lint` di `package.json`; gunakan Prettier manual bila perlu)_
+- typecheck: `npx tsc --noEmit`
+- static check: `node scripts/static.mjs --check` (regenerate: `node scripts/static.mjs`)
+- test: `npx playwright test` (setelah `npx playwright install chromium`; Linux: `--with-deps`)
+- build: `npm run build`
+- preview: `npm run preview` (serve `dist/` di `http://127.0.0.1:4173` saat Playwright jalan)
+
 Struktur folder penting:
-- `index.html` — aplikasi portfolio lengkap (semi-3D monochrome hero, 3D Laptop Dive, full-color live mini-browser dengan toggle Desktop/Mobile, 5 Interactive Spec Decks, Case Notes breakdown, bilingual `EN / ID`, first-visit coachmark, Studio Dossier 6 tabs, `Ctrl+K` Command Palette, Contacts/Discuss Modal + WhatsApp & CV pack)
-- `assets/hero/` — cutout & scene WebP lokal + `og-cover.png` (`1200×630` OpenGraph cover)
-- `assets/cv-felich.pdf` — CV resmi siap unduh dari modal Contacts & Studio Dossier
-- `.github/workflows/link-health.yml` — pengecekan mingguan status HTTP 200 & header `X-Frame-Options` ke-9 live URLs
-- `docs/spec.md` — spesifikasi produk, desain monochrome NOCTARA, dan arsitektur v2
-- `scripts/check.py` — secret scan & project check bawaan template
+- `src/App.tsx` — sinkronisasi hash/history routing (`#work`, `#case/<slug>`, `#studio/<tab>`, `#contacts`, `#discuss`, `#simple`), header, modal `<dialog>`, command palette
+- `src/Hero.tsx` — hero scene, animasi laptop dive & mark
+- `src/Work.tsx` — index karya & viewer studi kasus (mount preview hanya setelah interaksi eksplisit)
+- `src/Panels.tsx` — panel profil/studio bertab, kontak, form inquiry draft email, command palette
+- `src/store.ts` — context bahasa (`id`), navigasi, motion toggle, helper `localStorage`, path `CV` (`/assets/cv-felich.pdf`)
+- `src/content.json` — sumber data utama (profile, contact, 8 `journey`, 4 `skills`, 18 `achievements`, 4 `uses`, 9 `cases`, 5 `specCases`)
+- `src/casesID.ts`, `src/profileID.ts` — terjemahan Bahasa Indonesia & data diagram berdasarkan slug
+- `src/index.css`, `src/panels.css` — styling hero, timing, focus, reduced-motion, dan panel detail
+- `public/` — `work.html` (generated), `assets/cv-felich.pdf`, `assets/hero/*`, `previews/*.webp` (960×600), `mountain.webp`, `grain.webp`
+- `scripts/static.mjs` — generator & checker (`--check`) untuk `public/work.html`
+- `scripts/check.py` — secret scan & project runner berbasis Git (membutuhkan repo Git aktif)
+- `tests/portfolio.spec.ts` — E2E Playwright (data/asset, locale persistence, navigasi, focus return, command palette, validasi form, reduced motion, visual snapshot)
+- `tests/portfolio.spec.ts-snapshots/` — baseline snapshot Linux (`hero-390-linux.png`, `hero-1440-linux.png`)
+- `docs/maintenance.md` — panduan menambah/mengedit studi kasus & aturan maintenance
+
 Keputusan penting (dan alasannya):
-- Tema warna mengikuti referensi monochrome obsidian–silver (`NOCTARA`) dengan filter grayscale editorial pada layer studio, sementara layar mini-browser laptop tetap full color agar 9 live websites menonjol kontras.
-- Memadukan dua foto asli Felich (center cutout jaket F1 + 3D tilted frame IPC 2026) dengan 5-layer CSS 3D parallax & 3D floating laptop dive (menghapus stock video orang asing).
-- Seluruh data canonical diambil dari `F:\Projects\felich.dev` dengan revisi workstation terbaru: **Lenovo LOQ 15 — Intel Core i5-13450HX, NVIDIA GeForce RTX 5050, Windows (Latest Release)**.
-Jangan disentuh: `.agents/`, `.githooks/`, `scripts/check.py` (kecuali diminta).
+- `vite-plugin-singlefile` dipakai di `vite.config.ts`, tetapi deploy tetap harus menyertakan seluruh `dist/` (termasuk `assets`, `previews`, `work.html`, dan tekstur WebP) karena file HTML tunggal tidak cukup.
+- Hash-based routing menjaga overlay base route dan kompatibilitas navigasi back/forward serta deep link lama via `alias`.
+- Konten proyek selalu tersedia lokal (tidak bergantung pada remote iframe embed); `Work.tsx` hanya me-mount preview setelah interaksi eksplisit.
+- Preferensi `reduced-motion` sistem selalu menang di atas preferensi yang disimpan di `localStorage`.
+- `public/work.html` digenerate dari `src/content.json` supaya portfolio tetap bisa dibaca tanpa JavaScript.
+
+Jangan disentuh:
+- Baseline visual snapshot di `tests/portfolio.spec.ts-snapshots/` tanpa memeriksa artifact & alasan perubahan visual yang disengaja.
+- `public/work.html` secara manual — selalu edit `src/content.json` lalu jalankan `node scripts/static.mjs`.
+- Slug permanen pada `cases`/`specCases` tanpa mempertahankan `alias` untuk link lama.
+- File aset di `public/assets/` dan `public/previews/` tanpa memastikan referensi di `src/content.json`, `src/store.ts`, dan `tests/portfolio.spec.ts` tetap cocok.
