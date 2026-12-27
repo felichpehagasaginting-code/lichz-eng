@@ -56,6 +56,8 @@ export function Social() {
 export function Hero({ paused }: { paused: boolean }) {
   const { go, t, motion } = useSite(),
     stage = useRef<HTMLDivElement>(null),
+    raf = useRef<number | null>(null),
+    pointer = useRef({ x: 0, y: 0 }),
     [diving, dive] = useState(false);
   const enter = () => {
     if (!motion) go(pathOf(projects[0]));
@@ -63,12 +65,23 @@ export function Hero({ paused }: { paused: boolean }) {
   };
   useEffect(() => {
     if (!diving || paused) return;
-    let timer = setTimeout(() => go(pathOf(projects[0])), 560);
+    let timer = setTimeout(() => go(pathOf(projects[0])), 430);
     return () => clearTimeout(timer);
   }, [diving, paused]);
   useEffect(() => {
     if (paused) dive(false);
   }, [paused]);
+  useEffect(() => {
+    return () => {
+      if (raf.current !== null) cancelAnimationFrame(raf.current);
+    };
+  }, []);
+  useEffect(() => {
+    if ((paused || !motion) && raf.current !== null) {
+      cancelAnimationFrame(raf.current);
+      raf.current = null;
+    }
+  }, [paused, motion]);
   useEffect(() => {
     const el = stage.current!;
     let amount = 0,
@@ -97,16 +110,17 @@ export function Hero({ paused }: { paused: boolean }) {
       ref={stage}
       className={"hero " + (diving ? "dive" : "")}
       onPointerMove={(e) => {
-        if (motion && !paused && e.pointerType === "mouse") {
-          stage.current!.style.setProperty(
-            "--x",
-            String(e.clientX / innerWidth - 0.5),
-          );
-          stage.current!.style.setProperty(
-            "--y",
-            String(e.clientY / innerHeight - 0.5),
-          );
-        }
+        if (!motion || paused || e.pointerType !== "mouse") return;
+        pointer.current.x = e.clientX / innerWidth - 0.5;
+        pointer.current.y = e.clientY / innerHeight - 0.5;
+        if (raf.current !== null) return;
+        raf.current = requestAnimationFrame(() => {
+          raf.current = null;
+          const el = stage.current;
+          if (!el) return;
+          el.style.setProperty("--x", String(pointer.current.x));
+          el.style.setProperty("--y", String(pointer.current.y));
+        });
       }}
     >
       <div className="art">
@@ -137,6 +151,8 @@ export function Hero({ paused }: { paused: boolean }) {
           className="portrait"
           fetchPriority="high"
           src="/assets/hero/felich-main.webp"
+          width={652}
+          height={977}
           alt="Felich Pehagasa Ginting"
         />
         <button
@@ -144,7 +160,12 @@ export function Hero({ paused }: { paused: boolean }) {
           onClick={() => go("studio/achievements")}
           aria-label={t("View achievements", "Lihat prestasi")}
         >
-          <img alt="" src="/assets/hero/felich-ipc-scene.webp" />
+          <img
+            alt=""
+            src="/assets/hero/felich-ipc-scene.webp"
+            width={714}
+            height={900}
+          />
           <span>
             IPC 2026 <ArrowUpRight />
           </span>
@@ -165,7 +186,12 @@ export function Hero({ paused }: { paused: boolean }) {
             </strong>
             <Mark />
             <span className="credentials">
-              <img src="/assets/hero/felich-avatar.webp" alt="" />
+              <img
+                src="/assets/hero/felich-avatar.webp"
+                width={360}
+                height={440}
+                alt=""
+              />
               <span>
                 FELICH P.
                 <br />

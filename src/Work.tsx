@@ -63,7 +63,7 @@ export function Index({ simple = false }: { simple?: boolean }) {
       (filter === 1 && !("flow" in p)) ||
       (filter === 2 && "flow" in p) ||
       (filter === 3 &&
-        /ai|gemini|openai/i.test(p.title + " " + p.stack.join(" "))),
+        /\b(ai|gemini|openai)\b/i.test(p.title + " " + p.stack.join(" "))),
   );
   return (
     <div className={simple ? "simple index" : "index"}>
@@ -153,9 +153,12 @@ function Preview({ p }: { p: Project }) {
       clearTimeout(timer);
       window.removeEventListener("offline", offline);
     };
-  }, [active, attempt, wide]);
+  }, [active, attempt]);
   useEffect(() => {
-    if (wide) pop.current?.showModal();
+    const el = pop.current;
+    if (!el) return;
+    if (wide && !el.open) el.showModal();
+    else if (!wide && el.open) el.close();
   }, [wide]);
   function start() {
     setActive(true);
@@ -170,11 +173,14 @@ function Preview({ p }: { p: Project }) {
   const view = (
     <div className="preview">
       <div className="browser">
-        <span className="traffic">● ● ●</span>
+        <span className="traffic" aria-hidden="true">
+          ● ● ●
+        </span>
         <small>{new URL(p.url).hostname}</small>
         {active && (
           <>
             <button
+              aria-label={t("Retry", "Coba lagi")}
               title={t("Retry", "Coba lagi")}
               onClick={() => retry(attempt + 1)}
             >
@@ -182,12 +188,14 @@ function Preview({ p }: { p: Project }) {
             </button>
             <button
               className="desktop"
+              aria-label={t("Switch viewport", "Ubah tampilan")}
               title={t("Switch viewport", "Ubah tampilan")}
               onClick={() => toggle(!phone)}
             >
               {phone ? <Monitor /> : <Smartphone />}
             </button>
             <button
+              aria-label={t("Resize", "Ubah ukuran")}
               title={t("Resize", "Ubah ukuran")}
               onClick={() => {
                 if (wide && innerWidth < 800) setActive(false);
@@ -197,6 +205,7 @@ function Preview({ p }: { p: Project }) {
               {wide ? <Minimize2 /> : <Maximize2 />}
             </button>
             <button
+              aria-label={t("Close preview", "Tutup pratinjau")}
               title={t("Close preview", "Tutup pratinjau")}
               onClick={() => {
                 expand(false);
@@ -210,7 +219,7 @@ function Preview({ p }: { p: Project }) {
         )}
       </div>
       <div className="screen">
-        {!active || state === "offline" || state === "slow" ? (
+        {!active || state === "offline" ? (
           <>
             <Thumbnail p={p} />
             <button
@@ -253,9 +262,9 @@ function Preview({ p }: { p: Project }) {
       </div>
     </div>
   );
-  return wide ? (
+  return (
     <dialog
-      className="expanded"
+      className={wide ? "preview-dialog expanded" : "preview-dialog"}
       ref={pop}
       onCancel={(e) => {
         e.preventDefault();
@@ -265,8 +274,6 @@ function Preview({ p }: { p: Project }) {
     >
       {view}
     </dialog>
-  ) : (
-    view
   );
 }
 export function Viewer({ index }: { index: number }) {
@@ -312,7 +319,14 @@ export function Viewer({ index }: { index: number }) {
             <h1>{p.title}</h1>
             <div className="barcode" />
           </div>
-          <p>{id ? details[2] : p.text.replace(/^— /, "")}</p>
+          <p>
+            {id
+              ? details[2]
+              : (() => {
+                  const text = p.text.replace(/^—\s*/, "");
+                  return text ? text[0].toUpperCase() + text.slice(1) : text;
+                })()}
+          </p>
           <div className="tags">
             {p.stack.map((v) => (
               <span key={v}>{v}</span>
