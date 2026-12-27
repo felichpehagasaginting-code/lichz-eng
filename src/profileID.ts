@@ -1,5 +1,6 @@
 export const recordsID = [
   [
+    "Diangkat menjadi Ketua Umum DPM Politeknik Kelapa Sawit Citra Widya Edukasi periode 2027 sekaligus merancang Portal Parlemen Chronicles di Cloudflare free tier untuk transparansi regulasi, aspirasi terenkripsi, dan rapor KPI ormawa.",
     "Mendirikan studio rekayasa mandiri yang mengerjakan platform Next.js, integrasi AI, dan perbaikan papan utama laptop serta ponsel.",
     "Meninjau peraturan kampus di Komisi I dan merancang platform pemilihan digital SmartPemira Poltek CWE.",
     "Memoderasi diskusi teknologi tingkat nasional, mengoordinasikan acara, dan membuat portal kolaboratif NETTAS 2026.",
@@ -16,6 +17,7 @@ export const recordsID = [
     "Penyimpanan data dan infrastruktur untuk aplikasi.",
   ],
   [
+    "Diangkat menjadi Ketua Umum Dewan Perwakilan Mahasiswa (DPM) Politeknik Kelapa Sawit Citra Widya Edukasi periode 2027, memimpin fungsi legislasi, pengawasan, serta platform digital Portal Parlemen Chronicles.",
     "Beasiswa penuh nasional untuk studi D4 TRPL di Politeknik Kelapa Sawit Citra Widya Edukasi.",
     "Proposal riset pemanfaatan visi komputer untuk mengukur kematangan buah sawit.",
     "Duta mahasiswa Red Hat Academy di Politeknik CWE.",

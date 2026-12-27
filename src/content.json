@@ -1,7 +1,7 @@
 {
   "profile": {
     "fullName": "Felich Pehagasa Ginting",
-    "tagline": "Software Engineer, Edge AI & Embedded Systems Builder, Student Legislator",
+    "tagline": "Software Engineer, Edge AI & Embedded Systems Builder, Ketua Umum DPM 2027",
     "location": "Indonesia (WIB)",
     "status": "Open to Internship, Research & Collaboration opportunities",
     "availability": ["Internship", "Freelance", "Full-time"],
@@ -25,7 +25,7 @@
     ],
     "bio": [
       "I build software because I like solving problems. Whether it is a repetitive workflow, a manual process, or an idea that does not yet exist, my first instinct is usually the same: can this be turned into a system?",
-      "I am a D4 Software Engineering Technology (TRPL) student at Politeknik Kelapa Sawit Citra Widya Edukasi (GPA 3.89, Full BPDPKS SDM Sawit Scholar), Founder of 4tune.labs, Red Hat Student Ambassador, and Student Legislator (DPM Komisi I) focused on Edge AI computer vision, full-stack web architecture, and simulation engineering.",
+      "I am a D4 Software Engineering Technology (TRPL) student at Politeknik Kelapa Sawit Citra Widya Edukasi (GPA 3.89, Full BPDPKS SDM Sawit Scholar), Ketua Umum DPM Periode 2027, Founder of 4tune.labs, and Red Hat Student Ambassador focused on Edge AI computer vision, full-stack web architecture, and simulation engineering.",
       "I am less interested in technology for the sake of technology, and more interested in how systems make work simpler, faster, and measurably effective."
     ],
     "education": [
@@ -55,10 +55,24 @@
     "linkedinLabel": "linkedin.com/in/felich-pehagasa-ginting",
     "instagram": "https://www.instagram.com/fel.comp",
     "instagramLabel": "@fel.comp",
-    "web": "https://felich.dev",
-    "webLabel": "felich.dev"
+    "web": "https://lichz-eng.vercel.app",
+    "webLabel": "lichz-eng.vercel.app"
   },
   "journey": [
+    {
+      "type": "leadership",
+      "year": "2027",
+      "title": "Dewan Perwakilan Mahasiswa (DPM) — Ketua Umum",
+      "subtitle": "Chairman of Student Parliament (Periode 2027)",
+      "period": "2027 · Politeknik CWE",
+      "desc": "Appointed Chairman of DPM Politeknik Kelapa Sawit Citra Widya Edukasi for the 2027 term. Architected and shipped Portal Parlemen Chronicles on 100% Cloudflare free tier for transparent regulation archives, anonymous encrypted aspirations, and student organization KPI tracking.",
+      "tags": [
+        "Ketua Umum",
+        "Governance",
+        "Cloudflare D1",
+        "Parlemen Chronicles"
+      ]
+    },
     {
       "type": "leadership",
       "year": "2026",
@@ -195,6 +209,13 @@
     }
   ],
   "achievements": [
+    {
+      "title": "Ketua Umum DPM Politeknik CWE — Periode 2027",
+      "org": "Dewan Perwakilan Mahasiswa — Politeknik CWE",
+      "year": "2027",
+      "type": "Leadership",
+      "desc": "Appointed Chairman of the Student Representative Council (DPM) for the 2027 term, leading campus legislation, oversight, and the Portal Parlemen Chronicles digital platform."
+    },
     {
       "title": "Beasiswa Penuh SDM Sawit — BPDPKS",
       "org": "BPDPKS Indonesia",
@@ -374,6 +395,37 @@
   ],
   "cases": [
     {
+      "url": "https://chronicles.dpmcwe.workers.dev",
+      "github": "https://github.com/felichpehagasaginting-code",
+      "title": "PARLEMEN CHRONICLES",
+      "role": "Ketua Umum DPM 2027 & Lead Engineer",
+      "rows": ["DPM POLITEKNIK CWE", "CIVIC PORTAL · 2027", "2027"],
+      "key": "// parlemen chronicles",
+      "text": "— the official digital parliament portal for DPM Politeknik CWE Period 2027 featuring a botanical typing hero, JDIH regulation archive, encrypted anonymous aspirations, and KPI scorecards on 100% Cloudflare free tier.",
+      "stack": [
+        "Next.js 16",
+        "Cloudflare D1",
+        "Drizzle ORM",
+        "TypeScript",
+        "GSAP",
+        "AES-256-GCM"
+      ],
+      "metrics": [
+        "21 D1 Tables",
+        "100% Free Tier",
+        "SLA <= 48h",
+        "5 Legal Tiers"
+      ],
+      "motionPreview": "/previews/portal-dpm-motion.webp",
+      "caseStudy": {
+        "problem": "Campus regulations, legislative progress, student aspirations, and organization audits were scattered across chat groups and static documents, making oversight difficult—especially for students on low-signal field internships (PKL).",
+        "architecture": "Next.js 16 App Router deployed on Cloudflare Workers via OpenNext with a 21-table Cloudflare D1 SQLite database (Drizzle ORM), PBKDF2-SHA256 admin auth, HMAC-SHA256 NIM hashing, AES-256-GCM encrypted anonymous reporter vault with audited access, and D1 BLOB photo attachments.",
+        "outcome": "Unified JDIH regulation archive (5 legal tiers), PROLEGMAS tracker, public aspiration ticketing (SLA <= 48h), KPI scorecards, and botanical typography Studio on 100% Cloudflare free tier."
+      },
+      "alias": "chronicles",
+      "slug": "portal-dpm"
+    },
+    {
       "url": "https://secondhomecoffee.vercel.app/",
       "github": "https://github.com/felichpehagasaginting-code",
       "title": "SECOND HOME",
@@ -423,7 +475,7 @@
     },
     {
       "url": "https://nettaspbai.vercel.app/",
-      "github": "https://github.com/felichpehagasaginting-code/Photobooth-AI",
+      "github": "https://github.com/felichpehagasaginting-code",
       "title": "AI PHOTOBOOTH",
       "rows": ["NETTAS X GEMINI AI", "AI PHOTOBOOTH", "2026"],
       "key": "// nettas ai booth",

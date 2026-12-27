@@ -1,4 +1,9 @@
 export const casesID: Record<string, string[]> = {
+  "portal-dpm": [
+    "Aturan kampus, progres legislasi, aspirasi mahasiswa, dan rapor ormawa tersebar di berbagai grup dan dokumen statis, terutama sulit diakses saat mahasiswa PKL dengan sinyal terbatas.",
+    "Next.js 16 di Cloudflare Workers (OpenNext) dengan 21 tabel Cloudflare D1 (Drizzle ORM), auth admin PBKDF2-SHA256, hash NIM HMAC-SHA256, brankas pelapor anonim terenkripsi AES-256-GCM, serta lampiran foto privat di D1.",
+    "Menyatukan arsip JDIH (5 hierarki hukum), tracker PROLEGMAS, tiket aspirasi publik (SLA ≤ 48 jam), rapor KPI ormawa, dan Studio tipografi botani Chronicles 100% di paket gratis Cloudflare.",
+  ],
   "second-home": [
     "Pelanggan kedai di Bekasi perlu melihat promo dan memesan tanpa aplikasi tambahan.",
     "Halaman Next.js menyaring menu dan menyiapkan pesan WhatsApp sesuai pilihan.",
