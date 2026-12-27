@@ -34,19 +34,20 @@ test("keyboard activation, locale and persistence", async ({ page }) => {
 test("laptop dive, notes, next, back and forward", async ({ page }) => {
   await page.goto("/");
   await page.locator(".laptop").click();
-  await expect(page.locator("h1")).toHaveText("SECOND HOME");
+  await expect(page.locator("h1")).toHaveText("PARLEMEN CHRONICLES");
+  await expect(page).toHaveTitle(/PARLEMEN CHRONICLES/);
   await page.getByText("Read case study").click();
   await expect(page.locator(".notes")).toBeVisible();
   await expect(page.locator("article > p").first()).toContainText(
-    "A Bekasi coffee shop site",
+    "The official digital parliament portal",
   );
   await page.getByRole("button", { name: "Next" }).click();
-  await expect(page.locator("h1")).toHaveText("BOTB 2026");
+  await expect(page.locator("h1")).toHaveText("SECOND HOME");
   await expect(page.locator(".notes")).toHaveCount(0);
   await page.goBack();
-  await expect(page.locator("h1")).toHaveText("SECOND HOME");
+  await expect(page.locator("h1")).toHaveText("PARLEMEN CHRONICLES");
   await page.goForward();
-  await expect(page.locator("h1")).toHaveText("BOTB 2026");
+  await expect(page.locator("h1")).toHaveText("SECOND HOME");
 });
 test("focus returns to profile trigger", async ({ page }) => {
   await page.goto("/");
@@ -75,7 +76,7 @@ test("command palette deep link, legacy route", async ({ page }) => {
 test("contact validation and tabs", async ({ page }) => {
   await page.goto("/#contacts");
   await page.getByText("Project inquiry").click();
-  await page.getByText("Open email draft").click();
+  await page.getByRole("button", { name: "Send email" }).click();
   await expect(page.locator("input:invalid")).toHaveCount(2);
   await page.getByLabel("Email", { exact: true }).fill("bad");
   await expect(page.locator("form:invalid")).toBeVisible();
@@ -192,11 +193,55 @@ test("responsive hero and screenshots", async ({ page }, info) => {
 test("static page works without JavaScript", async ({ browser, baseURL }) => {
   const page = await browser.newPage({ javaScriptEnabled: false, baseURL });
   await page.goto("/work.html");
-  await expect(page.locator("article")).toHaveCount(projects.length);
+  await expect(page.locator("article")).toHaveCount(
+    projects.length + data.skills.length + data.achievements.length,
+  );
+  await expect(page.locator('a[href="./#case/portal-dpm"]')).toBeVisible();
   await page.close();
 });
-test("all projects remain reachable in sequence", async ({ page }) => {
+test("chronicles motion preview respects reduced motion", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/#case/portal-dpm");
+  await expect(page.locator(".screen img")).toHaveAttribute(
+    "src",
+    "/previews/portal-dpm-motion.webp",
+  );
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(page.locator(".screen img")).toHaveAttribute(
+    "src",
+    "/previews/portal-dpm.webp",
+  );
+});
+test("unknown case route shows not-found recovery and copy link works", async ({
+  page,
+}) => {
+  await page.goto("/#case/tidak-ada");
+  await expect(page.locator("h1")).toHaveText("Project not found");
+  await expect(page).toHaveTitle(/Project not found/);
+  await page.getByRole("button", { name: "All projects" }).click();
+  await expect(page.locator("dialog")).toBeVisible();
   await page.goto("/#case/second-home");
+  await expect(page.getByRole("button", { name: "Copy link" })).toBeVisible();
+});
+test("inquiry API success and fallback states", async ({ page }) => {
+  await page.route("**/api/inquiry", (r) =>
+    r.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({ status: "sent" }),
+    }),
+  );
+  await page.goto("/#discuss");
+  await page.locator('input[name="name"]').fill("Budi");
+  await page.locator('input[name="email"]').fill("budi@example.com");
+  await page
+    .locator('textarea[name="description"]')
+    .fill("Need a web portfolio and dashboard.");
+  await page.getByRole("button", { name: "Send email" }).click();
+  await expect(page.getByRole("status")).toContainText("Inquiry sent");
+});
+test("all projects remain reachable in sequence", async ({ page }) => {
+  await page.goto("/#case/portal-dpm");
   for (const p of projects) {
     await expect(page.locator("h1")).toHaveText(p.title);
     await page.getByRole("button", { name: "Next" }).click();

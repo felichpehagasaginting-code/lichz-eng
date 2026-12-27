@@ -1,6 +1,15 @@
 import { useEffect, useRef, useState } from "react";
+import { Analytics } from "@vercel/analytics/react";
 import { ArrowUpRight, Globe2, Search, Menu, X } from "lucide-react";
-import { pageContext, preference, projects, pathOf, useSite } from "./store";
+import {
+  labels,
+  pageContext,
+  pathOf,
+  preference,
+  projects,
+  tabs,
+  useSite,
+} from "./store";
 import { Hero, Mark } from "./Hero";
 import { Panel, Palette } from "./Panels";
 import { Viewer, Index } from "./Work";
@@ -133,6 +142,7 @@ export default function App() {
   const visible = projects.findIndex((p) =>
     [pathOf(p), "case/" + p.alias].includes(base),
   );
+  const missingCase = base.startsWith("case/") && visible < 0;
   const t = (en: string, ind: string) => (id ? ind : en);
   function go(next: string, replace = false) {
     show(false);
@@ -172,6 +182,25 @@ export default function App() {
     document.documentElement.lang = id ? "id" : "en";
     document.documentElement.classList.toggle("still", !motion);
   }, [id, motion]);
+  useEffect(() => {
+    const suffix = "Felich Ginting";
+    let nextTitle = "Felich Pehagasa Ginting — Software & Edge AI Engineer";
+    if (visible >= 0) nextTitle = `${projects[visible].title} — ${suffix}`;
+    else if (missingCase)
+      nextTitle = `${id ? "Proyek tidak ditemukan" : "Project not found"} — ${suffix}`;
+    else if (current === "work")
+      nextTitle = `${id ? "Daftar proyek" : "Project index"} — ${suffix}`;
+    else if (current.startsWith("studio/")) {
+      const tabIndex = Math.max(0, tabs.indexOf(current.split("/")[1]));
+      nextTitle = `${labels[tabIndex][+id]} — Studio · ${suffix}`;
+    } else if (current === "contacts")
+      nextTitle = `${id ? "Kontak" : "Contact"} — ${suffix}`;
+    else if (current === "discuss")
+      nextTitle = `${id ? "Diskusi proyek" : "Start a project"} — ${suffix}`;
+    else if (current === "simple")
+      nextTitle = `${id ? "Portofolio sederhana" : "Simple portfolio"} — ${suffix}`;
+    document.title = nextTitle;
+  }, [current, visible, missingCase, id]);
   useEffect(() => {
     if (!overlay && !cmd) {
       window.scrollTo(0, 0);
@@ -248,6 +277,23 @@ export default function App() {
         <main tabIndex={-1} id="scene">
           {visible >= 0 ? (
             <Viewer key={visible} index={visible} />
+          ) : missingCase ? (
+            <section className="not-found">
+              <div className="kicker">404 / {base}</div>
+              <h1>{t("Project not found", "Proyek tidak ditemukan")}</h1>
+              <p>
+                {t(
+                  "This link may have moved or contains a typo. Browse all projects or return home.",
+                  "Tautan ini mungkin sudah berpindah atau salah ketik. Lihat semua proyek atau kembali ke beranda.",
+                )}
+              </p>
+              <div className="bar">
+                <button className="pill" onClick={() => go("work")}>
+                  {t("All projects", "Semua proyek")}
+                </button>
+                <button onClick={() => go("")}>{t("Home", "Beranda")}</button>
+              </div>
+            </section>
           ) : base === "simple" ? (
             <Index simple />
           ) : (
@@ -278,6 +324,7 @@ export default function App() {
           <Palette autoFocus={focusSearch} />
         </Modal>
       )}
+      <Analytics />
     </pageContext.Provider>
   );
 }

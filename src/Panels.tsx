@@ -3,7 +3,6 @@ import { useEffect, useRef, useState } from "react";
 import {
   ArrowRight,
   ArrowUpRight,
-  Copy,
   Download,
   Search,
   Mail,
@@ -12,34 +11,8 @@ import {
 import { CV, data, labels, pathOf, projects, tabs, useSite } from "./store";
 import { Index } from "./Work";
 import { Social } from "./Hero";
+import { CopyAction } from "./CopyAction";
 const { profile, contact } = data;
-function CopyAction({ text, label }: { text: string; label: string }) {
-  const { t } = useSite();
-  const [message, set] = useState("");
-  useEffect(() => {
-    if (!message) return;
-    const reset = setTimeout(() => set(""), 2200);
-    return () => clearTimeout(reset);
-  }, [message]);
-  return (
-    <>
-      <button
-        onClick={async () => {
-          try {
-            await navigator.clipboard.writeText(text);
-            set(t("Copied", "Tersalin"));
-          } catch {
-            window.prompt(t("Copy text", "Salin teks"), text);
-          }
-        }}
-        type="button"
-      >
-        <Copy size={16} />
-        <span aria-live="polite">{message || label}</span>
-      </button>
-    </>
-  );
-}
 function Profile({ tab }: { tab: number }) {
   const { go, id, t } = useSite();
   const bio = id
@@ -195,7 +168,9 @@ function Contact({ discuss }: { discuss: boolean }) {
   const [name, setName] = useState(""),
     [email, setEmail] = useState(""),
     [description, setDesc] = useState(""),
+    [website, setWebsite] = useState(""),
     [scope, setScope] = useState(0),
+    [sending, setSending] = useState(false),
     [status, set] = useState("");
   const descRef = useRef<HTMLTextAreaElement>(null);
   useEffect(() => {
@@ -264,28 +239,82 @@ function Contact({ discuss }: { discuss: boolean }) {
         </>
       ) : (
         <form
-          onSubmit={(e) => {
+          onSubmit={async (e) => {
             e.preventDefault();
             const whatsapp =
               (e.nativeEvent as SubmitEvent).submitter?.getAttribute(
                 "value",
               ) === "wa";
-            if (whatsapp)
+            if (whatsapp) {
               window.open(
                 wa + "?text=" + encodeURIComponent(brief),
                 "_blank",
                 "noopener,noreferrer",
               );
-            else
+              set(
+                t(
+                  "Finish sending in WhatsApp. No draft? Copy the brief instead.",
+                  "Lanjutkan pengiriman di WhatsApp. Jika tidak terbuka, salin ringkasannya.",
+                ),
+              );
+              return;
+            }
+            setSending(true);
+            set("");
+            try {
+              const res = await fetch("/api/inquiry", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  name,
+                  email,
+                  scope: scopes[scope],
+                  description,
+                  website,
+                }),
+              });
+              if (res.ok) {
+                setName("");
+                setEmail("");
+                setDesc("");
+                set(
+                  t(
+                    "Inquiry sent. I will reply soon via email.",
+                    "Pesan terkirim. Saya akan membalas lewat email.",
+                  ),
+                );
+              } else {
+                location.href = `mailto:${contact.email}?subject=${encodeURIComponent(scopes[scope] + " / " + name)}&body=${encodeURIComponent(brief)}`;
+                set(
+                  t(
+                    "Direct email is not active yet — opened your mail draft instead. Or use WhatsApp.",
+                    "Kirim langsung belum aktif — draf email dibuka. Atau lanjut lewat WhatsApp.",
+                  ),
+                );
+              }
+            } catch {
               location.href = `mailto:${contact.email}?subject=${encodeURIComponent(scopes[scope] + " / " + name)}&body=${encodeURIComponent(brief)}`;
-            set(
-              t(
-                "Finish sending in your app. No draft? Copy the brief instead.",
-                "Kirim melalui aplikasi Anda. Jika draf tidak muncul, salin ringkasannya.",
-              ),
-            );
+              set(
+                t(
+                  "Network issue — opened your mail draft instead. Or copy the brief.",
+                  "Koneksi bermasalah — draf email dibuka. Atau salin ringkasannya.",
+                ),
+              );
+            } finally {
+              setSending(false);
+            }
           }}
         >
+          <input
+            type="text"
+            name="website"
+            value={website}
+            onChange={(e) => setWebsite(e.target.value)}
+            tabIndex={-1}
+            autoComplete="off"
+            className="sr-only"
+            aria-hidden="true"
+          />
           <div className="grid sm:grid-cols-2 gap-4">
             <label>
               {t("Name", "Nama")}
@@ -341,12 +370,15 @@ function Contact({ discuss }: { discuss: boolean }) {
             />
           </label>
           <div className="bar">
-            <button className="pill" type="submit">
-              <Mail size={16} />
-              {t("Open email draft", "Buka draf email")}
-            </button>
-            <button type="submit" value="wa">
+            <button className="pill" type="submit" value="wa">
+              <MessageCircle size={17} />
               WhatsApp <ArrowUpRight size={16} />
+            </button>
+            <button type="submit" disabled={sending}>
+              <Mail size={16} />
+              {sending
+                ? t("Sending…", "Mengirim…")
+                : t("Send email", "Kirim email")}
             </button>
             <CopyAction
               text={brief}

@@ -11,7 +11,15 @@ React + TypeScript + Vite adaptation of `felichpehagasaginting-code/lichz-eng` a
 
 ## Verification
 
-Run `npx playwright install --with-deps chromium` (Windows: `npx playwright install chromium`) followed by `npx playwright test`. `python scripts/check.py --all` runs the secret scan plus `lint` (`static:check` + `format:check`), `typecheck`, and `build`. CI checks HTML freshness, TypeScript, production build, browser interactions and visual comparisons. For intentional visual changes, inspect the artifacts first; then use `npx playwright test -g 'visual comparison' --update-snapshots` on Linux. `CHROME_PATH` optionally selects a local Chromium executable. The embedded site test uses a controlled fixture and does not establish external uptime. Check real devices, Safari, browser zoom, screen readers, frame permissions, and delivery via installed mail clients manually. No message is sent by this app. Check LCP ≤2.5s, CLS ≤0.1, INP ≤200ms in published field data; these are targets, not measured results.
+Run `npx playwright install --with-deps chromium` (Windows: `npx playwright install chromium`) followed by `npx playwright test`. `python scripts/check.py --all` runs the secret scan plus `lint` (`static:check` + `format:check`), `typecheck`, and `build`. A weekly workflow (`.github/workflows/link-health.yml`) runs `node scripts/check-links.mjs` against external URLs in `src/content.json`. CI checks HTML freshness, TypeScript, production build, browser interactions and visual comparisons. For intentional visual changes, inspect the artifacts first; then use `npx playwright test -g 'visual comparison' --update-snapshots` on Linux. `CHROME_PATH` optionally selects a local Chromium executable. The embedded site test uses a controlled fixture and does not establish external uptime. Check real devices, Safari, browser zoom, screen readers, frame permissions, and delivery via installed mail clients manually.
+
+## Deployment & Optional Env (Vercel)
+
+Configured for `https://lichz-eng.vercel.app` via `vercel.json` (security headers + immutable caching for `/assets/*`), `public/robots.txt`, `public/sitemap.xml`, canonical URL, and JSON-LD `Person` metadata. Pageviews use Vercel Web Analytics Hobby (free up to 50k events/month).
+
+The `#discuss` form prioritizes WhatsApp and posts email inquiries to `api/inquiry.ts` (Resend free tier). Without these env vars configured in Vercel, the endpoint returns `503` and the UI falls back to `mailto:` / WhatsApp / copy brief:
+- `RESEND_API_KEY`, `INQUIRY_TO_EMAIL`, `INQUIRY_FROM_EMAIL` (optional)
+- `TURNSTILE_SECRET_KEY` (optional bot verification)
 
 ## Navigation
 

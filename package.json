@@ -9,13 +9,14 @@
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "static:check": "node scripts/static.mjs --check",
-    "format:check": "prettier --check src tests scripts/static.mjs vite.config.ts playwright.config.ts",
+    "format:check": "prettier --check src api tests scripts/static.mjs scripts/check-links.mjs vite.config.ts playwright.config.ts",
     "lint": "npm run static:check && npm run format:check"
   },
   "dependencies": {
     "@fontsource-variable/inter-tight": "^5.3.1",
     "@fontsource/anton": "^5.3.1",
     "@fontsource/caveat": "^5.3.1",
+    "@vercel/analytics": "^2.0.1",
     "lucide-react": "^1.94.0",
     "react": "19.2.6",
     "react-dom": "19.2.6"

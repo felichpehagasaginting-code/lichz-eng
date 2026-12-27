@@ -17,6 +17,7 @@ import {
 import { data, projects, Project, CV, pathOf, useSite } from "./store";
 import { casesID } from "./casesID";
 import { Social } from "./Hero";
+import { CopyAction } from "./CopyAction";
 const colors = [
   "#c78747",
   "#7a8cff",
@@ -38,14 +39,25 @@ const theme = (p: Project) =>
     "--accent": colors[projects.indexOf(p) % colors.length],
   }) as CSSProperties;
 const num = (n: number) => String(n).padStart(2, "0");
-function Thumbnail({ p }: { p: Project }) {
+function Thumbnail({
+  p,
+  animated = false,
+}: {
+  p: Project;
+  animated?: boolean;
+}) {
+  const { motion } = useSite();
+  const src =
+    animated && motion && "motionPreview" in p && p.motionPreview
+      ? p.motionPreview
+      : "/previews/" + p.slug + ".webp";
   return "flow" in p ? (
     <div className="graphic" style={theme(p)}>
       <b>{p.title}</b>
       <small>{p.metricValue}</small>
     </div>
   ) : (
-    <img className="shot" src={"/previews/" + p.slug + ".webp"} alt={p.title} />
+    <img className="shot" src={src} alt={p.title} loading="lazy" />
   );
 }
 export function Index({ simple = false }: { simple?: boolean }) {
@@ -221,7 +233,7 @@ function Preview({ p }: { p: Project }) {
       <div className="screen">
         {!active || state === "offline" ? (
           <>
-            <Thumbnail p={p} />
+            <Thumbnail p={p} animated />
             <button
               className="pill play"
               onClick={() => {
@@ -311,9 +323,11 @@ export function Viewer({ index }: { index: number }) {
         <article>
           <div className="ticket">
             <small>
-              {"flow" in p
-                ? t("System architecture", "Arsitektur sistem")
-                : t("Web development", "Pengembangan web")}{" "}
+              {"role" in p && p.role
+                ? p.role
+                : "flow" in p
+                  ? t("System architecture", "Arsitektur sistem")
+                  : t("Web development", "Pengembangan web")}{" "}
               / {p.rows[2]}
             </small>
             <h1>{p.title}</h1>
@@ -327,6 +341,13 @@ export function Viewer({ index }: { index: number }) {
                   return text ? text[0].toUpperCase() + text.slice(1) : text;
                 })()}
           </p>
+          {"metrics" in p && p.metrics && (
+            <div className="metrics">
+              {p.metrics.map((m) => (
+                <span key={m}>{m}</span>
+              ))}
+            </div>
+          )}
           <div className="tags">
             {p.stack.map((v) => (
               <span key={v}>{v}</span>
@@ -349,6 +370,10 @@ export function Viewer({ index }: { index: number }) {
             >
               GitHub <ArrowUpRight size={16} />
             </a>
+            <CopyAction
+              text={location.href}
+              label={t("Copy link", "Salin tautan")}
+            />
           </div>
           {notes && (
             <div className="notes">

@@ -521,7 +521,46 @@ summary {
   cursor: pointer;
 }
 .notes {
-  animation: arrive 0.25s both;
+  animation: arrive 0.25s var(--ease) both;
+}
+.metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0 12px;
+}
+.screen .shot[src*="portal-dpm"] {
+  filter: brightness(0.96);
+}
+.screen:has(.shot[src*="portal-dpm"]) .play {
+  position: absolute;
+  bottom: 18px;
+}
+.metrics span {
+  font: 600 12px/1.2 monospace;
+  letter-spacing: 0.03em;
+  color: var(--ice);
+  background: #abd7ff12;
+  border: 1px solid #abd7ff40;
+  padding: 6px 10px;
+  border-radius: 999px;
+}
+.not-found,
+.error-fallback {
+  min-height: calc(100svh - var(--head));
+  padding: 8vh var(--gutter);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  max-width: 720px;
+}
+.not-found h1,
+.error-fallback h1 {
+  margin-bottom: 12px;
+}
+.error-fallback {
+  min-height: 100svh;
 }
 .spread > * {
   min-width: 0;

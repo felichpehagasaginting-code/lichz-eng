@@ -2,7 +2,7 @@
 Tujuan: Portfolio interaktif **Felich Ginting — NOCTARA** (adaptasi React + TypeScript + Vite dari `felichpehagasaginting-code/lichz-eng` commit `c372feb`). Mendukung mode dwibahasa (EN/ID), studi kasus proyek web & sistem (9 `cases` + 5 `specCases`, total 14), command palette (`Ctrl/⌘ K`), tampilan profil/studio bertab, dan fallback HTML statis tanpa JavaScript (`public/work.html`).
 
 Stack dan versi:
-- Runtime & UI: React `19.2.6`, React DOM `19.2.6`, `lucide-react` `1.94.0`
+- Runtime & UI: React `19.2.6`, React DOM `19.2.6`, `lucide-react` `1.94.0`, `@vercel/analytics`
 - Font lokal: `@fontsource-variable/inter-tight` `5.3.1`, `@fontsource/anton` `5.3.1`, `@fontsource/caveat` `5.3.1`
 - Build & styling: Vite `7.3.7`, `@vitejs/plugin-react` `5.1.1`, Tailwind CSS `4.1.17` (`@tailwindcss/vite` `4.1.17`)
 - Bahasa & tipe: TypeScript `5.9.3` (strict mode, `noUnusedLocals`, `noUnusedParameters`, `noEmit: true`)
@@ -26,7 +26,11 @@ Struktur folder penting:
 - `src/Work.tsx` — index karya & viewer studi kasus (mount preview hanya setelah interaksi eksplisit)
 - `src/Panels.tsx` — panel profil/studio bertab, kontak, form inquiry draft email, command palette
 - `src/store.ts` — context bahasa (`id`), navigasi, motion toggle, helper `localStorage`, path `CV` (`/assets/cv-felich.pdf`)
-- `src/content.json` — sumber data utama (profile, contact, 8 `journey`, 4 `skills`, 18 `achievements`, 4 `uses`, 9 `cases`, 5 `specCases`)
+- `src/content.json` — sumber data utama (profile, contact, 9 `journey`, 4 `skills`, 19 `achievements`, 4 `uses`, 10 `cases` termasuk `portal-dpm` / Parlemen Chronicles, 5 `specCases`)
+- `src/ErrorBoundary.tsx`, `src/CopyAction.tsx` — fallback error React & komponen salin bersama
+- `api/inquiry.ts` — Vercel Serverless Function (`POST /api/inquiry`, Resend free tier + optional Turnstile + fallback `503`)
+- `vercel.json`, `public/robots.txt`, `public/sitemap.xml` — header keamanan, immutable cache `/assets/*`, & SEO kanonik `https://lichz-eng.vercel.app`
+- `scripts/check-links.mjs`, `.github/workflows/link-health.yml` — monitoring HTTP mingguan URL eksternal
 - `src/casesID.ts`, `src/profileID.ts` — terjemahan Bahasa Indonesia & data diagram berdasarkan slug
 - `src/index.css`, `src/panels.css` — styling hero, timing, focus, reduced-motion, dan panel detail
 - `public/` — `work.html` (generated), `assets/cv-felich.pdf`, `assets/hero/*`, `previews/*.webp` (960×600), `mountain.webp`, `grain.webp`
