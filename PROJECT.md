@@ -41,7 +41,7 @@ Struktur folder penting:
 - `docs/maintenance.md` — panduan menambah/mengedit studi kasus & aturan maintenance
 
 Keputusan penting (dan alasannya):
-- Asset splitting standar Vite (`vite-plugin-singlefile` dihapus agar CSS/JS/font `.woff2` ter-cache terpisah dan HTML tetap kecil ~2.46 kB). Deploy tetap harus menyertakan seluruh `dist/`.
+- Asset splitting standar Vite (`vite-plugin-singlefile` dihapus agar CSS/JS/font `.woff2` ter-cache terpisah dan HTML tetap kecil ~3.54 kB). Deploy tetap harus menyertakan seluruh `dist/`.
 - Hash-based routing menjaga overlay base route dan kompatibilitas navigasi back/forward serta deep link lama via `alias`.
 - Konten proyek selalu tersedia lokal (tidak bergantung pada remote iframe embed); `Work.tsx` hanya me-mount preview setelah interaksi eksplisit.
 - Preferensi `reduced-motion` sistem selalu menang di atas preferensi yang disimpan di `localStorage`.

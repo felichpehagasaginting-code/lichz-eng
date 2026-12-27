@@ -21,6 +21,9 @@ ${skills.map((s) => `<article><h3>${esc(s.title)}</h3><p>${esc(s.desc)}</p><smal
 ${achievements.map((a) => `<article><small>${esc(a.year)} · ${esc(a.org)}</small><h3>${esc(a.title)}</h3><p>${esc(a.desc)}</p>${a.link ? `<a href="${esc(a.link)}">Verify certificate</a>` : ""}</article>`).join("\n")}
 </section></main></html>`;
 if (process.argv.includes("--check")) {
-  if (readFileSync("public/work.html", "utf8") !== document)
+  if (
+    readFileSync("public/work.html", "utf8").replaceAll("\r\n", "\n") !==
+    document
+  )
     throw Error("Run node scripts/static.mjs to refresh work.html");
 } else writeFileSync("public/work.html", document);
