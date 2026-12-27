@@ -40,6 +40,7 @@ dialog[open] {
 }
 .sheet:has(.palette) {
   padding: 26px;
+  min-height: 0;
 }
 .close {
   width: 44px;
@@ -225,7 +226,18 @@ sup {
   width: 30%;
   float: right;
   rotate: 4deg;
-  margin: 20px 0 20px 24px;
+  margin: 4px 0 16px 24px;
+  filter: grayscale(1) contrast(1.06);
+  border-radius: 6px;
+}
+.records article {
+  overflow: hidden;
+}
+.records .record-link {
+  font-size: 14px;
+  color: var(--ice);
+  margin-top: 14px;
+  min-height: 44px;
 }
 .tags {
   gap: 7px;
@@ -261,7 +273,7 @@ select {
   color: white;
   border: 1px solid var(--line);
   padding: 12px;
-  margin-top: 7px;
+  margin-top: 10px;
 }
 textarea {
   height: 120px;
@@ -271,7 +283,7 @@ textarea {
   display: flex;
   align-items: center;
   gap: 12px;
-  margin-right: 42px;
+  margin-right: 54px;
 }
 .palette input {
   background: none;
@@ -290,6 +302,29 @@ textarea {
   padding: 0 16px;
   justify-content: space-between;
   border-radius: 8px;
+}
+.palette button[aria-disabled="true"] {
+  opacity: 0.65;
+  cursor: default;
+}
+.palette-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 4px;
+}
+.palette-empty p {
+  margin: 0;
+  font-size: 15px;
+}
+.palette-empty button {
+  width: auto;
+  height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 14px;
 }
 .palette [aria-selected="true"] {
   background: #ffffff14;
@@ -387,7 +422,7 @@ textarea {
   color: #c5c6c7;
 }
 .help a {
-  min-height: 40px;
+  min-height: 44px;
   color: white;
 }
 .traffic {
@@ -422,6 +457,21 @@ textarea {
 }
 .screen iframe.phone {
   max-width: 390px;
+}
+dialog.preview-dialog:not([open]) {
+  display: block;
+  position: static;
+  width: auto;
+  max-width: none;
+  max-height: none;
+  overflow: visible;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  animation: none;
 }
 .expanded {
   max-height: none;
@@ -522,7 +572,7 @@ summary {
   .worknav button:first-child {
     font-size: 0;
     gap: 0;
-    min-width: 28px;
+    min-width: 44px;
   }
   .viewer .spread {
     padding-top: 16px;
@@ -588,7 +638,13 @@ summary {
     height: 100dvh;
   }
   .browser small {
-    max-width: 46vw;
+    max-width: 60vw;
+  }
+  .records img {
+    float: none;
+    width: min(180px, 58%);
+    rotate: 0deg;
+    margin: 12px 0 10px;
   }
   .play {
     font-size: 14px;

@@ -26,8 +26,9 @@ export const pageContext = createContext({
   id: false,
   go: (_route: string, _replace = false) => {},
   close: () => {},
-  search: () => {},
+  search: (_autoFocus = true) => {},
   motion: true,
+  systemReduced: false,
   toggleMotion: () => {},
 });
 export function useSite() {

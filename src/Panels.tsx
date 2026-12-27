@@ -112,53 +112,78 @@ function Profile({ tab }: { tab: number }) {
       ) : (
         tab > 0 && (
           <div className="records">
-            {tab === 3 && (
-              <img
-                src="/assets/hero/felich-ipc-scene.webp"
-                alt="Indonesia Product Conference 2026"
-              />
-            )}
             {[data.journey, data.skills, data.achievements, data.uses][
               tab - 1
-            ].map((row, i) => (
-              <article key={row.title}>
-                <small>
-                  {"year" in row
-                    ? row.year
-                    : "category" in row
-                      ? row.category
-                      : "0" + (i + 1)}{" "}
-                  ·{" "}
-                  {"org" in row
-                    ? row.org
-                    : "subtitle" in row
-                      ? row.subtitle
-                      : "Stack"}
-                </small>
-                <h3>{row.title}</h3>
-                <p>{id ? recordsID[tab - 1][i] : row.desc}</p>
-                {("tags" in row || "items" in row || "specs" in row) && (
-                  <div className="tags">
-                    {("tags" in row
-                      ? row.tags
-                      : "items" in row
-                        ? row.items
-                        : row.specs
-                    ).map((v) => (
-                      <span key={v}>{v}</span>
-                    ))}
-                  </div>
-                )}
-                {tab === 2 && (
-                  <button
-                    onClick={() => go(pathOf(projects[[0, 9, 10, 5][i]]))}
-                  >
-                    {projects[[0, 9, 10, 5][i]].title}{" "}
-                    <ArrowUpRight size={16} />
-                  </button>
-                )}
-              </article>
-            ))}
+            ].map((row, i) => {
+              const skillProjectSlugs = [
+                "second-home",
+                "nusantara-skies",
+                "edge-ai-palmoil",
+                "felys",
+              ];
+              const linkedProject =
+                tab === 2
+                  ? projects.find((p) => p.slug === skillProjectSlugs[i])
+                  : undefined;
+              return (
+                <article key={row.title}>
+                  {tab === 3 && row.title.includes("IPC2026") && (
+                    <img
+                      className="record-photo"
+                      src="/assets/hero/felich-ipc-scene.webp"
+                      width={714}
+                      height={900}
+                      alt="Indonesia Product Conference 2026"
+                    />
+                  )}
+                  <small>
+                    {"period" in row && row.period
+                      ? row.period
+                      : "year" in row
+                        ? row.year
+                        : "category" in row
+                          ? row.category
+                          : "0" + (i + 1)}{" "}
+                    ·{" "}
+                    {"org" in row
+                      ? row.org
+                      : "subtitle" in row
+                        ? row.subtitle
+                        : "Stack"}
+                  </small>
+                  <h3>{row.title}</h3>
+                  <p>{id ? recordsID[tab - 1][i] : row.desc}</p>
+                  {("tags" in row || "items" in row || "specs" in row) && (
+                    <div className="tags">
+                      {("tags" in row
+                        ? row.tags
+                        : "items" in row
+                          ? row.items
+                          : row.specs
+                      ).map((v) => (
+                        <span key={v}>{v}</span>
+                      ))}
+                    </div>
+                  )}
+                  {"link" in row && row.link && (
+                    <a
+                      className="record-link"
+                      href={row.link}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      {t("Verify certificate", "Verifikasi sertifikat")}{" "}
+                      <ArrowUpRight size={15} />
+                    </a>
+                  )}
+                  {linkedProject && (
+                    <button onClick={() => go(pathOf(linkedProject))}>
+                      {linkedProject.title} <ArrowUpRight size={16} />
+                    </button>
+                  )}
+                </article>
+              );
+            })}
           </div>
         )
       )}
@@ -166,12 +191,22 @@ function Profile({ tab }: { tab: number }) {
   );
 }
 function Contact({ discuss }: { discuss: boolean }) {
-  const { go, t } = useSite();
+  const { go, id, t } = useSite();
   const [name, setName] = useState(""),
     [email, setEmail] = useState(""),
     [description, setDesc] = useState(""),
     [scope, setScope] = useState(0),
     [status, set] = useState("");
+  const descRef = useRef<HTMLTextAreaElement>(null);
+  useEffect(() => {
+    const el = descRef.current;
+    if (!el) return;
+    el.setCustomValidity(
+      description && description.trim().length < 10
+        ? t("Please describe your project.", "Jelaskan proyek Anda.")
+        : "",
+    );
+  }, [id, description]);
   const scopes = ["Web", "AI", t("Other", "Lainnya")];
   const brief = [
     t("Hi Felich,", "Halo Felich,"),
@@ -255,6 +290,7 @@ function Contact({ discuss }: { discuss: boolean }) {
             <label>
               {t("Name", "Nama")}
               <input
+                name="name"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 required
@@ -266,6 +302,7 @@ function Contact({ discuss }: { discuss: boolean }) {
             <label>
               Email
               <input
+                name="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
@@ -276,7 +313,11 @@ function Contact({ discuss }: { discuss: boolean }) {
           </div>
           <label>
             {t("Project type", "Jenis proyek")}
-            <select value={scope} onChange={(e) => setScope(+e.target.value)}>
+            <select
+              name="scope"
+              value={scope}
+              onChange={(e) => setScope(+e.target.value)}
+            >
               {scopes.map((v, i) => (
                 <option key={i} value={i}>
                   {v}
@@ -290,21 +331,13 @@ function Contact({ discuss }: { discuss: boolean }) {
               "Ringkasan proyek (minimal 10 karakter)",
             )}
             <textarea
+              ref={descRef}
+              name="description"
               value={description}
               required
               minLength={10}
               maxLength={1200}
-              onChange={(e) => {
-                setDesc(e.target.value);
-                e.target.setCustomValidity(
-                  e.target.value.trim().length < 10
-                    ? t(
-                        "Please describe your project.",
-                        "Jelaskan proyek Anda.",
-                      )
-                    : "",
-                );
-              }}
+              onChange={(e) => setDesc(e.target.value)}
             />
           </label>
           <div className="bar">
@@ -320,7 +353,7 @@ function Contact({ discuss }: { discuss: boolean }) {
               label={t("Copy brief", "Salin ringkasan")}
             />
           </div>
-          <p role="status">{status}</p>
+          {status && <p role="status">{status}</p>}
         </form>
       )}
     </div>
@@ -335,8 +368,8 @@ export function Panel({ current }: { current: string }) {
     <Contact discuss={current === "discuss"} />
   );
 }
-export function Palette() {
-  const { go, t, id, motion, toggleMotion } = useSite();
+export function Palette({ autoFocus = true }: { autoFocus?: boolean }) {
+  const { go, t, id, motion, systemReduced, toggleMotion } = useSite();
   const [q, input] = useState(""),
     [active, select] = useState(0);
   const field = useRef<HTMLInputElement>(null);
@@ -350,19 +383,24 @@ export function Palette() {
       "motion",
       t("Motion", "Animasi") +
         ": " +
-        (motion ? t("Full", "Penuh") : t("Reduced", "Minimal")),
+        (systemReduced
+          ? t("Reduced (system)", "Minimal (sistem)")
+          : motion
+            ? t("Full", "Penuh")
+            : t("Reduced", "Minimal")),
     ],
     ...labels.map((l, i) => ["studio/" + tabs[i], l[+id], l.join(" ")]),
     ...projects.map((p) => [pathOf(p), p.title, p.stack.join(" ")]),
   ].filter((a) => a.join(" ").toLowerCase().includes(q.toLowerCase()));
   function run(i: number) {
     const k = items[i]?.[0];
-    if (k === "motion") toggleMotion();
-    else if (k !== undefined) go(k);
+    if (k === "motion") {
+      if (!systemReduced) toggleMotion();
+    } else if (k !== undefined) go(k);
   }
   useEffect(() => {
-    field.current?.focus();
-  }, []);
+    if (autoFocus) field.current?.focus();
+  }, [autoFocus]);
   useEffect(() => {
     document
       .getElementById("option" + active)
@@ -402,27 +440,52 @@ export function Palette() {
         />
       </label>
       <div role="listbox" id="options">
-        {items.map(([key, title], i) => (
-          <button
-            key={key}
-            tabIndex={-1}
-            role="option"
-            id={"option" + i}
-            aria-selected={active === i}
-            onClick={() => run(i)}
-            onPointerMove={() => select(i)}
-          >
-            {title}
-            <ArrowUpRight size={17} />
-          </button>
-        ))}
+        {items.length ? (
+          items.map(([key, title], i) => (
+            <button
+              key={key}
+              tabIndex={-1}
+              role="option"
+              id={"option" + i}
+              aria-selected={active === i}
+              aria-disabled={
+                key === "motion" && systemReduced ? "true" : undefined
+              }
+              onClick={() => run(i)}
+              onPointerMove={() => select(i)}
+            >
+              {title}
+              <ArrowUpRight size={17} />
+            </button>
+          ))
+        ) : (
+          <div className="palette-empty">
+            <p>
+              {t(
+                "No matching projects or actions.",
+                "Tidak ada proyek atau tindakan yang cocok.",
+              )}
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                input("");
+                select(0);
+                field.current?.focus();
+              }}
+            >
+              {t("Clear search", "Bersihkan pencarian")}
+            </button>
+          </div>
+        )}
       </div>
       <small role="status">
-        {items.length}{" "}
-        {t(
-          "results · ↑ ↓ navigate · Enter select",
-          "hasil · ↑ ↓ navigasi · Enter pilih",
-        )}
+        {items.length
+          ? `${items.length} ${t(
+              "results · ↑ ↓ navigate · Enter select",
+              "hasil · ↑ ↓ navigasi · Enter pilih",
+            )}`
+          : t("0 results", "0 hasil")}
       </small>
     </div>
   );

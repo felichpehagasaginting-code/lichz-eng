@@ -37,6 +37,9 @@ test("laptop dive, notes, next, back and forward", async ({ page }) => {
   await expect(page.locator("h1")).toHaveText("SECOND HOME");
   await page.getByText("Read case study").click();
   await expect(page.locator(".notes")).toBeVisible();
+  await expect(page.locator("article > p").first()).toContainText(
+    "A Bekasi coffee shop site",
+  );
   await page.getByRole("button", { name: "Next" }).click();
   await expect(page.locator("h1")).toHaveText("BOTB 2026");
   await expect(page.locator(".notes")).toHaveCount(0);
@@ -49,6 +52,9 @@ test("focus returns to profile trigger", async ({ page }) => {
   await page.goto("/");
   await page.locator(".badge").click();
   await page.getByText("Journey", { exact: true }).click();
+  await expect(
+    page.locator("header nav button", { hasText: "Studio" }),
+  ).toHaveAttribute("aria-current", "page");
   await expect(page.locator(".records article")).toHaveCount(
     data.journey.length,
   );
@@ -79,6 +85,12 @@ test("motion and gallery filters", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator(".laptop")).toHaveCSS("animation-name", "none");
   await page.getByText("Work", { exact: true }).click();
+  await page.getByRole("button", { name: "AI", exact: true }).click();
+  await expect(page.locator(".project")).toHaveCount(4);
+  await expect(page.locator(".project span")).not.toContainText([
+    "SECOND HOME",
+    "SMARTPEMIRA",
+  ]);
   await page.getByText("Systems", { exact: true }).click();
   await expect(page.locator(".project")).toHaveCount(data.specCases.length);
   await page.locator(".project").first().click();
@@ -98,6 +110,40 @@ test("mobile native width preview, retry and exit", async ({ page }) => {
   await expect(page.frameLocator("iframe").getByText("Demo")).toBeVisible();
   await page.locator('[title="Close preview"]').click();
   await expect(page.locator("iframe")).toHaveCount(0);
+});
+test("preview resize preserves iframe and toolbar labels", async ({ page }) => {
+  let hits = 0;
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.route("https://secondhomecoffee.vercel.app/**", (r) => {
+    hits++;
+    r.fulfill({ contentType: "text/html", body: "<p>Stable</p>" });
+  });
+  await page.goto("/#case/second-home");
+  await page.locator(".play").click();
+  await expect(page.frameLocator("iframe").getByText("Stable")).toBeVisible();
+  expect(hits).toBe(1);
+  await page.getByRole("button", { name: "Resize" }).click();
+  await expect(page.frameLocator("iframe").getByText("Stable")).toBeVisible();
+  expect(hits).toBe(1);
+  await page.getByRole("button", { name: "Close preview" }).click();
+});
+test("mobile menu avoids autofocus and palette handles empty/reduced states", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto("/");
+  await page.locator(".mobileMenu").click();
+  await expect(page.getByRole("combobox")).not.toBeFocused();
+  await expect(
+    page.getByRole("option", { name: /Reduced \(system\)/ }),
+  ).toBeVisible();
+  await page.getByRole("combobox").fill("zzzznotfound");
+  await expect(
+    page.getByText("No matching projects or actions."),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Clear search" }).click();
+  await expect(page.getByRole("combobox")).toHaveValue("");
 });
 test("responsive hero and screenshots", async ({ page }, info) => {
   await page.emulateMedia({ reducedMotion: "reduce" });

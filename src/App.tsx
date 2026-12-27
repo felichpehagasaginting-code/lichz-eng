@@ -25,7 +25,9 @@ function Header({ lang }: { lang: () => void }) {
           <button
             key={key}
             aria-current={
-              route() === key || (key === "work" && route().startsWith("case/"))
+              route() === key ||
+              (key === "work" && route().startsWith("case/")) ||
+              (key === "studio/overview" && route().startsWith("studio/"))
                 ? "page"
                 : undefined
             }
@@ -43,14 +45,22 @@ function Header({ lang }: { lang: () => void }) {
           <Globe2 size={17} />
           {id ? "ID" : "EN"}
         </button>
-        <button className="hot" title={t("Search", "Cari")} onClick={search}>
+        <button
+          className="hot"
+          title={t("Search", "Cari")}
+          onClick={() => search(true)}
+        >
           <Search size={16} />
           <span>{navigator.platform.includes("Mac") ? "⌘" : "Ctrl"} K</span>
         </button>
         <button className="pill talk" onClick={() => go("discuss")}>
           {t("Let’s talk", "Diskusi")} <ArrowUpRight size={17} />
         </button>
-        <button className="mobileMenu" onClick={search} aria-label="Menu">
+        <button
+          className="mobileMenu"
+          onClick={() => search(false)}
+          aria-label="Menu"
+        >
           <Menu />
         </button>
       </div>
@@ -61,22 +71,25 @@ function Modal({
   children,
   label,
   exit,
+  autoFocus = true,
 }: {
   children: React.ReactNode;
   label: string;
   exit: () => void;
+  autoFocus?: boolean;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     const el = ref.current!;
     const start = document.activeElement as HTMLElement;
     el.showModal();
-    el.querySelector<HTMLInputElement>(".palette input")?.focus();
+    if (autoFocus)
+      el.querySelector<HTMLInputElement>(".palette input")?.focus();
     return () => {
       el.close();
       if (start?.isConnected) start.focus({ preventScroll: true });
     };
-  }, []);
+  }, [autoFocus]);
   return (
     <dialog
       aria-label={label}
@@ -106,6 +119,7 @@ export default function App() {
   const [current, set] = useState(route),
     [id, language] = useState(() => preference("lichz_lang") === "id"),
     [cmd, show] = useState(false),
+    [focusSearch, setFocusSearch] = useState(true),
     [simpleMotion, reduce] = useState(() => preference("motion") === "off"),
     [system, systemMotion] = useState(
       () => matchMedia("(prefers-reduced-motion:reduce)").matches,
@@ -170,6 +184,7 @@ export default function App() {
     const onKey = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
+        setFocusSearch(true);
         show(!cmd);
         return;
       }
@@ -200,16 +215,21 @@ export default function App() {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  });
+  }, [cmd, overlay, index, current, base]);
   return (
     <pageContext.Provider
       value={{
         id,
         go,
         close,
-        search: () => show(true),
+        search: (autoFocus = true) => {
+          setFocusSearch(autoFocus);
+          show(true);
+        },
         motion,
+        systemReduced: system,
         toggleMotion: () => {
+          if (system) return;
           preference("motion", simpleMotion ? "on" : "off");
           reduce(!simpleMotion);
         },
@@ -250,8 +270,12 @@ export default function App() {
         </Modal>
       )}
       {cmd && (
-        <Modal label={t("Search", "Cari")} exit={() => show(false)}>
-          <Palette />
+        <Modal
+          label={t("Search", "Cari")}
+          autoFocus={focusSearch}
+          exit={() => show(false)}
+        >
+          <Palette autoFocus={focusSearch} />
         </Modal>
       )}
     </pageContext.Provider>

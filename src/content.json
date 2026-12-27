@@ -1,57 +1,10 @@
 {
-  "title": "Felich Pehagasa Ginting — Software & Edge AI Engineer",
-  "brand": "FELICH",
-  "subtitle": "software & ai",
-  "scrollHint": "scroll into the work",
-  "nav": {
-    "studio": "my studio",
-    "portfolio": "portfolio",
-    "contacts": "contacts",
-    "discuss": "discuss a project"
-  },
-  "badge": {
-    "headingLines": [
-      "ENGINEER",
-      "CARD"
-    ],
-    "year": "2026",
-    "role": "SOFTWARE & EDGE AI",
-    "rows": [
-      [
-        "NAME",
-        "FELICH P. GINTING"
-      ],
-      [
-        "STUDIO",
-        "4TUNE.LABS"
-      ],
-      [
-        "RIG",
-        "LOQ 15 // RTX 5050"
-      ],
-      [
-        "EMAIL",
-        "FELICHPEHAGASA@GMAIL.COM"
-      ]
-    ]
-  },
-  "assets": {
-    "heroMain": "assets/hero/felich-main.webp",
-    "heroIpc": "assets/hero/felich-ipc-scene.webp",
-    "heroAvatar": "assets/hero/felich-avatar.webp",
-    "casePlate": "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261111_001031_4a7c3fd9-2168-4219-9736-096a17bbb0e2.png&w=2048&q=85",
-    "badge": "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261111_001143_65c037e6-0768-4b12-9f17-17be132ce16b.png&w=1200&q=85"
-  },
   "profile": {
     "fullName": "Felich Pehagasa Ginting",
     "tagline": "Software Engineer, Edge AI & Embedded Systems Builder, Student Legislator",
     "location": "Indonesia (WIB)",
     "status": "Open to Internship, Research & Collaboration opportunities",
-    "availability": [
-      "Internship",
-      "Freelance",
-      "Full-time"
-    ],
+    "availability": ["Internship", "Freelance", "Full-time"],
     "stats": [
       {
         "value": "3.89",
@@ -113,12 +66,7 @@
       "subtitle": "Software Engineering & Hardware Diagnostics Venture",
       "period": "2026 – Present · Bekasi / Remote",
       "desc": "Founded an independent engineering studio delivering zero-middleman full-stack Next.js platforms, AI integrations, and board-level laptop/smartphone hardware repair.",
-      "tags": [
-        "Venture Studio",
-        "Next.js",
-        "AI Integration",
-        "Micro-soldering"
-      ]
+      "tags": ["Venture Studio", "Next.js", "AI Integration", "Micro-soldering"]
     },
     {
       "type": "leadership",
@@ -127,12 +75,7 @@
       "subtitle": "Student Legislator & Lead Engineer (SmartPemira)",
       "period": "2025 – 2026 · Politeknik CWE",
       "desc": "Served on Legislative Commission I overseeing campus governance regulations and architected SmartPemira-PoltekCWE, an end-to-end digital e-voting platform.",
-      "tags": [
-        "Governance",
-        "SmartPemira",
-        "TypeScript",
-        "Firestore"
-      ]
+      "tags": ["Governance", "SmartPemira", "TypeScript", "Firestore"]
     },
     {
       "type": "leadership",
@@ -141,11 +84,7 @@
       "subtitle": "National Engineering & Tech Summit",
       "period": "2026 · Politeknik CWE",
       "desc": "Moderated national-scale technical talkshow sessions, coordinated event operations, and built the NETTAS 2026 Collaborative Portal.",
-      "tags": [
-        "Public Speaking",
-        "Event Operations",
-        "Collaborative Portal"
-      ]
+      "tags": ["Public Speaking", "Event Operations", "Collaborative Portal"]
     },
     {
       "type": "leadership",
@@ -154,11 +93,7 @@
       "subtitle": "Ketua Tim Delegasi (DPM UMJ & DPD RI)",
       "period": "2026 · National Level",
       "desc": "Led the Cobra delegation team in national parliamentary simulations, legislative drafting workshops, and constitutional policy debates.",
-      "tags": [
-        "Legislative Drafting",
-        "Delegation Lead",
-        "Policy Debate"
-      ]
+      "tags": ["Legislative Drafting", "Delegation Lead", "Policy Debate"]
     },
     {
       "type": "leadership",
@@ -167,11 +102,7 @@
       "subtitle": "Event Coordinator",
       "period": "2026 · Politeknik CWE",
       "desc": "Directed end-to-end rundown, speaker curation, and parliamentary simulation sessions for campus legislative cadre training.",
-      "tags": [
-        "Event Leadership",
-        "Cadre Training",
-        "Governance"
-      ]
+      "tags": ["Event Leadership", "Cadre Training", "Governance"]
     },
     {
       "type": "leadership",
@@ -180,12 +111,7 @@
       "subtitle": "Research & Development Member",
       "period": "2025 – 2026 · Politeknik CWE",
       "desc": "Selected proposer for Lomba Riset Sawit BPDP 2026 (Edge-Vision YOLOv8 & MAX78000FTHR FFB Maturity Grading) and 3rd Place Battle of the Brain 2025.",
-      "tags": [
-        "Edge AI",
-        "YOLOv8",
-        "MAX78000FTHR",
-        "Agri-Tech Research"
-      ]
+      "tags": ["Edge AI", "YOLOv8", "MAX78000FTHR", "Agri-Tech Research"]
     },
     {
       "type": "education",
@@ -194,11 +120,7 @@
       "subtitle": "D4 Teknologi Rekayasa Perangkat Lunak (TRPL) — GPA 3.89",
       "period": "2025 – Present · Bekasi, Indonesia",
       "desc": "Full scholarship recipient of Beasiswa SDM Sawit BPDPKS. Focused on software architecture, Edge AI computer vision, and full-stack systems engineering.",
-      "tags": [
-        "BPDPKS Scholar",
-        "GPA 3.89",
-        "Red Hat Student Ambassador"
-      ]
+      "tags": ["BPDPKS Scholar", "GPA 3.89", "Red Hat Student Ambassador"]
     },
     {
       "type": "education",
@@ -207,11 +129,7 @@
       "subtitle": "Mathematics & Natural Sciences (MIPA) & OSIS (2023)",
       "period": "2022 – 2025 · Medan, Indonesia",
       "desc": "Silver Medalist in OSN Mathematics (2022) and active member of OSIS SMA Negeri 13 Medan (2023).",
-      "tags": [
-        "OSN Silver Medal",
-        "OSIS 2023",
-        "MIPA"
-      ]
+      "tags": ["OSN Silver Medal", "OSIS 2023", "MIPA"]
     }
   ],
   "skills": [
@@ -459,19 +377,10 @@
       "url": "https://secondhomecoffee.vercel.app/",
       "github": "https://github.com/felichpehagasaginting-code",
       "title": "SECOND HOME",
-      "rows": [
-        "SECOND HOME COFFEE",
-        "F&B LANDING PAGE",
-        "2026"
-      ],
+      "rows": ["SECOND HOME COFFEE", "F&B LANDING PAGE", "2026"],
       "key": "// second home coffee",
       "text": "— a Bekasi coffee shop site built around menu browsing, promos, hangout spots, and direct WhatsApp ordering.",
-      "stack": [
-        "Next.js",
-        "Tailwind CSS",
-        "Responsive UI",
-        "WhatsApp CTA"
-      ],
+      "stack": ["Next.js", "Tailwind CSS", "Responsive UI", "WhatsApp CTA"],
       "caseStudy": {
         "problem": "Local customers struggled to browse seasonal promos and place quick pickup orders without downloading an app.",
         "architecture": "Lightweight Next.js landing page with instant category filtering, promo highlights, and pre-filled WhatsApp order links.",
@@ -484,19 +393,10 @@
       "url": "https://botb26.vercel.app/",
       "github": "https://github.com/felichpehagasaginting-code",
       "title": "BOTB 2026",
-      "rows": [
-        "WIDYA SCIENCE COMMUNITY",
-        "REALTIME QUIZ APP",
-        "2026"
-      ],
+      "rows": ["WIDYA SCIENCE COMMUNITY", "REALTIME QUIZ APP", "2026"],
       "key": "// botb 2026",
       "text": "— a real-time Battle of the Brain arena with live timers, team turns, answer validation, and automatic scoring.",
-      "stack": [
-        "Next.js",
-        "TypeScript",
-        "Realtime State",
-        "Game Logic"
-      ],
+      "stack": ["Next.js", "TypeScript", "Realtime State", "Game Logic"],
       "caseStudy": {
         "problem": "Science quiz competitions needed a reliable, zero-lag scoreboard and turn timer instead of manual slides.",
         "architecture": "Deterministic state machine in TypeScript syncing round timers, team turns, and instant score validation.",
@@ -509,19 +409,10 @@
       "url": "https://nettas-2026.vercel.app/",
       "github": "https://github.com/felichpehagasaginting-code/NETTAS-2026",
       "title": "NETTAS 2026",
-      "rows": [
-        "NETTAS IT FESTIVAL",
-        "REAL-TIME PORTAL",
-        "2026"
-      ],
+      "rows": ["NETTAS IT FESTIVAL", "REAL-TIME PORTAL", "2026"],
       "key": "// nettas 2026",
       "text": "— a collaborative opening-ceremony portal where hundreds of participants tap together live to activate the festival logo.",
-      "stack": [
-        "Next.js",
-        "TypeScript",
-        "Framer Motion",
-        "Realtime Sync"
-      ],
+      "stack": ["Next.js", "TypeScript", "Framer Motion", "Realtime Sync"],
       "caseStudy": {
         "problem": "Needed an interactive opening ceremony moment that engages hundreds of students simultaneously from their phones.",
         "architecture": "Real-time tap counter synced across clients driving a progressive Framer Motion logo reveal.",
@@ -534,19 +425,10 @@
       "url": "https://nettaspbai.vercel.app/",
       "github": "https://github.com/felichpehagasaginting-code/Photobooth-AI",
       "title": "AI PHOTOBOOTH",
-      "rows": [
-        "NETTAS X GEMINI AI",
-        "AI PHOTOBOOTH",
-        "2026"
-      ],
+      "rows": ["NETTAS X GEMINI AI", "AI PHOTOBOOTH", "2026"],
       "key": "// nettas ai booth",
       "text": "— an AI photobooth transforming live captures into 8+ artistic styles including Ghibli, Cyberpunk, and Watercolor.",
-      "stack": [
-        "Gemini AI",
-        "OpenCV",
-        "Computer Vision",
-        "Next.js"
-      ],
+      "stack": ["Gemini AI", "OpenCV", "Computer Vision", "Next.js"],
       "caseStudy": {
         "problem": "Event booths needed fast, memorable photo transformations without heavy local GPU workstations.",
         "architecture": "Web camera capture pipeline paired with Gemini AI style-transfer prompts and instant QR/download delivery.",
@@ -559,19 +441,10 @@
       "url": "https://4tunelabs.vercel.app/",
       "github": "https://github.com/felichpehagasaginting-code/4tune.labs",
       "title": "4TUNE.LABS",
-      "rows": [
-        "VENTURE TECH STUDIO",
-        "SOFTWARE & HARDWARE",
-        "2026"
-      ],
+      "rows": ["VENTURE TECH STUDIO", "SOFTWARE & HARDWARE", "2026"],
       "key": "// 4tune.labs",
       "text": "— a student-run engineering studio combining modern web and AI builds with laptop, PC, and smartphone hardware repair.",
-      "stack": [
-        "Next.js 15",
-        "GSAP",
-        "Lenis",
-        "MapLibre GL"
-      ],
+      "stack": ["Next.js 15", "GSAP", "Lenis", "MapLibre GL"],
       "caseStudy": {
         "problem": "Clients looking for both custom software and hardware diagnostics rarely find transparent, direct-to-engineer pricing.",
         "architecture": "Next.js 15 + GSAP/Lenis motion showcase with an interactive service estimator and MapLibre GL studio locator.",
@@ -584,19 +457,10 @@
       "url": "https://felys.vercel.app/",
       "github": "https://github.com/felichpehagasaginting-code/Felys",
       "title": "FELYS",
-      "rows": [
-        "STUDENT WORKSPACE",
-        "TRI-MODE + FIO AI",
-        "2026"
-      ],
+      "rows": ["STUDENT WORKSPACE", "TRI-MODE + FIO AI", "2026"],
       "key": "// felys",
       "text": "— an integrated student workspace uniting Academic, Finance, and Career modes with Fio AI, Pomodoro, and PDF tools.",
-      "stack": [
-        "Next.js 15",
-        "Firebase",
-        "Gemini API",
-        "Zustand"
-      ],
+      "stack": ["Next.js 15", "Firebase", "Gemini API", "Zustand"],
       "caseStudy": {
         "problem": "Students juggle fragmented apps for coursework deadlines, daily expenses, and CV/career prep.",
         "architecture": "Tri-mode workspace powered by Zustand + Firebase sync, Gemini-backed Fio AI assistant, and OCR receipt scanning.",
@@ -609,19 +473,10 @@
       "url": "https://smart-pemira-poltek-cwe.vercel.app/",
       "github": "https://github.com/felichpehagasaginting-code/SmartPemira-PoltekCWE",
       "title": "SMARTPEMIRA",
-      "rows": [
-        "DPM POLITEKNIK CWE",
-        "ZERO-KNOWLEDGE E-VOTING",
-        "2026"
-      ],
+      "rows": ["DPM POLITEKNIK CWE", "ZERO-KNOWLEDGE E-VOTING", "2026"],
       "key": "// smartpemira",
       "text": "— a campus e-voting platform built for transparent student elections with private, verifiable digital ballots.",
-      "stack": [
-        "Next.js 16",
-        "TypeScript",
-        "Anti-CSRF Proxy",
-        "Hash Chain"
-      ],
+      "stack": ["Next.js 16", "TypeScript", "Anti-CSRF Proxy", "Hash Chain"],
       "caseStudy": {
         "problem": "Campus elections required verifiable ballot integrity and zero duplicate votes without exposing voter identity.",
         "architecture": "Atomic 1-vote transactions protected by an anti-CSRF proxy and tamper-evident hash-chained ballot receipts.",
@@ -634,19 +489,10 @@
       "url": "https://pemrograman-trpl.vercel.app/",
       "github": "https://github.com/felichpehagasaginting-code/PemrogramanTRPL",
       "title": "TRPL CODE LAB",
-      "rows": [
-        "POLITEKNIK CWE",
-        "LEARNING PLATFORM",
-        "2026"
-      ],
+      "rows": ["POLITEKNIK CWE", "LEARNING PLATFORM", "2026"],
       "key": "// pemrograman trpl",
       "text": "— a programming learning platform tailored for D4 Software Engineering Technology (TRPL) students.",
-      "stack": [
-        "Next.js",
-        "Python Runner",
-        "TypeScript",
-        "Gamification"
-      ],
+      "stack": ["Next.js", "Python Runner", "TypeScript", "Gamification"],
       "caseStudy": {
         "problem": "Incoming TRPL freshmen faced setup friction before writing their first Python programs.",
         "architecture": "In-browser Python execution sandbox paired with structured matriculation modules and XP progression.",
@@ -659,19 +505,10 @@
       "url": "https://felich-dev.vercel.app/",
       "github": "https://github.com/felichpehagasaginting-code/felich.dev",
       "title": "FELICH.DEV V2",
-      "rows": [
-        "PERSONAL ARCHIVE",
-        "PORTFOLIO V2.0",
-        "2026"
-      ],
+      "rows": ["PERSONAL ARCHIVE", "PORTFOLIO V2.0", "2026"],
       "key": "// felich.dev",
       "text": "— my previous developer portfolio featuring multilingual views, command palette search, and project archive.",
-      "stack": [
-        "Next.js 16",
-        "Three.js",
-        "Firebase",
-        "i18n"
-      ],
+      "stack": ["Next.js 16", "Three.js", "Firebase", "i18n"],
       "caseStudy": {
         "problem": "Needed a structured archive for 14+ projects, certifications, and bilingual content prior to this 3D laptop edition.",
         "architecture": "Next.js 16 + Three.js backdrop with full EN/ID localization and Cmd+K search.",
@@ -688,22 +525,12 @@
       "url": "spec://nusantara-skies",
       "github": "https://github.com/felichpehagasaginting-code",
       "title": "NUSANTARA SKIES",
-      "rows": [
-        "FLIGHT SIMULATION",
-        "6-DOF 120HZ ENGINE",
-        "2026"
-      ],
+      "rows": ["FLIGHT SIMULATION", "6-DOF 120HZ ENGINE", "2026"],
       "key": "// nusantara skies",
       "metricLabel": "Physics Loop",
       "metricValue": "120Hz 6-DOF",
       "text": "— mid-fidelity 6-DOF 120Hz double-precision flight simulator with 3 aircraft fleets (C172S, TBM930, A320neo) and MCP runtime.",
-      "stack": [
-        "Unity 6",
-        "C#",
-        "Three.js",
-        "MCP",
-        "Python"
-      ],
+      "stack": ["Unity 6", "C#", "Three.js", "MCP", "Python"],
       "flow": [
         {
           "step": "01 · Flight Model",
@@ -739,22 +566,12 @@
       "url": "spec://edge-ai-palmoil",
       "github": "https://github.com/felichpehagasaginting-code/Edge_AI_PalmOil",
       "title": "EDGE AI PALMOIL",
-      "rows": [
-        "BPDPKS RESEARCH",
-        "MAX78000FTHR + LORA",
-        "2026"
-      ],
+      "rows": ["BPDPKS RESEARCH", "MAX78000FTHR + LORA", "2026"],
       "key": "// edge ai palmoil",
       "metricLabel": "Inference Target",
       "metricValue": "MAX78000 CNN",
       "text": "— automated oil palm FFB ripeness classification powered by MAX78000 neural hardware, ESP-12E MQTT/LoRa gateway, and TimescaleDB.",
-      "stack": [
-        "Python",
-        "YOLOv8",
-        "MAX78000",
-        "ESP-12E",
-        "TimescaleDB"
-      ],
+      "stack": ["Python", "YOLOv8", "MAX78000", "ESP-12E", "TimescaleDB"],
       "flow": [
         {
           "step": "01 · Vision Edge",
@@ -790,21 +607,12 @@
       "url": "spec://gods-eye-view",
       "github": "https://github.com/felichpehagasaginting-code",
       "title": "GOD'S EYE VIEW",
-      "rows": [
-        "SPATIAL INTELLIGENCE",
-        "CESIUMJS + VOICE AI",
-        "2026"
-      ],
+      "rows": ["SPATIAL INTELLIGENCE", "CESIUMJS + VOICE AI", "2026"],
       "key": "// god's eye view",
       "metricLabel": "3D Engine",
       "metricValue": "Cesium + SGP4",
       "text": "— real-time spatial intelligence console using CesiumJS, Google 3D Tiles, SGP4 satellite tracking, and OpenAI Realtime voice AI.",
-      "stack": [
-        "CesiumJS",
-        "WebGL / GLSL",
-        "OpenAI Realtime",
-        "Satellite.js"
-      ],
+      "stack": ["CesiumJS", "WebGL / GLSL", "OpenAI Realtime", "Satellite.js"],
       "flow": [
         {
           "step": "01 · 3D Globe",
@@ -840,21 +648,12 @@
       "url": "spec://estate-harvest-planner",
       "github": "https://github.com/felichpehagasaginting-code/Estate-Harvest-Rotation-Planner",
       "title": "HARVEST PLANNER",
-      "rows": [
-        "AGRITECH MOBILE",
-        "OFFLINE-FIRST FLUTTER",
-        "2025"
-      ],
+      "rows": ["AGRITECH MOBILE", "OFFLINE-FIRST FLUTTER", "2025"],
       "key": "// harvest planner",
       "metricLabel": "Sync Mode",
       "metricValue": "Offline-First",
       "text": "— offline-first Flutter decision support app automating daily oil palm block harvest priority scoring.",
-      "stack": [
-        "Dart",
-        "Flutter",
-        "AgriTech",
-        "Algorithm Design"
-      ],
+      "stack": ["Dart", "Flutter", "AgriTech", "Algorithm Design"],
       "flow": [
         {
           "step": "01 · Field Input",
@@ -890,21 +689,12 @@
       "url": "spec://flight-tracker",
       "github": "https://github.com/felichpehagasaginting-code/FlightTracker",
       "title": "FLIGHTTRACKER",
-      "rows": [
-        "AUTOMATION BOT",
-        "PLAYWRIGHT + TELEGRAM",
-        "2025"
-      ],
+      "rows": ["AUTOMATION BOT", "PLAYWRIGHT + TELEGRAM", "2025"],
       "key": "// flighttracker",
       "metricLabel": "Route Watch",
       "metricValue": "KNO → CGK",
       "text": "— automated Google Flights fare scraper with Playwright and instant Telegram price-drop alert dispatch.",
-      "stack": [
-        "Node.js",
-        "Playwright",
-        "Telegram Bot",
-        "Cron"
-      ],
+      "stack": ["Node.js", "Playwright", "Telegram Bot", "Cron"],
       "flow": [
         {
           "step": "01 · Headless Scrape",
@@ -933,210 +723,6 @@
         "outcome": "Automated 24/7 fare monitoring with instant mobile price-drop notifications."
       },
       "alias": "flighttracker"
-    }
-  ],
-  "allProjects": [
-    {
-      "title": "SmartPemira — Poltek CWE",
-      "type": "Web",
-      "featured": true,
-      "liveIndex": 6,
-      "metric": "Atomic 1-Vote Tx",
-      "desc": "Secure digital e-voting and student legislative election system for DPM Politeknik CWE.",
-      "stack": [
-        "Next.js",
-        "TypeScript",
-        "Anti-CSRF Proxy",
-        "Hash Chain"
-      ],
-      "github": "https://github.com/felichpehagasaginting-code/SmartPemira-PoltekCWE"
-    },
-    {
-      "title": "Nusantara Skies",
-      "type": "Simulation",
-      "featured": true,
-      "specIndex": 9,
-      "metric": "120Hz 6-DOF",
-      "desc": "Mid-fidelity 6-DOF 120Hz double-precision flight simulator with 3 aircraft fleets (C172S, TBM930, A320neo) and MCP runtime.",
-      "stack": [
-        "Unity 6",
-        "C#",
-        "Three.js",
-        "MCP",
-        "Python"
-      ],
-      "github": "https://github.com/felichpehagasaginting-code"
-    },
-    {
-      "title": "4tune.labs",
-      "type": "Web",
-      "featured": true,
-      "liveIndex": 4,
-      "metric": "60fps GPU Motion",
-      "desc": "Engineering studio platform combining web/AI development with zero-middleman hardware repair diagnostics.",
-      "stack": [
-        "Next.js 15",
-        "GSAP",
-        "Lenis",
-        "MapLibre GL"
-      ],
-      "github": "https://github.com/felichpehagasaginting-code/4tune.labs"
-    },
-    {
-      "title": "Felys",
-      "type": "Web",
-      "featured": true,
-      "liveIndex": 5,
-      "metric": "Tri-Mode + Fio AI",
-      "desc": "AI productivity and personal finance companion for students with urgency scoring and OCR receipt scanning.",
-      "stack": [
-        "Next.js 15",
-        "Firebase",
-        "Gemini API",
-        "Zustand"
-      ],
-      "github": "https://github.com/felichpehagasaginting-code/Felys"
-    },
-    {
-      "title": "Edge AI PalmOil",
-      "type": "AI / IoT",
-      "featured": true,
-      "specIndex": 10,
-      "metric": "MAX78000FTHR",
-      "desc": "Automated oil palm FFB ripeness classification powered by MAX78000 neural hardware, ESP-12E MQTT/LoRa gateway, and TimescaleDB.",
-      "stack": [
-        "Python",
-        "YOLOv8",
-        "MAX78000",
-        "ESP-12E",
-        "TimescaleDB"
-      ],
-      "github": "https://github.com/felichpehagasaginting-code/Edge_AI_PalmOil"
-    },
-    {
-      "title": "God's Eye View (GEV)",
-      "type": "Web",
-      "featured": true,
-      "specIndex": 11,
-      "metric": "Cesium + SGP4",
-      "desc": "Real-time spatial intelligence console using CesiumJS, Google 3D Tiles, SGP4 satellite tracking, and OpenAI Realtime voice AI.",
-      "stack": [
-        "CesiumJS",
-        "WebGL / GLSL",
-        "OpenAI Realtime",
-        "Satellite.js"
-      ],
-      "github": "https://github.com/felichpehagasaginting-code"
-    },
-    {
-      "title": "PemrogramanTRPL",
-      "type": "Web",
-      "featured": true,
-      "liveIndex": 7,
-      "desc": "Interactive coding matriculation platform with in-browser live Python execution and XP gamification.",
-      "stack": [
-        "Next.js",
-        "Python Runner",
-        "TypeScript",
-        "i18n"
-      ],
-      "github": "https://github.com/felichpehagasaginting-code/PemrogramanTRPL"
-    },
-    {
-      "title": "Photobooth-AI (NETTAS)",
-      "type": "Web",
-      "featured": true,
-      "liveIndex": 3,
-      "desc": "Interactive AI photobooth transforming live captures into 8+ artistic styles via Gemini AI & computer vision.",
-      "stack": [
-        "Gemini AI",
-        "OpenCV",
-        "Computer Vision",
-        "Next.js"
-      ],
-      "github": "https://github.com/felichpehagasaginting-code/Photobooth-AI"
-    },
-    {
-      "title": "Estate Harvest Rotation Planner",
-      "type": "Mobile",
-      "featured": true,
-      "specIndex": 12,
-      "metric": "Offline-First",
-      "desc": "Offline-first Flutter decision support app automating daily oil palm block harvest priority scoring.",
-      "stack": [
-        "Dart",
-        "Flutter",
-        "AgriTech",
-        "Algorithm Design"
-      ],
-      "github": "https://github.com/felichpehagasaginting-code/Estate-Harvest-Rotation-Planner"
-    },
-    {
-      "title": "FlightTracker (KNO → CGK)",
-      "type": "Automation",
-      "featured": true,
-      "specIndex": 13,
-      "metric": "Playwright Bot",
-      "desc": "Automated Google Flights fare scraper with Playwright and instant Telegram price-drop alert dispatch.",
-      "stack": [
-        "Node.js",
-        "Playwright",
-        "Telegram Bot",
-        "Cron"
-      ],
-      "github": "https://github.com/felichpehagasaginting-code/FlightTracker"
-    },
-    {
-      "title": "Second Home Coffee",
-      "type": "Web",
-      "featured": false,
-      "liveIndex": 0,
-      "desc": "Bekasi coffee shop showcase with menu exploration, promos, and direct WhatsApp ordering.",
-      "stack": [
-        "Next.js",
-        "Tailwind CSS",
-        "UI/UX"
-      ],
-      "github": "https://github.com/felichpehagasaginting-code"
-    },
-    {
-      "title": "BOTB 2026",
-      "type": "Web",
-      "featured": false,
-      "liveIndex": 1,
-      "desc": "Real-time Battle of the Brain quiz arena with timers, answer validation, and automatic scoring.",
-      "stack": [
-        "Next.js",
-        "TypeScript",
-        "Realtime State"
-      ],
-      "github": "https://github.com/felichpehagasaginting-code"
-    },
-    {
-      "title": "NETTAS 2026 Portal",
-      "type": "Web",
-      "featured": false,
-      "liveIndex": 2,
-      "desc": "Collaborative opening-ceremony portal serving hundreds of participants live.",
-      "stack": [
-        "Next.js",
-        "TypeScript",
-        "Framer Motion"
-      ],
-      "github": "https://github.com/felichpehagasaginting-code/NETTAS-2026"
-    },
-    {
-      "title": "StackWay & Blade Ascension",
-      "type": "Web",
-      "featured": false,
-      "desc": "6-path tech analogy learning platform (StackWay) and 60fps HTML5 Canvas 2D action RPG (Blade Ascension).",
-      "stack": [
-        "TypeScript",
-        "Next.js",
-        "HTML5 Canvas",
-        "Web Audio"
-      ],
-      "github": "https://github.com/felichpehagasaginting-code/StackWay"
     }
   ]
 }

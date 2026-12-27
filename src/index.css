@@ -142,7 +142,8 @@ nav button:hover:not([aria-current]) {
   font-size: 14px;
 }
 .tools > button {
-  min-height: 42px;
+  min-height: 44px;
+  min-width: 44px;
 }
 .hot span {
   font-size: 11px;
@@ -564,6 +565,8 @@ nav button:hover:not([aria-current]) {
   scale: 4.8;
   translate: 0 -80%;
   z-index: 5;
+  filter: none;
+  transition-duration: 0.42s;
 }
 .dive .hand,
 .dive .actions,
@@ -620,7 +623,7 @@ h1 {
 }
 .actions a {
   font-size: 15px;
-  min-height: 40px;
+  min-height: 44px;
 }
 .actions a:hover {
   text-decoration: underline;
@@ -638,7 +641,7 @@ footer {
 }
 .social a {
   gap: 4px;
-  min-height: 40px;
+  min-height: 44px;
 }
 footer > span {
   gap: 9px;
@@ -866,6 +869,10 @@ footer i {
     gap: 13px;
     font-size: 13px;
   }
+  .social a {
+    min-width: 44px;
+    justify-content: flex-start;
+  }
   .social svg {
     display: none;
   }
@@ -906,7 +913,9 @@ footer i {
     transition: none !important;
   }
 }
-.still * {
+.still *,
+.still *::before,
+.still *::after {
   animation: none !important;
   transition: none !important;
 }
@@ -949,7 +958,7 @@ footer i {
     font-size: clamp(29px, 7.5vw, 34px);
   }
   .tools > button {
-    min-width: 38px;
+    min-width: 44px;
   }
   .laptop {
     bottom: 4%;

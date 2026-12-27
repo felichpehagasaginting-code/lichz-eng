@@ -2,9 +2,9 @@
 Tujuan: Portfolio interaktif **Felich Ginting — NOCTARA** (adaptasi React + TypeScript + Vite dari `felichpehagasaginting-code/lichz-eng` commit `c372feb`). Mendukung mode dwibahasa (EN/ID), studi kasus proyek web & sistem (9 `cases` + 5 `specCases`, total 14), command palette (`Ctrl/⌘ K`), tampilan profil/studio bertab, dan fallback HTML statis tanpa JavaScript (`public/work.html`).
 
 Stack dan versi:
-- Runtime & UI: React `19.2.6`, React DOM `19.2.6`, `lucide-react` `1.94.0`, `clsx` `2.1.1`, `tailwind-merge` `3.4.0`
+- Runtime & UI: React `19.2.6`, React DOM `19.2.6`, `lucide-react` `1.94.0`
 - Font lokal: `@fontsource-variable/inter-tight` `5.3.1`, `@fontsource/anton` `5.3.1`, `@fontsource/caveat` `5.3.1`
-- Build & styling: Vite `7.3.7`, `@vitejs/plugin-react` `5.1.1`, `vite-plugin-singlefile` `2.3.0`, Tailwind CSS `4.1.17` (`@tailwindcss/vite` `4.1.17`)
+- Build & styling: Vite `7.3.7`, `@vitejs/plugin-react` `5.1.1`, Tailwind CSS `4.1.17` (`@tailwindcss/vite` `4.1.17`)
 - Bahasa & tipe: TypeScript `5.9.3` (strict mode, `noUnusedLocals`, `noUnusedParameters`, `noEmit: true`)
 - Test & format: Playwright `@playwright/test` `1.66.1`, Prettier `3.10.3`
 - Node target: Node 22 (`@types/node` `22.19.17`)
@@ -12,10 +12,11 @@ Stack dan versi:
 Command:
 - install: `npm ci`
 - dev: `npm run dev` (Vite dev server)
-- lint: _(belum ada script `lint` di `package.json`; gunakan Prettier manual bila perlu)_
-- typecheck: `npx tsc --noEmit`
-- static check: `node scripts/static.mjs --check` (regenerate: `node scripts/static.mjs`)
-- test: `npx playwright test` (setelah `npx playwright install chromium`; Linux: `--with-deps`)
+- lint: `npm run lint` (`static:check` + `format:check`)
+- typecheck: `npm run typecheck` (`tsc --noEmit`)
+- static check: `npm run static:check` (regenerate: `node scripts/static.mjs`)
+- format check: `npm run format:check` (Prettier)
+- test: `npx playwright test` (setelah `npx playwright install chromium`; atau set `CHROME_PATH` ke Chrome lokal)
 - build: `npm run build`
 - preview: `npm run preview` (serve `dist/` di `http://127.0.0.1:4173` saat Playwright jalan)
 
@@ -36,7 +37,7 @@ Struktur folder penting:
 - `docs/maintenance.md` — panduan menambah/mengedit studi kasus & aturan maintenance
 
 Keputusan penting (dan alasannya):
-- `vite-plugin-singlefile` dipakai di `vite.config.ts`, tetapi deploy tetap harus menyertakan seluruh `dist/` (termasuk `assets`, `previews`, `work.html`, dan tekstur WebP) karena file HTML tunggal tidak cukup.
+- Asset splitting standar Vite (`vite-plugin-singlefile` dihapus agar CSS/JS/font `.woff2` ter-cache terpisah dan HTML tetap kecil ~2.46 kB). Deploy tetap harus menyertakan seluruh `dist/`.
 - Hash-based routing menjaga overlay base route dan kompatibilitas navigasi back/forward serta deep link lama via `alias`.
 - Konten proyek selalu tersedia lokal (tidak bergantung pada remote iframe embed); `Work.tsx` hanya me-mount preview setelah interaksi eksplisit.
 - Preferensi `reduced-motion` sistem selalu menang di atas preferensi yang disimpan di `localStorage`.
