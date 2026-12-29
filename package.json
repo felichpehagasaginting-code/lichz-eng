@@ -13,7 +13,7 @@
     "lint": "npm run static:check && npm run format:check"
   },
   "dependencies": {
-    "@fontsource-variable/inter-tight": "^5.3.1",
+    "@fontsource-variable/inter-tight": "^6.0.0",
     "@fontsource/anton": "^5.3.1",
     "@fontsource/caveat": "^5.3.1",
     "@vercel/analytics": "^2.0.1",
