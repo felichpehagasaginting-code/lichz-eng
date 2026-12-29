@@ -1,3 +1,21 @@
+export const bioID = [
+  "Saya membangun perangkat lunak untuk menyederhanakan pekerjaan, mulai dari alur berulang, proses manual, sampai gagasan yang belum memiliki sistem.",
+  "Saya mahasiswa D4 Teknologi Rekayasa Perangkat Lunak (TRPL) di Politeknik Kelapa Sawit Citra Widya Edukasi (IPK 3.89, penerima beasiswa penuh SDM Sawit BPDPKS), Ketua Umum DPM Periode 2027, pendiri 4tune.labs, dan Red Hat Student Ambassador dengan fokus pada visi komputer di perangkat edge, arsitektur web full-stack, dan rekayasa simulasi.",
+  "Bagi saya teknologi bukan sekadar hiasan, melainkan cara membuat sistem bekerja lebih ringkas, cepat, dan berdampak terukur.",
+];
+export const educationID = [
+  {
+    program: "D4 Teknologi Rekayasa Perangkat Lunak (TRPL)",
+    period: "2025 – Sekarang",
+    highlights:
+      "IPK 3.89 · Beasiswa Penuh SDM Sawit BPDPKS · Ketua Umum DPM 2027 · Red Hat Student Ambassador",
+  },
+  {
+    program: "Matematika & Ilmu Pengetahuan Alam (MIPA)",
+    period: "2022 – 2025",
+    highlights: "Medali Perak OSN Matematika 2022 · OSIS 2023",
+  },
+];
 export const recordsID = [
   [
     "Diangkat menjadi Ketua Umum DPM Politeknik Kelapa Sawit Citra Widya Edukasi periode 2027 sekaligus merancang Portal Parlemen Chronicles di Cloudflare free tier untuk transparansi regulasi, aspirasi terenkripsi, dan rapor KPI ormawa.",

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { Analytics } from "@vercel/analytics/react";
 import { ArrowUpRight, Globe2, Search, Menu, X } from "lucide-react";
 import {
@@ -13,13 +14,56 @@ import {
 import { Hero, Mark } from "./Hero";
 import { Panel, Palette } from "./Panels";
 import { Viewer, Index } from "./Work";
+import { Resume } from "./Resume";
 import "./panels.css";
-const route = () =>
-  location.hash === "#studio" ? "studio/overview" : location.hash.slice(1);
-function Header({ lang }: { lang: () => void }) {
+
+const overlayPattern =
+  /^(work(\/(websites|systems|ai))?$|studio\/|contacts$|discuss$)/;
+
+const aliasMap: Record<string, string> = {
+  studio: "studio/overview",
+  about: "studio/overview",
+  profile: "studio/overview",
+  contact: "contacts",
+  inquiry: "discuss",
+  hire: "discuss",
+  cv: "resume",
+  "work/all": "work",
+};
+
+export function normalizeRoute(raw: string): string {
+  const clean = raw.replace(/^#/, "");
+  if (clean in aliasMap) return aliasMap[clean];
+  if (clean.startsWith("studio/")) {
+    const sub = clean.split("/")[1] || "";
+    return tabs.includes(sub) ? `studio/${sub}` : "studio/overview";
+  }
+  if (clean.startsWith("work/")) {
+    const sub = clean.split("/")[1] || "";
+    return ["websites", "systems", "ai"].includes(sub) ? `work/${sub}` : "work";
+  }
+  return clean;
+}
+
+const route = () => normalizeRoute(location.hash.slice(1));
+
+function withSceneTransition(enabled: boolean, apply: () => void) {
+  const doc = document as Document & {
+    startViewTransition?: (cb: () => void) => unknown;
+  };
+  if (enabled && typeof doc.startViewTransition === "function") {
+    doc.startViewTransition(() => {
+      flushSync(apply);
+    });
+  } else {
+    apply();
+  }
+}
+
+function Header({ current, lang }: { current: string; lang: () => void }) {
   const { id, t, go, search } = useSite();
   return (
-    <header>
+    <header className="no-print">
       <button className="brand" onClick={() => go("")}>
         <Mark />
         Felich Ginting
@@ -34,9 +78,10 @@ function Header({ lang }: { lang: () => void }) {
           <button
             key={key}
             aria-current={
-              route() === key ||
-              (key === "work" && route().startsWith("case/")) ||
-              (key === "studio/overview" && route().startsWith("studio/"))
+              current === key ||
+              (key === "work" &&
+                (current.startsWith("work/") || current.startsWith("case/"))) ||
+              (key === "studio/overview" && current.startsWith("studio/"))
                 ? "page"
                 : undefined
             }
@@ -76,18 +121,36 @@ function Header({ lang }: { lang: () => void }) {
     </header>
   );
 }
+
 function Modal({
   children,
   label,
   exit,
   autoFocus = true,
+  motion = true,
 }: {
   children: React.ReactNode;
   label: string;
   exit: () => void;
   autoFocus?: boolean;
+  motion?: boolean;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
+  const [closing, setClosing] = useState(false);
+  const timer = useRef<number | null>(null);
+
+  const requestClose = () => {
+    if (!motion) {
+      exit();
+      return;
+    }
+    if (closing) return;
+    setClosing(true);
+    timer.current = window.setTimeout(() => {
+      exit();
+    }, 150);
+  };
+
   useEffect(() => {
     const el = ref.current!;
     const start = document.activeElement as HTMLElement;
@@ -95,27 +158,30 @@ function Modal({
     if (autoFocus)
       el.querySelector<HTMLInputElement>(".palette input")?.focus();
     return () => {
-      el.close();
+      if (timer.current !== null) clearTimeout(timer.current);
+      if (el.open) el.close();
       if (start?.isConnected) start.focus({ preventScroll: true });
     };
   }, [autoFocus]);
+
   return (
     <dialog
+      className={closing ? "closing" : undefined}
       aria-label={label}
       ref={ref}
       onCancel={(e) => {
         e.preventDefault();
-        exit();
+        requestClose();
       }}
       onClick={(e) => {
-        if (e.target === ref.current) exit();
+        if (e.target === ref.current) requestClose();
       }}
     >
       <div className="sheet">
         <button
           aria-label={useSite().t("Close", "Tutup")}
           className="close"
-          onClick={exit}
+          onClick={requestClose}
         >
           <X />
         </button>
@@ -124,8 +190,10 @@ function Modal({
     </dialog>
   );
 }
+
 export default function App() {
   const [current, set] = useState(route),
+    [navDir, setNavDir] = useState(0),
     [id, language] = useState(() => preference("lichz_lang") === "id"),
     [cmd, show] = useState(false),
     [focusSearch, setFocusSearch] = useState(true),
@@ -137,38 +205,55 @@ export default function App() {
   const index = projects.findIndex((p) =>
     [pathOf(p), "case/" + p.alias].includes(current),
   );
-  const overlay = /^(work$|studio\/|contacts$|discuss$)/.test(current);
+  const overlay = overlayPattern.test(current);
   const base = overlay ? history.state?.base || "" : current;
   const visible = projects.findIndex((p) =>
     [pathOf(p), "case/" + p.alias].includes(base),
   );
   const missingCase = base.startsWith("case/") && visible < 0;
   const t = (en: string, ind: string) => (id ? ind : en);
-  function go(next: string, replace = false) {
+
+  function go(nextRaw: string, replace = false, dir = 0) {
+    const next = normalizeRoute(nextRaw);
     show(false);
     if (next === current) return;
-    const modal = /^(work$|studio\/|contacts$|discuss$)/.test(next);
-    let state = {
+    const modal = overlayPattern.test(next);
+    const state = {
       base: modal ? base : next,
       back: modal && (!overlay || history.state?.back),
     };
     if (replace || (overlay && modal))
       history.replaceState(state, "", "#" + next);
     else history.pushState(state, "", "#" + next);
-    set(next);
+    const isBaseSceneSwap = !modal && !overlay && dir === 0;
+    withSceneTransition(motion && isBaseSceneSwap, () => {
+      setNavDir(dir);
+      set(next);
+    });
   }
+
   function close() {
     if (cmd) show(false);
     else if (history.state?.back) history.back();
     else go(base || "", true);
   }
+
   useEffect(() => {
+    const normalized = route();
+    if (location.hash.slice(1) && location.hash.slice(1) !== normalized) {
+      history.replaceState(history.state, "", "#" + normalized);
+    }
     const m = matchMedia("(prefers-reduced-motion:reduce)"),
       change = () => systemMotion(m.matches);
     m.addEventListener("change", change);
     const update = () => {
+      const next = route();
+      if (location.hash.slice(1) && location.hash.slice(1) !== next) {
+        history.replaceState(history.state, "", "#" + next);
+      }
       show(false);
-      set(route());
+      setNavDir(0);
+      set(next);
     };
     window.addEventListener("popstate", update);
     window.addEventListener("hashchange", update);
@@ -178,29 +263,48 @@ export default function App() {
       m.removeEventListener("change", change);
     };
   }, []);
+
   useEffect(() => {
     document.documentElement.lang = id ? "id" : "en";
     document.documentElement.classList.toggle("still", !motion);
   }, [id, motion]);
+
   useEffect(() => {
     const suffix = "Felich Ginting";
     let nextTitle = "Felich Pehagasa Ginting — Software & Edge AI Engineer";
-    if (visible >= 0) nextTitle = `${projects[visible].title} — ${suffix}`;
-    else if (missingCase)
-      nextTitle = `${id ? "Proyek tidak ditemukan" : "Project not found"} — ${suffix}`;
-    else if (current === "work")
-      nextTitle = `${id ? "Daftar proyek" : "Project index"} — ${suffix}`;
-    else if (current.startsWith("studio/")) {
+    if (visible >= 0 && !overlay)
+      nextTitle = `${projects[visible].title} — ${suffix}`;
+    else if (current === "work" || current.startsWith("work/")) {
+      const sub = current.split("/")[1];
+      const filterName =
+        sub === "ai"
+          ? "AI"
+          : sub === "systems"
+            ? id
+              ? "Sistem"
+              : "Systems"
+            : sub === "websites"
+              ? id
+                ? "Situs web"
+                : "Websites"
+              : "";
+      nextTitle = `${filterName ? filterName + " · " : ""}${id ? "Daftar proyek" : "Project index"} — ${suffix}`;
+    } else if (current.startsWith("studio/")) {
       const tabIndex = Math.max(0, tabs.indexOf(current.split("/")[1]));
       nextTitle = `${labels[tabIndex][+id]} — Studio · ${suffix}`;
     } else if (current === "contacts")
       nextTitle = `${id ? "Kontak" : "Contact"} — ${suffix}`;
     else if (current === "discuss")
       nextTitle = `${id ? "Diskusi proyek" : "Start a project"} — ${suffix}`;
+    else if (current === "resume")
+      nextTitle = `${id ? "Resume & Dossier" : "Resume & Dossier"} — ${suffix}`;
     else if (current === "simple")
       nextTitle = `${id ? "Portofolio sederhana" : "Simple portfolio"} — ${suffix}`;
+    else if (missingCase)
+      nextTitle = `${id ? "Proyek tidak ditemukan" : "Project not found"} — ${suffix}`;
     document.title = nextTitle;
-  }, [current, visible, missingCase, id]);
+  }, [current, visible, overlay, missingCase, id]);
+
   useEffect(() => {
     if (!overlay && !cmd) {
       window.scrollTo(0, 0);
@@ -209,6 +313,7 @@ export default function App() {
         ?.focus({ preventScroll: true });
     }
   }, [base]);
+
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
@@ -231,20 +336,22 @@ export default function App() {
         return;
       if (index >= 0) {
         if (e.key === "Escape") go("");
-        if (["ArrowLeft", "ArrowRight"].includes(e.key))
+        if (["ArrowLeft", "ArrowRight"].includes(e.key)) {
+          const step = e.key === "ArrowLeft" ? -1 : 1;
           go(
             pathOf(
-              projects[
-                (index + (e.key === "ArrowLeft" ? -1 : 1) + projects.length) %
-                  projects.length
-              ],
+              projects[(index + step + projects.length) % projects.length],
             ),
+            false,
+            step,
           );
+        }
       }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [cmd, overlay, index, current, base]);
+  }, [cmd, overlay, index, current, base, motion]);
+
   return (
     <pageContext.Provider
       value={{
@@ -257,6 +364,7 @@ export default function App() {
         },
         motion,
         systemReduced: system,
+        navDir,
         toggleMotion: () => {
           if (system) return;
           preference("motion", simpleMotion ? "on" : "off");
@@ -264,11 +372,14 @@ export default function App() {
         },
       }}
     >
-      <div className={"app " + (visible >= 0 ? "inside" : "")}>
-        <a className="skip" href="#work">
+      <div
+        className={"app " + (visible >= 0 || base === "resume" ? "inside" : "")}
+      >
+        <a className="skip no-print" href="#work">
           {t("Skip to work", "Ke daftar proyek")}
         </a>
         <Header
+          current={current}
           lang={() => {
             preference("lichz_lang", id ? "en" : "id");
             language(!id);
@@ -294,6 +405,8 @@ export default function App() {
                 <button onClick={() => go("")}>{t("Home", "Beranda")}</button>
               </div>
             </section>
+          ) : base === "resume" ? (
+            <Resume />
           ) : base === "simple" ? (
             <Index simple />
           ) : (
@@ -304,12 +417,13 @@ export default function App() {
       {overlay && (
         <Modal
           label={
-            current === "work"
+            current === "work" || current.startsWith("work/")
               ? t("Project index", "Daftar proyek")
               : current.startsWith("studio")
                 ? t("Profile", "Profil")
                 : t("Contact", "Kontak")
           }
+          motion={motion}
           exit={close}
         >
           <Panel current={current} />
@@ -319,6 +433,7 @@ export default function App() {
         <Modal
           label={t("Search", "Cari")}
           autoFocus={focusSearch}
+          motion={motion}
           exit={() => show(false)}
         >
           <Palette autoFocus={focusSearch} />

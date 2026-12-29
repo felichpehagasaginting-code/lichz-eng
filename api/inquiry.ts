@@ -15,19 +15,71 @@ const allowedOrigins = new Set([
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+const RATE_WINDOW_MS = 10 * 60 * 1000;
+const RATE_MAX_REQUESTS = 3;
+const ipBuckets = new Map<string, number[]>();
+
+export function resetRateLimitForTests() {
+  ipBuckets.clear();
+}
+
+function getClientIp(
+  headers: Record<string, string | string[] | undefined>,
+): string {
+  const xff = headers["x-forwarded-for"];
+  const raw = Array.isArray(xff) ? xff[0] : xff || headers["x-real-ip"];
+  const str = Array.isArray(raw) ? raw[0] : raw;
+  return (str || "unknown").split(",")[0].trim() || "unknown";
+}
+
+function isRateLimited(ip: string, now = Date.now()): boolean {
+  if (ipBuckets.size > 500) {
+    for (const [key, stamps] of ipBuckets) {
+      const fresh = stamps.filter((t) => now - t < RATE_WINDOW_MS);
+      if (fresh.length) ipBuckets.set(key, fresh);
+      else ipBuckets.delete(key);
+    }
+  }
+  const history = (ipBuckets.get(ip) || []).filter(
+    (t) => now - t < RATE_WINDOW_MS,
+  );
+  if (history.length >= RATE_MAX_REQUESTS) {
+    ipBuckets.set(ip, history);
+    return true;
+  }
+  history.push(now);
+  ipBuckets.set(ip, history);
+  return false;
+}
+
+function buildIdempotencyKey(
+  email: string,
+  scope: string,
+  description: string,
+): string {
+  const minuteBucket = Math.floor(Date.now() / 60000);
+  const raw = `${email}|${scope}|${description.slice(0, 64)}|${minuteBucket}`;
+  let hash = 2166136261;
+  for (let i = 0; i < raw.length; i++) {
+    hash ^= raw.charCodeAt(i);
+    hash = Math.imul(hash, 16777619);
+  }
+  return `inquiry-${(hash >>> 0).toString(16)}-${minuteBucket}`;
+}
+
 function json(res: ResponseLike, status: number, body: Record<string, string>) {
   res.statusCode = status;
   res.setHeader("Content-Type", "application/json; charset=utf-8");
   res.end(JSON.stringify(body));
 }
 
-interface RequestLike {
+export interface RequestLike {
   method?: string;
   headers: Record<string, string | string[] | undefined>;
   body?: unknown;
 }
 
-interface ResponseLike {
+export interface ResponseLike {
   statusCode: number;
   setHeader(name: string, value: string): void;
   end(body?: string): void;
@@ -79,6 +131,12 @@ export default async function handler(req: RequestLike, res: ResponseLike) {
     return json(res, 400, { error: "INVALID_DESCRIPTION" });
   }
 
+  const clientIp = getClientIp(req.headers);
+  if (isRateLimited(clientIp)) {
+    res.setHeader("Retry-After", "60");
+    return json(res, 429, { error: "RATE_LIMITED" });
+  }
+
   const turnstileSecret = process.env.TURNSTILE_SECRET_KEY;
   if (turnstileSecret) {
     const token =
@@ -118,6 +176,7 @@ export default async function handler(req: RequestLike, res: ResponseLike) {
       headers: {
         Authorization: `Bearer ${resendKey}`,
         "Content-Type": "application/json",
+        "Idempotency-Key": buildIdempotencyKey(email, scope, description),
       },
       body: JSON.stringify({
         from: fromEmail,

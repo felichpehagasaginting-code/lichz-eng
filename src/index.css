@@ -20,8 +20,12 @@
   --foot: clamp(62px, 9svh, 96px);
   --line: #ffffff2b;
   --muted: #bbbfc2;
-  --ease: cubic-bezier(0.2, 0.76, 0.23, 1);
-  --fast: 180ms;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.22, 1.32, 0.36, 1);
+  --fast: 160ms;
+  --dur-ui: 230ms;
+  --dur-panel: 300ms;
+  --dur-scene: 420ms;
   --paper: #f3f2ed;
   --ice: #abd7ff;
 }
@@ -168,11 +172,17 @@ nav button:hover:not([aria-current]) {
 }
 .pill svg,
 .social svg {
-  transition: transform 0.35s;
+  transition: transform var(--dur-ui) var(--ease);
 }
 .pill:hover svg,
 .social a:hover svg {
   transform: translate(2px, -2px);
+}
+.pill:active,
+nav button:active,
+.tools > button:active:not(.pill) {
+  transform: scale(0.97);
+  transition-duration: 95ms;
 }
 .mobileMenu,
 .smallWork {
@@ -263,7 +273,7 @@ nav button:hover:not([aria-current]) {
   object-fit: cover;
   object-position: 50% 70%;
   filter: grayscale(1) contrast(1.08);
-  transition: filter 0.5s;
+  transition: filter 0.45s var(--ease);
 }
 .photo span {
   display: flex;
@@ -503,7 +513,7 @@ nav button:hover:not([aria-current]) {
   inset: 0;
   background: linear-gradient(120deg, #fff0 20%, #ffffff30, #fff0 75%);
   transform: translateX(calc(100% * var(--x)));
-  transition: transform 0.5s;
+  transition: transform 0.5s var(--ease);
 }
 .wall .mark {
   color: white;
@@ -581,9 +591,9 @@ nav button:hover:not([aria-current]) {
 .actions {
   position: absolute;
   bottom: calc(var(--foot) + 5.5svh);
-  transition: opacity 0.22s;
+  transition: opacity var(--dur-ui) var(--ease);
   z-index: 2;
-  animation: appear 0.5s both;
+  animation: appear 0.5s var(--ease) both;
 }
 .intro {
   left: var(--gutter);
@@ -905,17 +915,26 @@ footer i {
     font-size: 12px;
   }
 }
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 210ms;
+  animation-timing-function: var(--ease);
+}
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
-  *::after {
+  *::after,
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
     animation: none !important;
     transition: none !important;
   }
 }
 .still *,
 .still *::before,
-.still *::after {
+.still *::after,
+.still::view-transition-old(root),
+.still::view-transition-new(root) {
   animation: none !important;
   transition: none !important;
 }
