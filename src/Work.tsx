@@ -13,11 +13,13 @@ import {
   LayoutGrid,
   X,
   Download,
+  FileText,
 } from "lucide-react";
 import { data, projects, Project, CV, pathOf, useSite } from "./store";
 import { casesID } from "./casesID";
 import { Social } from "./Hero";
 import { CopyAction } from "./CopyAction";
+
 const colors = [
   "#c78747",
   "#7a8cff",
@@ -34,11 +36,25 @@ const colors = [
   "#8ec055",
   "#78dcca",
 ];
-const theme = (p: Project) =>
+
+const filterSlugs = ["", "websites", "systems", "ai"] as const;
+
+function filterFromHash(): number {
+  const h = location.hash.replace(/^#/, "");
+  if (!h.startsWith("work/")) return 0;
+  const sub = h.split("/")[1] || "";
+  const idx = filterSlugs.indexOf(sub as (typeof filterSlugs)[number]);
+  return idx >= 0 ? idx : 0;
+}
+
+const theme = (p: Project, dir = 0) =>
   ({
     "--accent": colors[projects.indexOf(p) % colors.length],
+    "--dir": dir,
   }) as CSSProperties;
+
 const num = (n: number) => String(n).padStart(2, "0");
+
 function Thumbnail({
   p,
   animated = false,
@@ -60,16 +76,31 @@ function Thumbnail({
     <img className="shot" src={src} alt={p.title} loading="lazy" />
   );
 }
-export function Index({ simple = false }: { simple?: boolean }) {
+
+export function Index({
+  simple = false,
+  routeFilter,
+}: {
+  simple?: boolean;
+  routeFilter?: string;
+}) {
   const { t, id, go } = useSite();
-  const [filter, choose] = useState(0);
+  const syncedRoute = Boolean(routeFilter);
+  const [filter, choose] = useState(() => (syncedRoute ? filterFromHash() : 0));
+
+  useEffect(() => {
+    if (!syncedRoute) return;
+    choose(filterFromHash());
+  }, [routeFilter, syncedRoute]);
+
   const kinds = [
     t("All", "Semua"),
     t("Websites", "Situs web"),
     t("Systems", "Sistem"),
     "AI",
   ];
-  let items = projects.filter(
+
+  const items = projects.filter(
     (p) =>
       !filter ||
       (filter === 1 && !("flow" in p)) ||
@@ -77,6 +108,14 @@ export function Index({ simple = false }: { simple?: boolean }) {
       (filter === 3 &&
         /\b(ai|gemini|openai)\b/i.test(p.title + " " + p.stack.join(" "))),
   );
+
+  const selectFilter = (i: number) => {
+    choose(i);
+    if (syncedRoute) {
+      go(i === 0 ? "work" : `work/${filterSlugs[i]}`, true);
+    }
+  };
+
   return (
     <div className={simple ? "simple index" : "index"}>
       {simple && (
@@ -85,8 +124,8 @@ export function Index({ simple = false }: { simple?: boolean }) {
           <h1>Software & Edge AI Engineer</h1>
           <p>
             {t(
-              "Founder of 4tune.labs and D4 Software Engineering Technology student based in Indonesia.",
-              "Pendiri 4tune.labs dan mahasiswa D4 Teknologi Rekayasa Perangkat Lunak di Indonesia.",
+              "Chairman of DPM Politeknik CWE (2027), Founder of 4tune.labs, and D4 Software Engineering Technology student based in Indonesia.",
+              "Ketua Umum DPM Politeknik CWE (2027), pendiri 4tune.labs, dan mahasiswa D4 Teknologi Rekayasa Perangkat Lunak di Indonesia.",
             )}
           </p>
           <div className="bar">
@@ -94,6 +133,10 @@ export function Index({ simple = false }: { simple?: boolean }) {
               <Download />
               {t("Download CV", "Unduh CV")}
             </a>
+            <button onClick={() => go("resume")}>
+              <FileText size={16} />
+              {t("Printable resume", "Resume cetak")}
+            </button>
             <button onClick={() => go("studio/overview")}>
               {t("Profile", "Profil")}
             </button>
@@ -108,19 +151,26 @@ export function Index({ simple = false }: { simple?: boolean }) {
       </h2>
       <div className="bar filters">
         {kinds.map((v, i) => (
-          <button key={i} aria-pressed={filter === i} onClick={() => choose(i)}>
+          <button
+            key={i}
+            aria-pressed={filter === i}
+            onClick={() => selectFilter(i)}
+          >
             {v}
           </button>
         ))}
       </div>
-      <div className="grid sm:grid-cols-2 gap-5">
-        {items.map((p) => (
+      <div key={filter} className="grid sm:grid-cols-2 gap-5 panel-swap">
+        {items.map((p, idx) => (
           <button
             className="project"
+            style={{ "--i": idx } as CSSProperties}
             key={p.slug}
             onClick={() => go(pathOf(p))}
           >
-            <Thumbnail p={p} />
+            <div className="project-media">
+              <Thumbnail p={p} />
+            </div>
             <span>
               {p.title}
               <ArrowUpRight />
@@ -144,6 +194,7 @@ export function Index({ simple = false }: { simple?: boolean }) {
     </div>
   );
 }
+
 function Preview({ p }: { p: Project }) {
   const { t } = useSite();
   const [active, setActive] = useState(false),
@@ -152,36 +203,47 @@ function Preview({ p }: { p: Project }) {
     [attempt, retry] = useState(0),
     [state, status] = useState("idle");
   const pop = useRef<HTMLDialogElement>(null);
+  const embedBlocked =
+    "embedBlocked" in p &&
+    Boolean((p as { embedBlocked?: boolean }).embedBlocked);
+
   useEffect(() => {
     if (!active) return;
     status(navigator.onLine ? "loading" : "offline");
-    let timer = setTimeout(
+    const timer = setTimeout(
       () => status((s) => (s === "loading" ? "slow" : s)),
       8000,
     );
-    let offline = () => status("offline");
+    const offline = () => status("offline");
     window.addEventListener("offline", offline);
     return () => {
       clearTimeout(timer);
       window.removeEventListener("offline", offline);
     };
   }, [active, attempt]);
+
   useEffect(() => {
     const el = pop.current;
     if (!el) return;
     if (wide && !el.open) el.showModal();
     else if (!wide && el.open) el.close();
   }, [wide]);
+
   function start() {
     setActive(true);
     expand(innerWidth < 800);
   }
+
   const external = (
     <a target="_blank" rel="noreferrer" href={p.url}>
       {t("Open live site", "Buka situs")}
       <ArrowUpRight size={17} />
     </a>
   );
+
+  const showPosterOverlay =
+    !active || state === "offline" || state === "loading";
+
   const view = (
     <div className="preview">
       <div className="browser">
@@ -231,49 +293,78 @@ function Preview({ p }: { p: Project }) {
         )}
       </div>
       <div className="screen">
-        {!active || state === "offline" ? (
-          <>
-            <Thumbnail p={p} animated />
-            <button
-              className="pill play"
-              onClick={() => {
-                start();
-                retry(attempt + 1);
-              }}
-            >
-              <Play size={18} fill="currentColor" />
-              {!active
-                ? t("Live preview", "Pratinjau langsung")
-                : t("Retry", "Coba lagi")}
-            </button>
-          </>
-        ) : (
+        {active && state !== "offline" && !embedBlocked && (
           <iframe
             key={attempt}
-            className={phone ? "phone" : ""}
+            className={[
+              phone ? "phone" : "",
+              state === "loaded" ? "iframe-ready" : "iframe-loading",
+            ]
+              .filter(Boolean)
+              .join(" ")}
             title={p.title}
             src={p.url}
             onLoad={() => status("loaded")}
             onError={() => status("slow")}
           />
         )}
+        {showPosterOverlay && (
+          <>
+            <Thumbnail p={p} animated={!active} />
+            {embedBlocked ? (
+              <a
+                className="pill play"
+                target="_blank"
+                rel="noreferrer"
+                href={p.url}
+              >
+                {t("Open live site", "Buka situs langsung")}
+                <ArrowUpRight size={18} />
+              </a>
+            ) : state === "loading" && active ? (
+              <div className="pill play loading-pill" aria-hidden="true">
+                <span className="loading-dot" />
+                {t("Loading preview…", "Memuat pratinjau…")}
+              </div>
+            ) : (
+              <button
+                className="pill play"
+                onClick={() => {
+                  start();
+                  retry(attempt + 1);
+                }}
+              >
+                <Play size={18} fill="currentColor" />
+                {!active
+                  ? t("Live preview", "Pratinjau langsung")
+                  : t("Retry", "Coba lagi")}
+              </button>
+            )}
+          </>
+        )}
       </div>
       <div className="help">
         <span role="status">
-          {active
-            ? state === "offline"
-              ? t("Offline", "Luring")
-              : state === "slow"
-                ? t("Preview taking too long", "Pratinjau terlalu lama")
-                : state === "loading"
-                  ? t("Loading…", "Memuat…")
-                  : t("Preview not working?", "Pratinjau bermasalah?")
-            : t("Website snapshot", "Cuplikan situs")}
+          {embedBlocked
+            ? t(
+                "Opens in a new tab (frame-protected)",
+                "Dibuka di tab baru (dilindungi frame)",
+              )
+            : active
+              ? state === "offline"
+                ? t("Offline", "Luring")
+                : state === "slow"
+                  ? t("Preview taking too long", "Pratinjau terlalu lama")
+                  : state === "loading"
+                    ? t("Loading…", "Memuat…")
+                    : t("Preview not working?", "Pratinjau bermasalah?")
+              : t("Website snapshot", "Cuplikan situs")}
         </span>
         {external}
       </div>
     </div>
   );
+
   return (
     <dialog
       className={wide ? "preview-dialog expanded" : "preview-dialog"}
@@ -288,15 +379,55 @@ function Preview({ p }: { p: Project }) {
     </dialog>
   );
 }
+
 export function Viewer({ index }: { index: number }) {
   const p = projects[index],
-    { t, id, go } = useSite();
-  const [notes, toggle] = useState(false);
+    { t, id, go, motion, navDir } = useSite();
+  const [notesState, setNotesState] = useState<"closed" | "open" | "closing">(
+    "closed",
+  );
+  const closeTimer = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (closeTimer.current !== null) clearTimeout(closeTimer.current);
+    };
+  }, []);
+
+  const notesOpen = notesState === "open";
+  const toggleNotes = () => {
+    if (closeTimer.current !== null) {
+      clearTimeout(closeTimer.current);
+      closeTimer.current = null;
+    }
+    if (notesState === "open") {
+      if (!motion) {
+        setNotesState("closed");
+      } else {
+        setNotesState("closing");
+        closeTimer.current = window.setTimeout(() => {
+          setNotesState("closed");
+        }, 170);
+      }
+    } else {
+      setNotesState("open");
+    }
+  };
+
   const move = (step: number) =>
-    go(pathOf(projects[(index + step + projects.length) % projects.length]));
-  let details = id ? casesID[p.slug] : Object.values(p.caseStudy);
+    go(
+      pathOf(projects[(index + step + projects.length) % projects.length]),
+      false,
+      step,
+    );
+
+  const details = id ? casesID[p.slug] : Object.values(p.caseStudy);
+
   return (
-    <section className="viewer" style={theme(p)}>
+    <section
+      className={navDir ? "viewer directional" : "viewer"}
+      style={theme(p, navDir)}
+    >
       <div className="worknav">
         <button onClick={() => go("")}>
           <ArrowLeft />
@@ -356,10 +487,10 @@ export function Viewer({ index }: { index: number }) {
           <div className="bar">
             <button
               className="pill"
-              aria-expanded={notes}
-              onClick={() => toggle(!notes)}
+              aria-expanded={notesOpen}
+              onClick={toggleNotes}
             >
-              {notes
+              {notesOpen
                 ? t("Close notes", "Tutup catatan")
                 : t("Read case study", "Baca studi kasus")}
             </button>
@@ -375,8 +506,12 @@ export function Viewer({ index }: { index: number }) {
               label={t("Copy link", "Salin tautan")}
             />
           </div>
-          {notes && (
-            <div className="notes">
+          {notesState !== "closed" && (
+            <div
+              className={
+                notesState === "closing" ? "notes notes-closing" : "notes"
+              }
+            >
               {[
                 t("Problem", "Masalah"),
                 t("Architecture", "Arsitektur"),
@@ -402,9 +537,11 @@ export function Viewer({ index }: { index: number }) {
             ))}
             <details>
               <summary>{t("Design decisions", "Keputusan desain")}</summary>
-              {(id ? flowID[p.slug].slice(3) : p.highlights).map((h) => (
-                <p key={h}>{h}</p>
-              ))}
+              <div className="details-body">
+                {(id ? flowID[p.slug].slice(3) : p.highlights).map((h) => (
+                  <p key={h}>{h}</p>
+                ))}
+              </div>
             </details>
           </div>
         ) : (

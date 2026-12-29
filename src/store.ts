@@ -24,11 +24,12 @@ export const labels = [
 ];
 export const pageContext = createContext({
   id: false,
-  go: (_route: string, _replace = false) => {},
+  go: (_route: string, _replace = false, _dir = 0) => {},
   close: () => {},
   search: (_autoFocus = true) => {},
   motion: true,
   systemReduced: false,
+  navDir: 0,
   toggleMotion: () => {},
 });
 export function useSite() {

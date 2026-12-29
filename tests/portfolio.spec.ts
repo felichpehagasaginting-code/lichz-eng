@@ -4,9 +4,21 @@ const data: typeof import("../src/content.json") = JSON.parse(
   readFileSync("src/content.json", "utf8"),
 );
 import { casesID } from "../src/casesID";
+import { bioID, educationID, flowID, recordsID } from "../src/profileID";
 const projects = [...data.cases, ...data.specCases];
-test("project data, routes and assets", async ({ request }) => {
+test("project data, translation parity, routes and assets", async ({
+  request,
+}) => {
   expect(new Set(projects.map((p) => p.slug)).size).toBe(projects.length);
+  expect(bioID).toHaveLength(data.profile.bio.length);
+  expect(educationID).toHaveLength(data.profile.education.length);
+  expect(recordsID[0]).toHaveLength(data.journey.length);
+  expect(recordsID[1]).toHaveLength(data.skills.length);
+  expect(recordsID[2]).toHaveLength(data.achievements.length);
+  expect(recordsID[3]).toHaveLength(data.uses.length);
+  for (const s of data.specCases) {
+    expect(flowID[s.slug].length).toBeGreaterThanOrEqual(s.flow.length);
+  }
   for (const p of projects) {
     expect(casesID[p.slug]).toHaveLength(3);
     expect(p.caseStudy.outcome).toBeTruthy();
@@ -194,10 +206,61 @@ test("static page works without JavaScript", async ({ browser, baseURL }) => {
   const page = await browser.newPage({ javaScriptEnabled: false, baseURL });
   await page.goto("/work.html");
   await expect(page.locator("article")).toHaveCount(
-    projects.length + data.skills.length + data.achievements.length,
+    projects.length +
+      data.profile.education.length +
+      data.skills.length +
+      data.achievements.length,
   );
   await expect(page.locator('a[href="./#case/portal-dpm"]')).toBeVisible();
   await page.close();
+});
+test("deep palette search, hash filters, aliases, draft autosave and resume", async ({
+  page,
+}) => {
+  await page.goto("/#work/ai");
+  await expect(page.locator("dialog .project")).toHaveCount(4);
+  await page.keyboard.press("Escape");
+  await expect(page.locator("dialog")).toHaveCount(0);
+
+  await page.goto("/#contact");
+  await expect(page).toHaveURL(/#contacts$/);
+  await expect(page.locator("dialog .contact")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.locator("dialog")).toHaveCount(0);
+
+  await page.keyboard.press("Control+k");
+  await page.getByRole("combobox").fill("bpdpks");
+  await expect(page.locator(".palette [role='option']").first()).toBeVisible();
+  await page.getByRole("combobox").fill("docker");
+  await expect(
+    page.getByRole("option", { name: /Database & Infra/ }),
+  ).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.locator("dialog")).toHaveCount(0);
+
+  await page.goto("/#discuss");
+  await page.locator('input[name="name"]').fill("Rina");
+  await page
+    .locator('textarea[name="description"]')
+    .fill("Drafting a computer vision inspection tool.");
+  await expect(page.locator(".draft-pill")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.locator("dialog")).toHaveCount(0);
+  await page.goto("/#discuss");
+  await expect(page.locator('input[name="name"]')).toHaveValue("Rina");
+  await page.locator(".clear-draft").click();
+  await expect(page.locator('input[name="name"]')).toHaveValue("");
+  await page.keyboard.press("Escape");
+
+  await page.goto("/#resume");
+  await expect(page.locator(".resume-head h1")).toHaveText(
+    data.profile.fullName,
+  );
+  await expect(
+    page.getByText("Politeknik Kelapa Sawit Citra Widya Edukasi", {
+      exact: true,
+    }),
+  ).toBeVisible();
 });
 test("chronicles motion preview respects reduced motion", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });

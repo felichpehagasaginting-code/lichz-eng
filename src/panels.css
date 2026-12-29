@@ -19,9 +19,65 @@ dialog {
 dialog::backdrop {
   background: #060708bd;
   backdrop-filter: blur(12px);
+  animation: appear 0.22s var(--ease) both;
 }
 dialog[open] {
-  animation: arrive 0.26s var(--ease);
+  animation: modalIn 0.26s var(--ease) both;
+}
+dialog.closing {
+  animation: modalOut 0.15s var(--ease) forwards;
+}
+dialog.closing::backdrop {
+  animation: fadeOut 0.15s var(--ease) forwards;
+}
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+}
+@keyframes modalOut {
+  to {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+}
+@keyframes fadeOut {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes panelSwap {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@keyframes itemIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+@keyframes slideSpread {
+  from {
+    opacity: 0;
+    transform: translate3d(calc(var(--dir, 0) * 22px), 8px, 0);
+  }
+}
+@keyframes pulseDot {
+  0%,
+  100% {
+    opacity: 0.4;
+    transform: scale(0.88);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+.panel-swap {
+  animation: panelSwap 0.2s var(--ease) both;
 }
 .sheet,
 .simple {
@@ -56,6 +112,23 @@ dialog[open] {
 .filters button:hover,
 .worknav button:hover {
   background: #ffffff21;
+}
+.close:active,
+.filters button:active,
+.worknav button:active,
+.browser button:active {
+  transform: scale(0.95);
+  transition-duration: 95ms;
+}
+.copy-action.copied svg {
+  color: #86e7ad;
+  animation: popCheck 0.18s var(--ease-spring) both;
+}
+@keyframes popCheck {
+  from {
+    transform: scale(0.6);
+    opacity: 0.4;
+  }
 }
 dialog:has(.contact, .palette) {
   width: min(94vw, 690px);
@@ -140,10 +213,25 @@ sup {
   height: 100%;
   padding-bottom: 19px;
   align-content: start;
+  animation: itemIn 0.24s var(--ease) calc(min(var(--i, 0), 6) * 24ms) both;
+}
+.project-media {
+  overflow: hidden;
+}
+.project .shot,
+.project .graphic {
+  transition: transform 0.38s var(--ease);
 }
 .project:hover {
   transform: translateY(-4px);
   background: #2e3032;
+}
+.project:hover .shot,
+.project:hover .graphic {
+  transform: scale(1.03);
+}
+.project:active {
+  transform: translateY(-1px) scale(0.99);
 }
 .project span {
   display: flex;
@@ -221,6 +309,26 @@ sup {
 .records article {
   padding: 18px 0;
   border-bottom: 1px solid var(--line);
+  animation: itemIn 0.22s var(--ease) calc(min(var(--i, 0), 6) * 22ms) both;
+}
+.education-box {
+  margin: 22px 0 8px;
+  padding: 18px 0 4px;
+  border-top: 1px solid var(--line);
+}
+.education-item {
+  margin: 12px 0 16px;
+}
+.education-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.education-item p {
+  margin: 4px 0 0;
+  font-size: 14px;
 }
 .records img {
   width: 30%;
@@ -298,10 +406,54 @@ textarea {
 .palette button {
   display: flex;
   width: 100%;
-  height: 48px;
-  padding: 0 16px;
+  min-height: 48px;
+  padding: 8px 16px;
+  gap: 12px;
   justify-content: space-between;
   border-radius: 8px;
+  text-align: left;
+}
+.palette-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+.palette-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.palette-meta small {
+  font-size: 11px;
+  color: #9ea2a6;
+}
+.field-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.draft-pill {
+  font: 600 11px/1 monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #86e7ad;
+  background: #86e7ad17;
+  border: 1px solid #86e7ad45;
+  padding: 3px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.clear-draft {
+  font-size: 13px;
+  color: var(--muted);
+}
+.turnstile-slot {
+  margin-top: 14px;
+  min-height: 65px;
 }
 .palette button[aria-disabled="true"] {
   opacity: 0.65;
@@ -453,10 +605,34 @@ textarea {
   height: 100%;
   border: 0;
   position: absolute;
+  background: #101112;
+  opacity: 0;
+  transition:
+    opacity 0.24s var(--ease),
+    max-width 0.26s var(--ease),
+    border-radius 0.26s var(--ease),
+    box-shadow 0.26s var(--ease);
+}
+.screen iframe.iframe-ready {
+  opacity: 1;
   background: white;
 }
 .screen iframe.phone {
   max-width: 390px;
+  box-shadow:
+    0 0 0 1px #ffffff26,
+    0 16px 40px #000a;
+}
+.loading-pill {
+  pointer-events: none;
+  gap: 10px;
+}
+.loading-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #121315;
+  animation: pulseDot 1s ease-in-out infinite;
 }
 dialog.preview-dialog:not([open]) {
   display: block;
@@ -519,9 +695,39 @@ dialog.preview-dialog:not([open]) {
 }
 summary {
   cursor: pointer;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+  min-height: 40px;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+summary::before {
+  content: "▸";
+  display: inline-block;
+  transition: transform 0.18s var(--ease);
+}
+details[open] summary::before {
+  transform: rotate(90deg);
+}
+details[open] .details-body {
+  animation: panelSwap 0.2s var(--ease) both;
+}
+.viewer.directional .ticket {
+  animation: slideSpread 0.3s var(--ease) both;
+}
+.viewer.directional .preview,
+.viewer.directional .diagram {
+  animation: slideSpread 0.32s var(--ease) 35ms both;
 }
 .notes {
-  animation: arrive 0.25s var(--ease) both;
+  animation: panelSwap 0.22s var(--ease) both;
+}
+.notes.notes-closing {
+  animation: fadeOut 0.17s var(--ease) forwards;
 }
 .metrics {
   display: flex;
@@ -722,4 +928,195 @@ summary {
 }
 .simple h1 {
   margin-bottom: 16px;
+}
+.resume {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 12px var(--gutter) 64px;
+  animation: panelSwap 0.24s var(--ease) both;
+}
+.resume-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 0 20px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 26px;
+}
+.resume-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.resume-sheet {
+  background: #18191b;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: clamp(22px, 4vw, 48px);
+}
+.resume-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  flex-wrap: wrap;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+}
+.resume-head h1 {
+  font-size: clamp(28px, 3.2vw, 44px);
+}
+.resume-role {
+  margin: 6px 0 0 !important;
+  color: #e4e6e8 !important;
+}
+.resume-contact {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.resume-contact a {
+  min-height: 28px;
+  font-size: 13px;
+}
+.resume-section {
+  margin-top: 24px;
+}
+.resume-section h2 {
+  font: 600 13px/1.4 monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ice);
+  margin-bottom: 12px;
+}
+.resume-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.resume-item p {
+  margin: 4px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.resume-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.resume-row span,
+.resume-sub {
+  font-size: 13px;
+  color: #c7cacd;
+}
+.resume-project-link {
+  padding: 0;
+  min-height: 0;
+  font-weight: 700;
+  text-align: left;
+}
+.resume-grid {
+  display: grid;
+  gap: 8px;
+  font-size: 14px;
+}
+.resume-grid span {
+  color: var(--muted);
+}
+.resume-bullets {
+  list-style: disc;
+  padding-left: 20px;
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.resume-bullets strong {
+  color: #f3f4f5;
+}
+@media (max-width: 720px) {
+  .resume-contact {
+    align-items: flex-start;
+  }
+}
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm 14mm;
+  }
+  :root,
+  body,
+  .app {
+    background: #fff !important;
+    color: #111 !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+  }
+  .app::before,
+  .no-print {
+    display: none !important;
+  }
+  .resume {
+    max-width: none;
+    padding: 0;
+    margin: 0;
+  }
+  .resume-sheet {
+    background: #fff !important;
+    color: #111 !important;
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+  }
+  .resume-head {
+    border-bottom-color: #ccc;
+    padding-bottom: 10px;
+  }
+  .resume-head h1 {
+    font-size: 22pt;
+    color: #000;
+  }
+  .resume-role,
+  .resume-section p,
+  .resume-item p,
+  .resume-row span,
+  .resume-sub,
+  .resume-grid span,
+  .resume-bullets,
+  .resume-contact,
+  .resume-contact a,
+  .resume-project-link,
+  .resume-bullets strong {
+    color: #111 !important;
+  }
+  .resume-section {
+    margin-top: 14px;
+  }
+  .resume-section h2 {
+    color: #000 !important;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 2px;
+    margin-bottom: 8px;
+  }
+  .resume-item,
+  .resume-bullets li {
+    break-inside: avoid;
+  }
+  .resume-list {
+    gap: 8px;
+  }
+  .resume-item p,
+  .resume-grid,
+  .resume-bullets {
+    font-size: 9.5pt;
+    line-height: 1.38;
+  }
 }

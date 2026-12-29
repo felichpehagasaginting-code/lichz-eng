@@ -1,17 +1,19 @@
 # Handoff
-Task: Polish dokumentasi & rilis ke production (`master`) setelah PR #1 dan PR #2 ter-merge.
-Branch: `master` (fast-forward dari `origin/master` di `a2b9750`, commit docs polish menyusul di atasnya).
+Task: Eksekusi seluruh penambahan gelombang kedua (#1–#9) + pemolesan menyeluruh animasi & transisi (Motion Polish) pada portfolio Felich Ginting — NOCTARA.
+Branch: `feat/wave2-motion-polish` (berasal dari `master` @ `107efa9`, belum di-commit/push menunggu instruksi user).
 Selesai dan sudah diverifikasi:
-- PR #1 (`fix/audit-a1-b7` → `master`) dan PR #2 (`feat/chronicles-prod-polish` → `master`) keduanya sudah **merged** dan hijau di CI Linux (`Portfolio`).
-- `README.md` dipoles penuh (ringkas, akurat, tabel env Vercel + catatan `onboarding@resend.dev`, seluruh route & script terbaru).
-- `PROJECT.md` diperbarui (`~3.54 kB` untuk `dist/index.html` setelah canonical + JSON-LD `Person`).
-- `node scripts/check-links.mjs` → `All 25 checked link(s) healthy.` (0 FAIL).
-- `npx playwright test --grep-invert "visual comparison"` → 17/17 lolos (Chrome lokal via `CHROME_PATH`).
-Gagal / sudah dicoba:
-- API key Resend sempat ter-paste di chat — pengguna sudah diingatkan untuk **revoke** dan buat key baru *Sending access* langsung di Vercel Dashboard (tidak pernah ditulis ke repo/git).
+- `#1`: `api/inquiry.ts` diperkuat dengan rate-limit per IP (maks 3 req / 10 menit → `429` + `Retry-After: 60`), header `Idempotency-Key` ke Resend, serta integrasi lazy widget Cloudflare Turnstile di `src/Panels.tsx` (saat `VITE_TURNSTILE_SITE_KEY` diset) + pemisahan respons UI `200`/`400`/`429`/`502-503`.
+- `#2`: Deep full-content search di Command Palette (`Ctrl/⌘ K`) mencakup proyek, studi kasus EN/ID, keahlian (`Docker`, `PostgreSQL`, `YOLOv8`), perjalanan, pendidikan, dan prestasi (`BPDPKS`, `OSN`, `IBM`, `Red Hat`) beserta badge konteks di kanan.
+- `#3`: Autosave draf form `#discuss` ke `sessionStorage` (`lichz_inquiry_draft`) dengan badge `Draft saved` / `Draf tersimpan` dan tombol `Clear` / `Reset`.
+- `#4`: `tsconfig.json` kini mengecek `api/`; `.github/workflows/ci.yml` menjalankan secret scan (`check.py --all --fast`), `npm run lint`, dan `npm run typecheck`; unit test handler `tests/inquiry.spec.ts` (4 test) ditambahkan; `.github/dependabot.yml` mingguan ditambahkan.
+- `#5`: `bioID` & `educationID` dipusatkan di `src/profileID.ts` (jabatan Ketua Umum DPM 2027 konsisten EN/ID), blok `Education` dirender di Studio Overview & `public/work.html`, serta guard paritas panjang array `bioID`/`educationID`/`recordsID`/`flowID` ditambahkan di `tests/portfolio.spec.ts`.
+- `#6` + **Motion Polish**: Token motion terkalibrasi (`--ease`, `--ease-spring`, `--dur-*`), exit animation `<Modal>` + `::backdrop` (`150ms`), directional spatial slide `Prev`/`Next` (`--dir`) di `Viewer`, crossfade `.panel-swap` + card stagger, smooth `.notes` exit (`170ms`) & `<details>` chevron, loading `Preview` bebas kilatan putih (crossfade setelah `onLoad`) + dukungan `embedBlocked`, ikon `Check` pop pada `CopyAction`, tactile `:active` press, dan progressive `document.startViewTransition` (semua 100% nonaktif di `prefers-reduced-motion` dan `.still`).
+- `#7`: URL-synced gallery filters (`#work/websites`, `#work/systems`, `#work/ai`) dan normalisasi alias hash (`#contact`, `#inquiry`, `#hire`, `#about`, `#profile`, `#cv`, `#studio/<invalid>`).
+- `#8`: Header `Content-Security-Policy` ketat ditambahkan di `vercel.json` (0 pelanggaran CSP di Chrome).
+- `#9`: Route `#resume` (`src/Resume.tsx`) sebagai Engineering Dossier siap-cetak A4 (`@media print`) yang otomatis sinkron dengan `src/content.json`.
+- `python scripts/check.py --all` → exit `0` (`Cek lolos.`, build `2.71s`)
+- `npx playwright test --grep-invert "visual comparison"` → **22/22 lolos** (`4/4` unit test `inquiry.spec.ts` + `18/18` E2E `portfolio.spec.ts`).
 Langkah berikutnya:
-- Di Vercel Dashboard → `lichz-eng` → Settings → Environment Variables, set `RESEND_API_KEY` (key baru), `INQUIRY_TO_EMAIL` (`felichpehagasaginting@gmail.com` selama pakai `onboarding@resend.dev`), dan `INQUIRY_FROM_EMAIL` (`Portfolio <onboarding@resend.dev>`), lalu **Redeploy**.
-- Aktifkan **Vercel Web Analytics** (Hobby free tier) di dashboard Vercel.
-- Uji kirim 1 pesan lewat `#discuss` → **Send email** dan tombol **WhatsApp** di `https://lichz-eng.vercel.app`.
+- Commit & push branch `feat/wave2-motion-polish` ke GitHub lalu pastikan CI Linux (`Portfolio`, termasuk snapshot visual Linux) hijau dan buka PR ke `master`.
 Konteks penting yang tak kelihatan dari diff:
-- File template/skill unrelated yang memang sudah modified sejak awal sesi (`.agents/`, `.claude/`, `AGENTS.md`, `docs/templates/`, `scripts/check.py`, `JANGAN.md`, `scripts/__pycache__/`) tidak ikut di-commit.
+- Perubahan unrelated pre-existing (`.agents/`, `.claude/`, `AGENTS.md`, `docs/templates/`, `scripts/check.py`, `JANGAN.md`, `scripts/__pycache__/`) tetap tidak disentuh.

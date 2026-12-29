@@ -12,8 +12,9 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: node scripts/static.mjs --check
-      - run: npx tsc --noEmit
+      - run: python3 scripts/check.py --all --fast
+      - run: npm run lint
+      - run: npm run typecheck
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       - run: npx playwright test

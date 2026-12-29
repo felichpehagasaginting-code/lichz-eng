@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Copy } from "lucide-react";
+import { Check, Copy } from "lucide-react";
 import { useSite } from "./store";
 
 export function CopyAction({
@@ -18,8 +18,10 @@ export function CopyAction({
     const reset = setTimeout(() => set(""), 2200);
     return () => clearTimeout(reset);
   }, [message]);
+  const copied = Boolean(message);
   return (
     <button
+      className={copied ? "copy-action copied" : "copy-action"}
       onClick={async () => {
         try {
           await navigator.clipboard.writeText(text);
@@ -30,7 +32,7 @@ export function CopyAction({
       }}
       type="button"
     >
-      <Copy size={16} />
+      {copied ? <Check size={16} /> : <Copy size={16} />}
       <span aria-live="polite">{message || label}</span>
     </button>
   );
